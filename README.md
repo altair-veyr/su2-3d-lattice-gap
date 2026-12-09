@@ -1,6 +1,6 @@
 # su2-3d-lattice-gap — Vega / mass_gap_YM public release
 
-**Author:** Alberto Francescato, independent researcher (contact: altair_veyr@proton.me).
+**Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026).
 Licences and the release checklist below are proposals awaiting the author's confirmation.
 

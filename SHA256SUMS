@@ -806,7 +806,7 @@ e6fba0e784f436f37f034cefa3a8e53dc4aee48e241bac2437a6ee1c8c5f3701  ./certify-ff/v
 2b697f206dd06abeb5f799bb0878d3fcd7cbd5a3427ed0de718175603e10569c  ./certify-ff/validate-e10.py
 187248d620a223d92bcd5aa46aaa68fd616cf4eb5423a4cbd97eb5d4fa8f5729  ./certify-ff/validate-purity-e10.log
 5f9122f8f1638ea7d9fbd2da932e75e031f5d07110a290afcded190c31767e46  ./certify-ff/validate-recheck.log
-2a659e9da9c05ec43cdb7518fd37f30b8ef59316d9f2447769d5f1a8e32cf71d  ./CITATION.cff
+bc94009eff93c7cfac60d0abcebeb0c7abc6b9eccc4a4940dc49907595f6b028  ./CITATION.cff
 3abaa4fcf3a38d69212210cc45bf57be1a2f0b2bf7787fdd4eac512558bae297  ./complete-theory/ising_check.py
 8f94abd63ea66088dfa33f763bc509a537ea1ee606f43a2a26ca7e7489aa31aa  ./complete-theory/lemma_v.py
 6c4abf451a4c268c09c8c36c87e340b1d34bee8961272d5b31de4f3886e4dab5  ./complete-theory/out/ising_check.txt
@@ -1083,7 +1083,7 @@ bc554e5db8b69a80368a58b55a79b1954e4bbb6b1f0f918e5d7311bbceaff5e8  ./paper-2026/R
 0c157de4e43da37aa94efece67d98c15525a0783c17512e2ec4511e098bee653  ./paper-ff/paper.pdf
 2c235056be91dc8ebdb8d3e8647fc76f749d7b686096363b969c3293f32269de  ./paper-ff/paper.tex
 4482d44934a13bbfa3ca1859f7b90e096169c19971c4dd7c56058597a126db61  ./paper-ff/README.md
-44e2a2a1d05dd41b936c54150063c66bc8782ba4c80879bce13ff898cb1d610a  ./README.md
+104766e6816a5a9a436e2bfb5f140a7189de2d9f1dcae659e43a615be715d059  ./README.md
 7a3d3cf2778f67a5480fe90fb003b8364d5ed74a0aab86d1f1984bc4b6bbc631  ./RELEASE-CHECKLIST.md
 785ec559cf0f1af82880fa076b0051db7a6098c570b19fa1e4d45b69edbcc920  ./review-band-grid-2-full/README.md
 7e7bebe6dfac23138b7056dd6ecf617977cf780bcc02821cc037d45f06310f1a  ./review-band-grid-2-full/rebuild_all.out
