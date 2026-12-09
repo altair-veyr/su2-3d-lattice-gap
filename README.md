@@ -7,7 +7,7 @@ Licences and the release checklist below are proposals awaiting the author's con
 ## What this is
 Two documents and everything needed to check them:
 
-1. **`paper-2026/`** — *A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson
+1. **`paper-2026/`** — preprint **hexagon:2612.00919** (https://hexagonmath.org/2612.00919; submitted 9 Dec 2026, in moderation) — *A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson
    SU(2) lattice gauge theory at every coupling β ∈ [1.50, 1.80]: a computer-assisted proof.* A certified "seed" (the doubling defect
    Δ(4;β) < 1/20 on the whole band, certified with stated hypotheses) plus a doubling recursion and an ordinary lemma give a
    volume-uniform transfer-matrix gap and uniqueness of the periodic infinite-volume limit on that band; an area law follows via a
