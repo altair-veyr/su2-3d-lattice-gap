@@ -1,0 +1,72 @@
+==============================================================================
+[A] deriva del maggiorante FF dalle variazioni dichiarate a 1,80
+==============================================================================
+    Coda E12             0.049648628
+    Coda E12 e leve      0.049414318
+    Entrambe             0.050811271
+    Purezza              0.050840755
+    Rayleigh             0.051020735
+    Temple               0.051050308
+
+    solo Rayleigh su Temple(r12): 0.051020735
+    solo purezza  su Temple(r12): 0.050840755
+    coda raffinata da sola       : 0.049648628  (README: 0,049648628)
+    coda + leve                  : 0.049414318  (README: 0,049414318)
+    guadagno purezza  -0.000209553  (README: "circa sette volte" il Rayleigh)
+    guadagno Rayleigh -0.000029573  rapporto 7.09
+    guadagno coda raffinata da sola -0.001401680
+    guadagno totale coda+leve -0.001635990
+    somma dei tre guadagni singoli -0.001640806  -> non additivo ma coerente in segno
+
+==============================================================================
+[B] minorante di purezza seriale/parallelo e suo effetto
+==============================================================================
+    Rayleigh log and mixed-pair lower old/new 0.946314212762690 ... old 0.020818228328272  new 0.020818228328272
+    Rayleigh log and mixed-pair lower old/new 1.083937364409730 ... old 0.026214460251713  new 0.026282984872041
+    Rayleigh log and mixed-pair lower old/new 1.234798916371440 ... old 0.032925576059081  new 0.032925576059081
+    Rayleigh log and mixed-pair lower old/new 1.399282280173690 ... old 0.041250950694186  new 0.041250950694186
+    Rayleigh log and mixed-pair lower old/new 1.765275408393205 ... old 0.000000000000000  new 0.000000000000000
+    atteso dal README: 0,026214460251713 -> 0,026282984872041
+    differenza: 6.8524620328e-05
+    P_442 (Temple E10) = [1.718448224; 1.749677578]
+    P_442 (Purezza)    = [1.718453193; 1.748622190]
+
+==============================================================================
+[C] tabelle di conteggio: README vs basis-e10/temple-e10
+==============================================================================
+    E= 0  quadrupla [1, 0, 0, 0]  totale     1  configurazioni neutre    1
+    E= 2  quadrupla [0, 2, 2, 0]  totale     4  configurazioni neutre    0
+    E= 4  quadrupla [10, 4, 4, 12]  totale    30  configurazioni neutre   10
+    E= 6  quadrupla [24, 36, 36, 16]  totale   112  configurazioni neutre   24
+    E= 8  quadrupla [134, 100, 100, 136]  totale   470  configurazioni neutre   83
+    E=10  quadrupla [336, 402, 402, 336]  totale  1476  configurazioni neutre  208
+    README: E=10 -> 336 / 402 / 402 / 336, 208 configurazioni; totale <=10 = 505
+
+==============================================================================
+[D] code elettriche: valori stampati e formule dichiarate
+==============================================================================
+    temple-e10.log       9/5 ['0.00010322390030', '0.00003946373392', '0.00001646403641']
+    refined-temple-e10   9/5 ['0.00010322390030', '0.00003946373392', '0.00001646403641', '0.00000407579278']
+    README: r_1^12 <= 0,00001646403641 ; alpha_12 <= 0,00000407579278
+    controllo: la quarta voce deve essere il massimo fra r_1^14 e
+    i pesi d_s delle 508 configurazioni neutre a E=12 (tail_e10.py)
+
+==============================================================================
+[E] consistenza del tetto r_1^12 e del tetto r_1^14 con i pesi
+==============================================================================
+    (vedi tail_e10.py: ricalcolo razionale indipendente)
+
+==============================================================================
+[F] quote del tetto FF a 1,80 e loro effetto
+==============================================================================
+    a = G(zh,r2)      = 0.001216692   4a = 0.004866767
+    b                 = 0.005349605   2b = 0.010699211
+    8 log(1+R2)       = 0.008697151
+    c (per differenza)= 0.025151192
+    totale            = 0.049414320
+    somma             = 0.049414320
+    quota del ramo c  = 50.9%
+    quota di 8log(1+R2)= 17.6%
+    v_b = 0.073043287   v_c = 0.157599289   (README non li riporta per 1,80)
+    argomento b (bridge) = 0.070498805
+    rb = 0.000000015

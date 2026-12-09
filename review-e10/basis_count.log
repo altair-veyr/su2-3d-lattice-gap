@@ -1,0 +1,13 @@
+E   carica0  carica1  carica2  carica3   totale   config.neutre
+ 0        1        0        0        0        1            1
+ 2        0        2        2        0        4            0
+ 4       10        4        4       12       30           10
+ 6       24       36       36       16      112           24
+ 8      134      100      100      136      470           83
+10      336      402      402      336     1476          208
+<=10     505      544      544      500     2093
+E12 configurazioni neutre: 508
+configurazioni con E dispari e singoletto a ogni vertice: 0
+stati del trial (E<8 piu' le 4 plaquette a spin 2): 39   (E<8: 35, plaquette: 4)
+stati del residuo Q_10 = 505 - 39 = 466
+temple-e10.py: 'trial terms' e assert 39 stati, residuo 466

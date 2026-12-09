@@ -1,0 +1,6 @@
+  slice 2x2 EP=6: sector 0: 35 states, 4889 product terms, 1079 psi, 0s
+  slice 2x2 EP=6: sector 1: 42 states, 7665 product terms, 1566 psi, 1s
+  slice 2x2 EP=6: sector 2: 42 states, 7665 product terms, 1627 psi, 1s
+  slice 2x2 EP=6: sector 3: 28 states, 2977 product terms, 1651 psi, 1s
+  structures done 2s
+saved out/s22_E6.pkl

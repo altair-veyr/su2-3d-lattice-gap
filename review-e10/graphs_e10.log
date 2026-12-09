@@ -1,0 +1,5 @@
+griglia 2x4: 8 vertici, 16 link
+  E= 6: grafi di parita' neutri = 24
+  E= 8: grafi di parita' neutri = 50
+  E=10: grafi di parita' neutri = 24
+  log purity-parallel-1.8-e10.log: 6 -> 24, 8 -> 50, 10 -> 24

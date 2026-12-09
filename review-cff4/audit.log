@@ -1,0 +1,27 @@
+7/4 base FF upper 0.130918744 CFF4 FF upper 0.028139595 r10 FF upper 0.033097097
+all intervals contained on the exact integer grid
+independent rational FF upper 0.028139595
+without Temple 0 FF upper 0.080153808
+without Temple 1 FF upper 0.054650583
+without direct FF upper 0.029476547
+without added FF upper 0.028142119
+without mixed FF upper 0.109159163
+without direct + inherited Rayleigh Outside certified FF domain c
+MC m422 0.893010732439101 0.0005379013268561863 vs interval 0.8847020765267174 0.8977640013942988
+MC P422/P222^2 0.9932460552291295 0.0020899255896999883 vs interval 0.9712017688805092 1.0082387640160797
+3/2 base FF upper 0.013779427 CFF4 FF upper 0.008816712 r10 FF upper 0.008816712
+all intervals contained on the exact integer grid
+independent rational FF upper 0.008816712
+without Temple 0 FF upper 0.011634090
+without Temple 1 FF upper 0.010659899
+without direct FF upper 0.008816712
+without manual-rayleigh FF upper 0.008816712
+without rayleigh FF upper 0.009732471
+without direct + all Rayleigh FF upper 0.080225669
+without Z444 cap FF upper 0.008816712
+without charge444 FF upper 0.008816712
+MC m422 0.9380241130591778 0.0004177786988709548 vs interval 0.9373161773571337 0.9392580744988582
+MC P422/P222^2 1.0003468589667692 0.0015492353382882229 vs interval 0.9953760545185771 1.0013754466261515
+MC P422 1.120488563531449 0.0008856469584292583
+MC P422 from review-cff2 twists 1.121014943033 0.0333096789553914
+symmetric margin > 0.001439788 by rational comparison

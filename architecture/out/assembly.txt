@@ -1,0 +1,63 @@
+ARC - arithmetic of the assembly theorem (Teorema di assemblaggio), section 1 of README.
+
+Everything here is elementary arithmetic on the proved Ordinary-seed lemma of paper-ff/
+(C = 147/5, thresholds delta_s = -log(97/98), 0.031, 0.050) and on the crude tolerance lemma
+(Lemma T of README section 1.4).  Decimal with 60 digits; every lower bound printed is rounded
+DOWN (ROUND_FLOOR), every upper bound UP (ROUND_CEILING), to the digits shown.  [D, aritmetica]
+
+delta_s = 0.0102566
+
+A. Ordinary-seed constant c(eps0): m_M > c/n (lattice units), M >= n
+  eps0 = 0.0015314718:  c >= 3.1005
+  eps0 = 0.0081534:  c >= 1.4283
+  eps0 = 0.0102565:  c >= 1.1988
+  eps0 = 0.031:  c >= 0.6120
+  eps0 = 0.050:  c >= 0.3060
+
+B. Physical gap from a Delta certificate on a torus of physical side Lambda = g^2 L
+   m/g^2 = beta*m/4 > c/Lambda, because n = L/a and g^2 a = 4/beta.  (Lambda_M = max over beta)
+  eps0 = 0.0081534: Lam=3: 0.4761  Lam=5: 0.2856  Lam=10: 0.1428  Lam=20: 0.0714  Lam=40: 0.0357  Lam=80: 0.0178
+  eps0 = 0.031: Lam=3: 0.2040  Lam=5: 0.1224  Lam=10: 0.0612  Lam=20: 0.0306  Lam=40: 0.0153  Lam=80: 0.0076
+  eps0 = 0.050: Lam=3: 0.1020  Lam=5: 0.0612  Lam=10: 0.0306  Lam=20: 0.0153  Lam=40: 0.0076  Lam=80: 0.0038
+
+C. Existing seed (Wilson, side 4, fine lattice): Lambda = 16/beta
+  beta = 1.50, Delta(4) <= 0.0015314718: Lambda = 10.6667, lattice m > 0.7751, m/g^2 > 0.2906
+  beta = 1.50, Delta(4) <= 0.0081534: Lambda = 10.6667, lattice m > 0.3570, m/g^2 > 0.1339
+  beta = 1.63, Delta(4) <= 0.0102565: Lambda = 9.8160, lattice m > 0.2997, m/g^2 > 0.1221
+  beta = 1.76, Delta(4) <= 0.031: Lambda = 9.0910, lattice m > 0.1530, m/g^2 > 0.0673
+  beta = 1.76, Delta(4) <= 0.050: Lambda = 9.0910, lattice m > 0.0765, m/g^2 > 0.0336
+  beta = 1.80, Delta(4) <= 0.050: Lambda = 8.8889, lattice m > 0.0765, m/g^2 > 0.0344
+  (beta=1.50 with 0.0015314718 reproduces continuum/ C1: m > 0.7751, m/g^2 > 0.2906)
+  cells above 1.76 pass only 0.050: worst case is beta -> 1.76+ with c(0.050): 0.0336 = min over the band of m/g^2
+
+D. Crude tolerance (Lemma T): |Delta_{ref+R}(n) - Delta_ref(n)| <= 16 n^3 (r + 3 p R_inf) + 9*omega
+   admissible r (per site, modulo constants) for a given margin, omega = 0, p_LF = 0
+  margin 0.0075: n=2: 5.86e-05  n=3: 1.74e-05  n=4: 7.32e-06  n=8: 9.16e-07  n=16: 1.14e-07
+  margin 0.0006: n=2: 4.69e-06  n=3: 1.39e-06  n=4: 5.86e-07  n=8: 7.33e-08  n=16: 9.20e-09
+  margin 0.00005: n=2: 3.91e-07  n=3: 1.16e-07  n=4: 4.89e-08  n=8: 6.20e-09  n=16: 8.00e-10
+   measured non-TM remainder at the seed scale (crossover-rg, lower bound): >= 0.6 per site
+   shortfall at n = 4, margin 0.0075: factor >= 8.19e+04 (orders of magnitude: 4.91)
+
+E. Scale bookkeeping: u = g^2 * (lattice spacing) = 4/beta_eff;  one factor-2 step doubles u
+   steps between two scales u1 < u2: ceil(log2(u2/u1)); beta range where MEDIO sees Wilson directly
+   u_UV = 0.1: u_s = 2.67 (seed beta 1.5): 5 steps
+   u_UV = 0.1: u_s = 2.22 (seed beta 1.8): 5 steps
+   u_UV = 0.1: u = 32 (SZZ-type BE, variant A): 9 steps
+   u_UV = 0.1: MEDIO must also contain Wilson for beta in (1.80, 40.0]
+   u_UV = 0.3: u_s = 2.67 (seed beta 1.5): 4 steps
+   u_UV = 0.3: u_s = 2.22 (seed beta 1.8): 3 steps
+   u_UV = 0.3: u = 32 (SZZ-type BE, variant A): 7 steps
+   u_UV = 0.3: MEDIO must also contain Wilson for beta in (1.80, 13.3]
+   u_UV = 0.7: u_s = 2.67 (seed beta 1.5): 2 steps
+   u_UV = 0.7: u_s = 2.22 (seed beta 1.8): 2 steps
+   u_UV = 0.7: u = 32 (SZZ-type BE, variant A): 6 steps
+   u_UV = 0.7: MEDIO must also contain Wilson for beta in (1.80, 5.7]
+
+F. Supercritical ladder vs fixed physical size (side needed at beta, fine lattice units)
+   ladder (endpoint-lemma): N_k = 4*2^k at beta = 1.5*(20/19)^k  ->  N ~ 4*(beta/1.5)^13.51
+   descending chain: n(beta) = Lambda_M * beta / 4
+   beta =   2: ladder side 4*2^6 = 256;  chain side (Lambda_M = 10) = 5
+   beta =   3: ladder side 4*2^14 = 6.55e+04;  chain side (Lambda_M = 10) = 7.5
+   beta =   5: ladder side 4*2^24 = 6.71e+07;  chain side (Lambda_M = 10) = 12.5
+   beta =  10: ladder side 4*2^37 = 5.5e+11;  chain side (Lambda_M = 10) = 25
+   beta = 100: ladder side 4*2^82 = 1.93e+25;  chain side (Lambda_M = 10) = 250

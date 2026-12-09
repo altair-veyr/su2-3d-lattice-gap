@@ -1,0 +1,7 @@
+(1, 1): Q8   cases= 13 nonzero=  2 odd_total=  4 nonzero_with_x>0=  0 max_abs_error=1.110223e-16
+(1, 1): Hopf cases=121 nonzero= 48 odd_total= 52 nonzero_with_x>0= 39 max_abs_error=2.220446e-15
+(2, 1): Q8   cases= 32 nonzero=  4 odd_total= 15 nonzero_with_x>0=  2 max_abs_error=1.942890e-16
+(2, 1): Hopf cases=351 nonzero=154 odd_total=121 nonzero_with_x>0=150 max_abs_error=6.661527e-16
+(2, 2): Q8   cases=109 nonzero= 15 odd_total=  0 nonzero_with_x>0= 13 max_abs_error=1.110223e-16
+(2, 2): Hopf cases= 16 nonzero=  8 odd_total=  0 nonzero_with_x>0=  8 max_abs_error=2.442492e-15
+elapsed=11.44 s; peak_RSS=64056 KiB

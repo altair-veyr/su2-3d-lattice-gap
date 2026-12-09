@@ -1,0 +1,74 @@
+{
+  "P4": [
+    0.028455959866273643,
+    0.02280816585034863,
+    0.022808165850348627,
+    0.011634779527179204
+  ],
+  "shell": [
+    [
+      0.02823572663947688,
+      0.022606467543148788,
+      0.022606467543148785,
+      0.011435856540604576
+    ],
+    [
+      4.095351740672303e-05,
+      2.2423780455467623e-05,
+      2.2423780455467623e-05,
+      1.9655094645171553e-05
+    ],
+    [
+      2.9375280470566113e-08,
+      2.419263480466779e-08,
+      2.4192634804667787e-08,
+      1.7557819886012774e-08
+    ]
+  ],
+  "electric_remainder": 5.746271678299871e-18,
+  "P4_tail": 0.00017925033410956962,
+  "Haar": 31194197584929.33,
+  "shell_ratio": [
+    2.8073383230889357,
+    2.1567044860356113,
+    2.1567044860356104,
+    1.0396935765056514
+  ],
+  "dimensions": {
+    "(0, 12)": 10656,
+    "(0, 14)": 59680,
+    "(1, 10)": 1568,
+    "(1, 12)": 10020,
+    "(1, 14)": 61648,
+    "(0, 10)": 1600,
+    "(2, 10)": 1568,
+    "(2, 12)": 10020,
+    "(2, 14)": 61648,
+    "(3, 12)": 10912,
+    "(3, 14)": 59520,
+    "(3, 10)": 1344
+  }
+}
+	Command being timed: ".venv/bin/python su2-final/moment4.py"
+	User time (seconds): 99.76
+	System time (seconds): 0.82
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:40.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1266108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 309722
+	Voluntary context switches: 79
+	Involuntary context switches: 492
+	Swaps: 0
+	File system inputs: 40
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

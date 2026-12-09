@@ -1,0 +1,59 @@
+\begin{thebibliography}{1}
+
+\bibitem{Araki1990}
+Huzihiro Araki.
+\newblock On an inequality of {Lieb} and {Thirring}.
+\newblock {\em Letters in Mathematical Physics}, 19(2):167--170, 1990.
+\newblock DOI \url{https://doi.org/10.1007/BF01045887}.
+
+\bibitem{Baricz2010}
+{\'A}rp{\'a}d Baricz.
+\newblock Tur{\'a}n type inequalities for modified {Bessel} functions.
+\newblock {\em Bulletin of the Australian Mathematical Society},
+  82(2):254--264, 2010.
+\newblock DOI \url{https://doi.org/10.1017/S000497271000002X}; Thm.~2.1.
+
+\bibitem{deForcrandSmekal}
+Philippe de~Forcrand and Lorenz von Smekal.
+\newblock 't {Hooft} loops, electric flux sectors, and confinement in {SU(2)}
+  {Yang-Mills} theory.
+\newblock {\em Physical Review D}, 66(1):011504, 2002.
+\newblock DOI \url{https://doi.org/10.1103/PhysRevD.66.011504};
+  arXiv:hep-lat/0107018v2 (first posted 2001).
+
+\bibitem{Luscher1977}
+M.~L{\"u}scher.
+\newblock Construction of a selfadjoint, strictly positive transfer matrix for
+  {Euclidean} lattice gauge theories.
+\newblock {\em Communications in Mathematical Physics}, 54(3):283--292, 1977.
+\newblock DOI \url{https://doi.org/10.1007/BF01614090}.
+
+\bibitem{SussmanAlpoge2026}
+Curvature observables, dynamics, and conditional confinement in
+  three-dimensional lattice {Yang--Mills} theory.
+\newblock File \texttt{YM3/YMM2.pdf} at commit 52cee13, revision of 27 October
+  2026;
+  \url{https://raw.githubusercontent.com/ethanwsussman/Yang--Mills-LLM-experiment/52cee131db140d7467cab4a263a1f04aa15a260f/YM3/YMM2.pdf},
+  2026.
+\newblock Unsigned manuscript in the
+  \texttt{ethanwsussman/Yang--Mills-LLM-experiment} repository; work in
+  progress per the repository README.
+
+\bibitem{YMgroup2026}
+{Yang--Mills group}.
+\newblock Validation of the {OpenAI} {Yang--Mills} construction.
+\newblock Assessment dated 10 November 2026;
+  \url{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf},
+  2026.
+\newblock Refers to the delivery of 28 October 2026.
+
+\bibitem{OpenAIYMrepo}
+{yang-mills-group}.
+\newblock {Wilson} {Yang--Mills} comparators.
+\newblock Repository \texttt{OpenAI-YM-20261104}, snapshot 24 November 2026;
+  \url{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317},
+  2026.
+\newblock The 10 November assessment identifies \texttt{OpenAI-YM-20261028} as
+  its source.
+
+\end{thebibliography}

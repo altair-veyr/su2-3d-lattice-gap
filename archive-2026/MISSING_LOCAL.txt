@@ -1,0 +1,74 @@
+# Files NOT in the archive and NOT in the local project folder: present only in workstation_backup/ (outside the archive) or on the workstation.
+# Generated 2026-12-05 by comparing ls certify-ff with ls workstation_backup/certify-ff (read-only). workstation itself was not contacted.
+## In workstation_backup/certify-ff/ but not in certify-ff/:
+  assemble-recheck.log
+  baseline-replay-cfb.log
+  cff2.log
+  cff2.time
+  columns-cfb.log
+  columns-time-cfb.log
+  control-refined.log
+  extras-1.55-cfb.log
+  extras-1.55-time-cfb.log
+  extras-1.65-cfb.log
+  extras-1.65-time-cfb.log
+  extras-1.6-cfb.log
+  extras-1.6-time-cfb.log
+  extras-1.7-cfb.log
+  extras-1.7-time-cfb.log
+  extras-1.85-cfb.log
+  extras-1.85-time-cfb.log
+  extras-1.8-cfb.log
+  extras-1.8-time-cfb.log
+  extras-1.9-cfb.log
+  extras-1.9-time-cfb.log
+  extras-cfb.log
+  extras-run-cfb.log
+  ingredients-run-cfb.log
+  initial-cfb.log
+  levers-e10.log
+  orbits-cfb.log
+  orbits-time-cfb.log
+  preliminary-e10.log
+  preview-cfb.log
+  purity-1.85-e10.log
+  purity-1.8-e10.log
+  purity-1.9-e10.log
+  purity-2.0-e10.log
+  q11-cfb.log
+  q11-time-cfb.log
+  q12-cfb.log
+  q12-time-cfb.log
+  rayleigh4-cfb.log
+  rayleigh4-recheck.log
+  rayleigh4.time
+  rayleigh4-time-cfb.log
+  rayleigh8-cfb.log
+  rayleigh8-recheck.log
+  rayleigh8.time
+  rayleigh8-time-cfb.log
+  rayleigh_source.py
+  refined-cfb.log
+  refined-time-cfb.log
+  replay-cfb.log
+  right-cfb.log
+  sensitivity-cff4.log
+  shell4.log
+  shell4-mb.log
+  shell4-mb.time
+  shell4.time
+  smoke-cfb.log
+  strand_source.py
+  temple-1.55-cfb.log
+  temple-1.55-time-cfb.log
+  temple-1.8-cfb.log
+  temple-1.8-time-cfb.log
+  temple-1.9-cfb.log
+  temple-1.9-time-cfb.log
+  temple-initial-run-cfb.log
+  temple-last-run-cfb.log
+  temple-right-run-cfb.log
+  validate-recheck.log
+## Only on the workstation (not in workstation_backup/): directories band-grid/runs/, band-grid-2/runs/{purity-e6,ray-support,verify}/, band-grid-2/lemma-data/ (identical to lemma-M/out/cert2_*_200.json, per band-grid-2/README.md), band-grid/reference/ (copies of review-e10/basis_count.py, tail_e10.py).
+
+# UPDATE 2026-12-07: all files listed above were retrieved from the workstation into the project folder and are now in MANIFEST.sha256 (see ENVIRONMENT.md, "Update 7 Dec 2026").

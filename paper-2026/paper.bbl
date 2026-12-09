@@ -1,0 +1,271 @@
+\begin{thebibliography}{10}
+
+\bibitem{AdhikariCao2025}
+Arka Adhikari and Sky Cao.
+\newblock Correlation decay for finite lattice gauge theories at weak coupling.
+\newblock {\em Annals of Probability}, 53(1):140--174, 2025.
+\newblock arXiv:2202.10375.
+
+\bibitem{Araki1990}
+Huzihiro Araki.
+\newblock On an inequality of {Lieb} and {Thirring}.
+\newblock {\em Letters in Mathematical Physics}, 19(2):167--170, 1990.
+\newblock DOI \url{https://doi.org/10.1007/BF01045887}.
+
+\bibitem{Balaban1985}
+Tadeusz Ba{\l}aban.
+\newblock Ultraviolet stability of three-dimensional lattice pure gauge field
+  theories.
+\newblock {\em Communications in Mathematical Physics}, 102:255--275, 1985.
+\newblock Cited from the project survey \texttt{lit-2026/}; statements quoted
+  from memory there, paper not opened.
+
+\bibitem{Baricz2010}
+{\'A}rp{\'a}d Baricz.
+\newblock Tur{\'a}n type inequalities for modified {Bessel} functions.
+\newblock {\em Bulletin of the Australian Mathematical Society},
+  82(2):254--264, 2010.
+\newblock DOI \url{https://doi.org/10.1017/S000497271000002X}; Thm.~2.1.
+
+\bibitem{BauerDAndreaFreytsisGrabowska2023}
+Christian~W. Bauer, Irian~D. D'Andrea, Marat Freytsis, and Dorota~M. Grabowska.
+\newblock A new basis for {H}amiltonian {SU}(2) simulations, 2023.
+\newblock arXiv:2307.11829.
+
+\bibitem{BurgioEtAl2000}
+G.~Burgio, R.~De~Pietri, H.~A. Morales-T{\'e}cotl, L.~F. Urrutia, and J.~D.
+  Vergara.
+\newblock The basis of the physical {H}ilbert space of lattice gauge theories.
+\newblock {\em Nuclear Physics B}, 2000.
+\newblock arXiv:hep-lat/9906036.
+
+\bibitem{CaoNissimSheffield2025}
+Sky Cao, Ron Nissim, and Scott Sheffield.
+\newblock Dynamical approach to area law for lattice {Y}ang--{M}ills, 2025.
+\newblock arXiv:2509.04688.
+
+\bibitem{Chatterjee2018YMprob}
+Sourav Chatterjee.
+\newblock {Y}ang--{M}ills for probabilists, 2018.
+\newblock arXiv:1803.01950.
+
+\bibitem{DavoudiRaychowdhuryShaw2021}
+Zohreh Davoudi, Indrakshi Raychowdhury, and Andrew Shaw.
+\newblock Search for efficient formulations for {H}amiltonian simulation of
+  non-{A}belian lattice gauge theories.
+\newblock {\em Physical Review D}, 104:074505, 2021.
+\newblock arXiv:2009.11802.
+
+\bibitem{deForcrandSmekal}
+Philippe de~Forcrand and Lorenz von Smekal.
+\newblock 't {Hooft} loops, electric flux sectors, and confinement in {SU(2)}
+  {Yang-Mills} theory.
+\newblock {\em Physical Review D}, 66(1):011504, 2002.
+\newblock DOI \url{https://doi.org/10.1103/PhysRevD.66.011504};
+  arXiv:hep-lat/0107018v2 (first posted 2001).
+
+\bibitem{DLMF34}
+{NIST} digital library of mathematical functions, chapter 34: 3j, 6j, 9j
+  symbols.
+\newblock \url{https://dlmf.nist.gov/34}.
+\newblock Opened by the project referee in \texttt{review-insertion/}.
+
+\bibitem{Dobrushin1970}
+R.~L. Dobrushin.
+\newblock Definition of random variables by conditional distributions.
+\newblock {\em Theory of Probability and its Applications}, 15(3):458--486,
+  1970.
+
+\bibitem{DobrushinShlosman1987}
+R.~L. Dobrushin and S.~B. Shlosman.
+\newblock Completely analytical interactions: constructive description.
+\newblock {\em Journal of Statistical Physics}, 46:983--1014, 1987.
+
+\bibitem{EbelKennedyRychkov2025}
+Nikolay Ebel, Tom Kennedy, and Slava Rychkov.
+\newblock Tensor renormalization group meets computer assistance, 2025.
+\newblock arXiv:2506.03247.
+
+\bibitem{Edmonds}
+A.~R. Edmonds.
+\newblock {\em Angular Momentum in Quantum Mechanics}.
+\newblock Princeton University Press, 1957.
+\newblock Cited from memory (Chapters 3 and 6).
+
+\bibitem{GossetMozgunov2015}
+David Gosset and Evgeny Mozgunov.
+\newblock Local gap threshold for frustration-free spin systems, 2015.
+\newblock arXiv:1512.00088.
+
+\bibitem{Knabe1988}
+Stefan Knabe.
+\newblock Energy gaps and elementary excitations for certain {VBS}-quantum
+  antiferromagnets.
+\newblock {\em Journal of Statistical Physics}, 52:627--638, 1988.
+\newblock DOI \url{https://doi.org/10.1007/BF01019721}; cited from memory and
+  from the link supplied by \texttt{review-paper-astra/}.
+
+\bibitem{KochSchenkelWittwer1996}
+Hans Koch, Alain Schenkel, and Peter Wittwer.
+\newblock Computer-assisted proofs in analysis and programming in logic: a case
+  study.
+\newblock {\em SIAM Review}, 1996.
+
+\bibitem{KogutSusskind1975}
+John Kogut and Leonard Susskind.
+\newblock Hamiltonian formulation of {W}ilson's lattice gauge theories.
+\newblock {\em Physical Review D}, 11(2):395--408, 1975.
+
+\bibitem{Lanford1982}
+Oscar~E. Lanford, III.
+\newblock A computer-assisted proof of the {F}eigenbaum conjectures.
+\newblock {\em Bulletin of the American Mathematical Society (N.S.)},
+  6(3):427--434, 1982.
+
+\bibitem{LemmXiang2022}
+Marius Lemm and David Xiang.
+\newblock Quantitatively improved finite-size criteria for spectral gaps.
+\newblock {\em Journal of Physics A}, 2022.
+\newblock arXiv:2112.07756.
+
+\bibitem{Luscher1977}
+Martin L{\"u}scher.
+\newblock Construction of a selfadjoint, strictly positive transfer matrix for
+  {E}uclidean lattice gauge theories.
+\newblock {\em Communications in Mathematical Physics}, 54(3):283--292, 1977.
+
+\bibitem{Martinelli1999}
+Fabio Martinelli.
+\newblock Lectures on {G}lauber dynamics for discrete spin models.
+\newblock In {\em Lectures on Probability Theory and Statistics
+  ({S}aint-{F}lour, 1997)}, volume 1717 of {\em Lecture Notes in Mathematics},
+  pages 93--191. Springer, 1999.
+
+\bibitem{MartinelliOlivieri1994}
+Fabio Martinelli and Enzo Olivieri.
+\newblock Approach to equilibrium of {G}lauber dynamics in the one phase
+  region. {I}. the attractive case.
+\newblock {\em Communications in Mathematical Physics}, 161:447--486, 1994.
+
+\bibitem{Misumi2026}
+Tatsuhiro Misumi.
+\newblock {Mass gap for SU(2) lattice gauge theory on $\mathbb R^2\times T^2$
+  with 't~Hooft flux at weak coupling}.
+\newblock arXiv:2612.00849 (1 December 2026), 2026.
+\newblock Title paraphrased from the project survey \texttt{lit-2026/}; read
+  there in part.
+
+\bibitem{Munster1981}
+Gernot M{\"u}nster.
+\newblock Strong coupling expansions for the mass gap in lattice gauge
+  theories.
+\newblock {\em Nuclear Physics B}, 190:439--453, 1981.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler.
+\newblock Gauge field theories on a lattice.
+\newblock {\em Annals of Physics}, 110(2):440--471, 1978.
+
+\bibitem{Park2026}
+Junhu Park.
+\newblock An explicit volume- and rank-uniform transfer-matrix gap for {W}ilson
+  {SU}($n$) lattice gauge theory at strong coupling.
+\newblock Zenodo, v1, 19 November 2026, 2026.
+\newblock \url{https://zenodo.org/records/24363113}.
+
+\bibitem{Pei2026}
+Yan~Ru Pei.
+\newblock Positive-temperature spin-glass order on the three-dimensional
+  {M}igdal--{K}adanoff lattice, 2026.
+\newblock arXiv:2609.38220.
+
+\bibitem{RaychowdhuryStryker2020}
+Indrakshi Raychowdhury and Jesse~R. Stryker.
+\newblock Loop, string, and hadron dynamics in {SU}(2) {H}amiltonian lattice
+  gauge theories.
+\newblock {\em Physical Review D}, 2020.
+\newblock arXiv:1912.06133.
+
+\bibitem{Remondiere2026}
+K{\'e}vin R{\'e}mondi{\`e}re.
+\newblock A scalar finite-volume criterion for a continuum mass gap in {SU(2)}
+  lattice gauge theory: the doubling test in dimensions four and three, its
+  continuum assembly and its converse.
+\newblock Zenodo, v1.3.2 (16 November 2026), DOI 10.5281/zenodo.24287758;
+  \url{https://zenodo.org/records/24287758}, 2026.
+\newblock Not peer reviewed.
+
+\bibitem{RobsonWebber1980}
+D.~Robson and D.~M. Webber.
+\newblock Gauge theories on a small lattice.
+\newblock {\em Zeitschrift f{\"u}r Physik C}, 7:53--60, 1980.
+
+\bibitem{Romanov2026}
+Tristan Romanov.
+\newblock Three-dimensional lattice {Y}ang--{M}ills theory in a forest gauge: a
+  {D}obrushin range and a certified curvature bound.
+\newblock ai.vixra.org 2610.0069v1, 2026.
+\newblock \url{https://ai.vixra.org/pdf/2610.0069v1.pdf}.
+
+\bibitem{Seiler1982}
+E.~Seiler.
+\newblock {\em Gauge Theories as a Problem of Constructive Quantum Field Theory
+  and Statistical Mechanics}, volume 159 of {\em Lecture Notes in Physics}.
+\newblock Springer, 1982.
+
+\bibitem{Shen2026}
+Hao Shen.
+\newblock Mass gap for three-dimensional lattice yang--mills theory with one
+  arbitrary coupling.
+\newblock arXiv:2611.39042 (28 November 2026), 2026.
+\newblock Title paraphrased from the project survey \texttt{lit-2026/};
+  Theorem~1.1 read there. To be checked against the arXiv record.
+
+\bibitem{ShenZhuZhu2023}
+Hao Shen, Rongchan Zhu, and Xiangchan Zhu.
+\newblock A stochastic analysis approach to lattice {Y}ang--{M}ills at strong
+  coupling.
+\newblock {\em Communications in Mathematical Physics}, 400, 2023.
+\newblock arXiv:2204.12737.
+
+\bibitem{SussmanAlpoge2026}
+Ethan~W. Sussman and Levent Alpoge.
+\newblock {Y}ang--{M}ills-{LLM}-experiment (documents ym3\_i, ym3\_ii, ymm2).
+\newblock GitHub repository; file \texttt{YM3/YMM2.pdf} read at commit 52cee13
+  (revision of 27 October 2026); work in progress, declared largely written by
+  LLMs and not vetted, 2026.
+\newblock \url{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment}.
+
+\bibitem{Temple1928}
+G.~Temple.
+\newblock The theory of {Rayleigh's} principle as applied to continuous
+  systems.
+\newblock {\em Proceedings of the Royal Society of London A}, 119:276--293,
+  1928.
+\newblock Cited from memory.
+
+\bibitem{Wilson1974}
+Kenneth~G. Wilson.
+\newblock Confinement of quarks.
+\newblock {\em Physical Review D}, 10(8):2445--2459, 1974.
+\newblock DOI \url{https://doi.org/10.1103/PhysRevD.10.2445}; link supplied by
+  the project referee \texttt{review-paper-astra/}.
+
+\bibitem{YMgroup2026}
+{Yang--Mills group}.
+\newblock Validation of the {OpenAI} {Yang--Mills} construction.
+\newblock Assessment dated 10 November 2026;
+  \url{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf},
+  2026.
+\newblock Refers to the delivery of 28 October 2026.
+
+\bibitem{OpenAIYMrepo}
+{yang-mills-group}.
+\newblock {Wilson} {Yang--Mills} comparators.
+\newblock Repository \texttt{OpenAI-YM-20261104}, snapshot 24 November 2026;
+  \url{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317},
+  2026.
+\newblock The 10 November assessment identifies \texttt{OpenAI-YM-20261028} as
+  its source.
+
+\end{thebibliography}

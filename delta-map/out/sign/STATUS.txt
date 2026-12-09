@@ -1,0 +1,5 @@
+BKG queue jobs_sign.txt — status at 2026-12-08 06:40:45  (host workstation)
+load1 = 28.93 ; own jobs running = 0 / max 12 ; MAXLOAD = 30
+jobs: total 64 ; launched in this run 64 ; skipped (already done) 0 ; done markers 64
+result lines saved: 29728 ; last result written: 2026-12-08 06:40:35.989576947 +0100 ~/mass_gap_YM/out_sign/dm_N08_b2.0000_c18.jsonl
+state: FINISHED at 2026-12-08 06:40:45; jobs without a done marker: 0

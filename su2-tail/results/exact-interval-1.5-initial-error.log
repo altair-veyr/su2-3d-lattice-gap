@@ -1,0 +1,22 @@
+shells {0: (8,), 1: (7,), 2: (7,), 3: (6, 8)} cutoff 14
+  prefill 163s
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "~/gap_haldene/su2-tail/tail.py", line 189, in main
+    beta = Fraction(value) if args.interval else float(value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/gap_haldene/su2-tail/tail.py", line 286, in hybrid
+    leak0 = base.get(f"leak_{c}", ar.I(0))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/gap_haldene/su2-tail/tail.py", line 387, in neutral_rows
+    dtype=object if rigorous else float)
+         ^^^^^^^^^^^^^^^^^^^
+  File "~/gap_haldene/su2-tail/certify.py", line 46, in __mul__
+    other = self.enclose(other)
+            ^^^^^^^^^^^^^^^^^^^
+  File "~/gap_haldene/su2-tail/certify.py", line 26, in enclose
+    number = Fraction(value)
+             ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/fractions.py", line 264, in __new__
+    raise TypeError("argument should be a string "
+TypeError: argument should be a string or a Rational instance

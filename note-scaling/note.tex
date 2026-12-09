@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=25mm,vmargin=25mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\proved}{\textsc{proved}}
+\newcommand{\pgiven}{\textsc{proved given}}
+\newcommand{\cert}{\textsc{certified under stated hypotheses}}
+\newcommand{\numer}{\textsc{numerical}}
+\newcommand{\estim}{\textsc{estimate}}
+\newcommand{\conj}{\textsc{conjecture}}
+\newcommand{\lit}{\textsc{literature}}
+\newcommand{\status}[2]{\par\nobreak\smallskip{\raggedright\noindent\textit{Status:} #1. \textit{Review:} #2.\par}\smallskip}
+\newcommand{\folder}[1]{\texttt{#1}}
+
+\title{The doubling defect of three-dimensional $SU(2)$ Wilson theory\\ at fixed physical box size:\\ a reduction of the gap problem and numerical evidence}
+\author{Alberto Francescato\\ \small Independent researcher; Vega project (\texttt{mass\_gap\_YM})\\ \small Prepared with AI assistance; companion note to \cite{Francescato2026}}
+\date{Draft, 9 December 2026, revised after a model referee \quad --- \quad not peer reviewed}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+For three-dimensional $SU(2)$ lattice gauge theory with the Wilson action, the companion paper \cite{Francescato2026} proves, with a computer-assisted certificate, a uniform gap of the slice transfer matrix for every $\beta\in[1.50,1.80]$, starting from a bound on the cubic doubling defect $\Delta(n;\beta)=8\log Z_{n^3}-\log Z_{(2n)^3}$ at $n=4$. Extending such a result to all $\beta$ requires the defect to be small on a box whose side grows with $\beta$. We state, in physical variables, an elementary reduction of the slice gap at every $\beta\ge1.5$ to three open statements about one box of fixed physical size. It is the project's form of the \emph{box inequality} of the Sussman--Alp\"oge programme \cite{SussmanAlpoge2026}, to whom the scheme is due. We then present a Monte Carlo map of $\Delta(n;\beta)$ for $n=4,\dots,12$ (thermodynamic integration; for $n\ge8$ the integral is anchored by the \emph{assumption} $\Delta=0$ at a starting coupling). In bare units $4n/\beta$ the size at which $\Delta$ reaches a given level drifts upwards with $n$. With a physical scale taken from literature fits, which include a correction $1+c/\beta$ in the relation between $\beta$ and the lattice spacing, the threshold sizes for $n=4,\dots,12$ agree within about $1\%$ rms at the levels $0.25$ and $0.5$: an effective rescaling consistent over the observed range. Such a correction absorbs drifts of order $1/n$; an asymptotic logarithmic drift is not excluded. The level $1/20$ is reached at $L\,m\approx12$, $L\sqrt\sigma\approx2.6$ (\estim). We discuss the one-step defect, the monotonicity of $\Delta$ in $\beta$, and a Gaussian tail whose attribution to winding flux states is a hypothesis under test. None of this is a proof of the mass gap.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{Framework}\label{sec:intro}
+
+\paragraph{Setting.} $G=SU(2)$, Wilson action \cite{Wilson1974} with plaquette weight $\exp(\frac\beta2\tr U_p)$ on periodic cubic tori $n^3$; $\beta=4/(g^2a)$ with lattice spacing $a$ and dimensionful coupling $g^2$ (a mass in three dimensions). The \emph{cubic doubling defect} is
+\[
+ \Delta(n;\beta)=8\log Z_{n^3}(\beta)-\log Z_{(2n)^3}(\beta).
+\]
+It telescopes into three non-negative directional defects (purities of the transfer matrix) \cite[Secs.~2--3]{Francescato2026}. For a square spatial slice of side $M$ let $m_M(\beta)$ be the gap of the physical transfer matrix \cite{Luscher1977,OsterwalderSeiler1978} in lattice units; ``gap'' below always means this \emph{slice} gap. The \emph{physical size} of the box is the dimensionless number
+\[
+ \ell:=g^2L=g^2na=\frac{4n}{\beta},
+\]
+and a lattice gap gives $m/g^2=\beta m_M/4$.
+
+\paragraph{The companion paper.} We use, without repeating proofs, two results of \cite{Francescato2026}.
+\begin{itemize}
+\item \emph{Ordinary doubling lemma} \cite[Lemma 3.3]{Francescato2026} (\proved, model-reviewed): if $\Delta(n_0;\beta)\le0.050$ then $m_M(\beta)>c(0.050)/n_0$ for every square slice $M\ge n_0$ at the same $\beta$, with $c(0.050)=\frac14\log\frac{500}{147}\ge0.3060$; with $0.031$ in place of $0.050$, $c(0.031)=\frac12\log\frac{500}{147}\ge0.6120$. The doubling of $\Delta$ is internal to its proof. A corollary of the three-step map \cite[Lemma 3.2]{Francescato2026} is $\Delta(2n)\le16\,\Delta(n)^2$ for $\Delta(n)\le0.031$ (rational majorant checked at $0.031$ in \folder{endpoint-lemma/constants.py}; the extension to smaller $\Delta$ uses the non-negative coefficients of the majorant map divided by $\Delta^2$; checked by the referee \folder{review-note-scaling/}).
+\item \emph{Seed} \cite[Sec.~6 and Theorem 7.1]{Francescato2026} (\cert): $\Delta(4;\beta)<0.031$ for $\beta\in[1.50,1.76]$ and $<0.050$ on $(1.76,1.80]$, cell by cell. Hence a uniform slice gap on the band, with $m/g^2>0.612\cdot1.50/16$ on $[1.50,1.76]$ and $>0.306\cdot1.76/16=0.03366$ on $(1.76,1.80]$. The uniqueness statements of \cite{Francescato2026} concern periodic limits only.
+\end{itemize}
+
+\paragraph{The middle band.} For $\beta>1.80$ no certificate is available, and none is realistic by brute force: transfer-matrix certificates reach about $\beta\approx2.25$ at $n=2$ (\folder{seed-up/}, \estim). At fixed $n$ and weak coupling a leading-order perturbative count gives $\Delta(n;\beta)\simeq7\log\beta$ (\folder{study-monotonicity/} \S Q2.3). The statement actually needed for $n=n(\beta)$ is that small boxes fail at weak coupling: Proposition 18.5(c) of \cite{SussmanAlpoge2026}, given their UV theorem (YMM1:D), asserts that for every $\beta\ge\beta_\flat$ the directional defect satisfies $e(l)>0.069$ for every integer $3\le l\le t_\circ\beta/(16L)$; since $e(n)\le\Delta(n)$ \cite[Sec.~5]{Francescato2026}, a bound $\Delta(n;\beta)\le0.050$ at large $\beta$ requires $n>t_\circ\beta/(16L)$, i.e.\ a side at least \emph{linear} in $\beta$. Taking $n(\beta)\propto\beta$, a box of \emph{fixed physical size}, is the simplest choice compatible with this lower bound; it is the choice studied here, not a consequence of it.
+
+\paragraph{Priority, and what exactly Sussman--Alp\"oge state.} The scheme is due to Sussman and Alp\"oge \cite{SussmanAlpoge2026} (read in \folder{sa-3d/}, \texttt{YMM2.pdf} at commit 52cee13; declared work in progress, largely written by language models and not vetted). Several of their objects are close to ours but not identical:
+\begin{itemize}
+\item their Theorem BI(a) uses the \emph{cubic} defect $X(l)=8F(l,l,l)-F(2l,2l,2l)$, which is exactly our $\Delta(l)$, and the \emph{cube condition} $X(l_0)\le1/20$ at one side $l_0\ge3$;
+\item their box inequality BI (Def.~19.1) is stated for the \emph{directional} defect $e(l)=2F(l,2l,2l)-F(2l,2l,2l)\le x_0\le0.069$, along a sequence of geometric cutoffs $a_K=L^{-K}$ ($L$ an odd blocking factor);
+\item their Theorem BM (``one cutoff decides'') uses $X_K=D_{L}$, the defect for the blocking factor $L$, with explicit cutoff margins $\eta_K\le C K^{p_0}L^{-K/10}$ and constants that make it unusable in practice ($L>2.13\cdot10^{19}$);
+\item $\delta_\infty(t)$, $t=\ell/b$, is the continuum limit of their \emph{excess} $\delta=F_0-|N|P$ (free energy minus volume times pressure), not of $\Delta$; the small-box behaviour $\delta_\infty\approx\log(1/t)+2.09$ belongs to $\delta_\infty$, and BI holds iff $\delta_\infty(t_0)<0.008625$ for some $t_0$. Item (6) of their Theorem BM asserts, within their framework, that the cutoff limit $D_\infty(t)$ exists and depends on $t$ only.
+\end{itemize}
+Our Proposition~\ref{prop:R} uses instead a hypothesis on $\Delta=D_2$ \emph{at every cutoff} $\beta\ge\beta_1$. They state that ``the box inequality itself is an additional input''. Our contributions are modest: (i) tying the fixed-size statement to the certified seed and the ordinary lemma at single $\beta$, with explicit constants (\S\ref{sec:red}); (ii) a numerical map of $\Delta$ (\S\ref{sec:map}); (iii) a scaling analysis in physical units (\S\ref{sec:scaling}); (iv) a summary of the monotonicity question (\S\ref{sec:mono}).
+
+\paragraph{Status labels.} \proved: a written proof exists (here or in a cited, reviewed source). \cert: interval or directed-rounding computation with listed hypotheses. \numer: floating point or Monte Carlo, with statistical errors. \estim: a numerical reading that involves fits, extrapolations or literature values beyond their validated range. \conj: an open statement. \lit: a value read in a cited source. Folder names in \texttt{typewriter} refer to the project repository.
+
+%======================================================================
+\section{The defect at fixed physical size}\label{sec:cont}
+
+\begin{hypothesis}[Fixed-size continuum limit]\label{hyp:cont}
+For every $\ell>0$, $\Delta(n;\beta)\to\Delta_\infty(\ell)$ as $\beta\to\infty$ with $4n/\beta=\ell$ (along integer $n$).
+\end{hypothesis}
+\status{\conj}{argument checked by model referees (\folder{review-fixed-box/}, Claude Opus; \folder{review-note-scaling/}, GPT Sol)}
+
+\emph{Heuristic.} The expectation is that, the three-dimensional theory being superrenormalizable, the ultraviolet divergences of $\log Z$ are local and proportional to the volume (a standard expectation, not documented here). A torus has no boundary, and $8\log Z_{n^3}-\log Z_{(2n)^3}$ compares volumes $8n^3$ and $(2n)^3$ at the same $\beta$, so all extensive terms cancel exactly. This cancellation is \emph{not} sufficient for the limit: the non-extensive powers of $\beta$ and $n$ (measure of the flat moduli, $\log\det'$ of the fluctuation operator) must combine into a function of $4n/\beta$, and convergence must be shown. Sussman--Alp\"oge claim the analogous statement for $D_L$ within their framework (Theorem BM(6)).
+
+\emph{Exact two-dimensional check} (\numer\ on an exact formula; \folder{review-fixed-box/twoD\_fixed\_area.py}). For $SU(2)$ in two dimensions, $Z_N=\sum_{d}(2I_d(\beta)/\beta)^N$ on a torus with $N$ plaquettes. At fixed physical area $\alpha=4n^2/\beta$ the two-dimensional defect converges from below with error $\propto n^{-2}$ (fitted exponent $1.99$--$2.00$ for $\alpha=0.5,\dots,20$) and no $\log n$ term; e.g.\ at $\alpha=10$: $\Delta_\infty=0.09316$, $n=4$: $0.06956$, $n=128$: $0.09313$. Two dimensions have no propagating gluons, so this does not test the three-dimensional determinants.
+
+%======================================================================
+\section{The reduction}\label{sec:red}
+
+The threshold $1/20=0.050$ coincides with the third row of the ordinary lemma.
+\begin{description}
+\item[(A) continuum.] There are $\ell_0,\delta,\eta>0$ with $\Delta_\infty(\ell)\le\frac1{20}-2\eta$ for all $\ell\in[\ell_0,\ell_0+\delta]$.
+\item[(B) UV at fixed size.] There is $\beta_1$ with $|\Delta(n;\beta)-\Delta_\infty(4n/\beta)|\le\eta$ for all $\beta\ge\beta_1$ and all $n$ with $4n/\beta\in[\ell_0,\ell_0+\delta]$.
+\item[(C) window.] For every $\beta\in(1.80,\beta_1']$, $\beta_1':=\max(\beta_1,4/\delta)$, there is an integer $n(\beta)$ with $\Delta(n(\beta);\beta)<\frac1{20}$ (by a certificate or an analytic proof) and $4n(\beta)/\beta\le\ell_{\max}$.
+\end{description}
+All three are \conj. Only the combination (AB) is used: \emph{there are $\ell_0,\delta,\beta_1$ with $\Delta(n;\beta)<1/20$ whenever $\beta\ge\beta_1$ and $4n/\beta\in[\ell_0,\ell_0+\delta]$}; the existence of $\Delta_\infty$ is not needed, and (A)+(B) is a heuristic splitting of (AB).
+
+\begin{proposition}[Reduction R]\label{prop:R}
+Assume the seed certificate of \cite{Francescato2026}, (A), (B), (C), and $\ell_{\max}\ge\ell_0+\delta$. Then for every $\beta\ge1.5$ there is $n(\beta)$ with $4n(\beta)/\beta\le\max(\ell_{\max},10.7)$ such that, for every square slice $M\ge n(\beta)$,
+\[
+ \frac{m}{g^2}=\frac{\beta\,m_M(\beta)}4>\min\Bigl\{0.0336,\ \frac{0.306}{\ell_{\max}}\Bigr\}.
+\]
+\end{proposition}
+\begin{proof}
+\emph{$\beta\in[1.50,1.80]$:} main theorem of \cite{Francescato2026} with $n=4$ ($4n/\beta\le10.7$): $m/g^2>0.0336$; on $[1.50,1.76]$ the seed is below $0.031$ and the second row of the ordinary lemma is used. \emph{$\beta\in(1.80,\beta_1']$:} by (C) and the third row, $m_M>0.3060/n(\beta)$, so $m/g^2>0.306\,\beta/(4n(\beta))\ge0.306/\ell_{\max}$. \emph{$\beta>\beta_1'$:} put $n:=\lceil\ell_0\beta/4\rceil$. Then $0\le4n/\beta-\ell_0<4/\beta<\delta$. By (B) and (A), $\Delta(n;\beta)\le\frac1{20}-\eta$, and the ordinary lemma gives $m/g^2>0.306\,\beta/(4n)\ge0.306/\ell_{\max}$.
+\end{proof}
+\status{\pgiven\ (A), (B), (C) and the seed certificate}{model referees \folder{review-fixed-box/} (Claude Opus) and \folder{review-note-scaling/} (GPT Sol), corrections applied}
+
+\begin{remark}\label{rem:R}
+(i) Proposition~\ref{prop:R} has no new mathematical content: it is the assembly Theorem~1 of \folder{architecture/} (there with threshold $0.031$) extended to $0.050$, written in physical variables. (ii) Only two tori enter, of sizes $\ell$ and $2\ell$. The conclusion is a slice gap; the area law and uniqueness of the periodic limit need the further steps of \cite{Francescato2026}. (iii) The constant is poor: $\ell_{\max}$ must also cover the window, where the first plausible side is $n=4$ at $\beta\approx1.80$, $\ell\approx8.9$; realistically $m/g^2\gtrsim0.034$, about $1/45$ of the physical value $m/g^2\approx1.58$ (\lit: $m_{0^{++}}/\sqrt\sigma=4.716(21)$, $\sqrt\sigma/g^2=0.3351(8)$ \cite{LuciniTeper2002}; $4.718(43)$, $0.3353(18)$ \cite{Teper1999}). (iv) With certificates alone (C) cannot be closed: with $\beta_1\approx50$--$150$ (best explicit project estimate for (B), \folder{uv-continuum/}, \estim) it needs $n\approx90$--$260$.
+\end{remark}
+
+\paragraph{Where the difficulty is.} (A) is a non-perturbative statement about one box of size $O(1)$, i.e.\ the crossover, reduced to one number. No rigorous non-perturbative method is known at $\ell=O(1)$. (B) is an ultraviolet statement in the spirit of Ba{\l}aban's ultraviolet stability for three-dimensional lattice gauge theories \cite{Balaban1985} (abstract checked; we use nothing from it), but it asks for more than stability: convergence of a ratio of partition functions with a small error. The rest of the note measures $\Delta$ and asks whether the data are consistent with (A) at some $\ell_0$.
+
+%======================================================================
+\section{The numerical map of $\Delta$}\label{sec:map}
+
+\paragraph{Method} (\folder{delta-map/}; details in Appendix~\ref{app:repro}). Thermodynamic integration:
+\[
+ g(\beta):=\frac{d\Delta}{d\beta}=24n^3\bigl(p_n(\beta)-p_{2n}(\beta)\bigr),\qquad p_N=\langle\tfrac12\tr U_p\rangle_{N^3}.
+\]
+Plaquettes come from a heat bath (Kennedy--Pendleton \cite{KennedyPendleton1985} for large $\beta k$, rejection below) plus one overrelaxation per sweep; integrated autocorrelation times are $0.5$--$1$ sweep. Four chains per node; block errors (largest of binnings $\times1,\times2,\times4$). On a non-uniform grid, $\Delta=Wg$ with $W$ the Simpson (quadratic interpolation) matrix, and the covariance is $C=W\operatorname{diag}(s_g^2)W^{T}$ with independent nodes within a run. As a \emph{comparison} (not a guaranteed bound on the quadrature error, and not included in the error bars), the trapezoidal rule $W_{\rm trap}$ gives $\max|\Delta-\Delta_{\rm trap}|=0.016,\,0.008,\,0.004,\,0.008,\,0.016$ for $n=4,\dots,12$ (largest where $\Delta$ is large); $0.006$ at $n=4$, $\beta=2.75$, near threshold.
+
+\paragraph{The anchor for $n\ge8$.}\leavevmode\par\smallskip
+\noindent\fbox{\parbox{0.96\textwidth}{\textbf{Assumption.} For $n=8,10,12$ the integral starts at $B_0=3,3,4$ with $\Delta(n;B_0)=0$ \emph{assumed}; the zeros listed below $B_0$ in the tables are placeholders. At $B_0$ the bare size is $4n/B_0=10.7,\ 13.3,\ 12.0$, where $\Delta(4)$ and $\Delta(6)$ are compatible with $0$ within $0.01$--$0.02$: the assumption itself uses scaling at large $\ell$. For $n=8$ a full run from $\beta=0$ gives $\Delta(8;3)=0.0487\pm0.0507$ (\numer): compatible with $0$, but adding its central value moves $\ell_m(1/20)$ from $7.46$ to $8.10$ (Table~\ref{tab:anchor}). No such test exists for $n=10,12$. All statements about $n\ge8$ are conditional on the anchor.}}
+
+\paragraph{Results} (\numer, at measured nodes, conditional on the anchor). At $3\sigma$ (node by node), $\Delta<1/20$ for $\beta\le2.5$ ($n=4$), $\le2.0$ ($n=6$), $\le4.25$ ($n=8$), $\le3.25$ ($n=10$), $\le4.0$ ($n=12$); $\Delta>1/20$ from $\beta=3.0$, $4.25$, $5.5$, $6.5$, $7.75$ respectively. At $n=4$, $\beta\in[1.5,1.8]$, the data agree with the certificate ($\Delta(4;1.7)=0.005\pm0.004$).
+
+\paragraph{Thresholds.} The crossing $\beta_c$ of a level is the \emph{last upward linear crossing in $\beta$}. Its uncertainty is obtained by a Gaussian bootstrap of the nodes ($g\to g+s_g z$, $20\,000$ replicas, $\Delta=Wg$ in each replica), not from pointwise envelopes $\Delta\pm\sigma$. A replica is \emph{accepted} if it has an upward crossing and its value at the final node is at or above the level (final-node filter); the percentiles are conditional on acceptance. Table~\ref{tab:thr} gives the $16$--$84\%$ and $0.135$--$99.865\%$ percentiles, the fraction of replicas with several upward crossings and the fraction rejected, and the trapezoid shift (a comparison). In bare units the threshold \emph{increases slowly with $n$}: from $5.93$ ($n=4$) to $6.9$--$7.4$ ($n=10,12$) at level $1/20$ and from $4.95$ to $5.78$ at level $0.5$. At level $1/20$ the $n=10$ and $n=12$ crossings are poorly determined: $14\%$ and $24\%$ of the replicas cross more than once, and the $3\sigma$ ranges extend to $\ell_m\approx15$ and $13.5$.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/thresholds.tex}
+\caption{Size at which $\Delta(n;\beta)$ reaches a level (last upward crossing). Central values from the central integral; $[1\sigma]$ and $[3\sigma]$ are bootstrap percentiles ($16$--$84\%$, $0.135$--$99.865\%$). $\ell_0$ bare, $\ell_m$ glueball and $\ell_\sigma$ string scale, Eqs.~\eqref{eq:lm}--\eqref{eq:ls}. Percentiles are conditional on acceptance (upward crossing present and final node at or above the level). ``multi/rej.'': percentage of replicas with several upward crossings / rejected. ``trap'': shift of the central $\ell_m$ with the trapezoidal rule (a comparison, not an error bound). $n\ge8$ conditional on the anchor. \numer; the $n=4$ entries of $\ell_m$, and of $\ell_\sigma$ at levels $0.05$, $0.1$, extrapolate the literature fits (\estim). Generated by \folder{note-scaling/tables.py}.}
+\label{tab:thr}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\input{tables/anchor.tex}
+\caption{Sensitivity of $\ell_m$ at the threshold for $n=8$ to the anchor $\Delta(8;3)$: assumed $0$; central value of the full run from $0$; bootstrap including the anchor as $N(0.0487,0.0507)$, drawn independently of the campaign-2 nodes (an assumption: the node $\beta=3$ enters both integrals), percentiles conditional on acceptance. ``start above'': replicas whose first node is already at or above the level; ``no crossing'': replicas without an accepted upward crossing (some replicas that start above still cross upward later). \numer; \folder{note-scaling/tables.py} (agrees with \folder{review-note-scaling-2/output.txt}: $49.075\%$ and $30.735\%$ at $0.05$).}
+\label{tab:anchor}
+\end{table}
+
+%======================================================================
+\section{Scaling at fixed physical size}\label{sec:scaling}
+
+The drift of $\ell_0$ with $n$ has two readings: lattice corrections that vanish as $n\to\infty$, or a genuine $\log n$ term in $\Delta$ at fixed $\ell$ (then Hypothesis~\ref{hyp:cont} fails and Proposition~\ref{prop:R} would need reformulation). With bare units alone the data do not separate them (fits $A+B/n$ and $A+c\log n$ with similar $\chi^2$; \folder{fixed-box/README.md} \S4). A natural candidate for the first reading is that $\ell_0=4n/\beta$ is not the physical size: the relation between bare $\beta$ and the physical scale has a correction of relative order $1/\beta=O(g^2a)$.
+
+\paragraph{Physical scale.} We measure the box with two quantities, from fits to Teper's $SU(2)$ data \cite{Teper1999} (\lit, read in \folder{lit-continuum/}):
+\begin{align}
+ \text{glueball:}\quad &a\,m_{0^{++}}=\frac{6.3}{\beta}\Bigl(1+\frac{c}{\beta}\Bigr),\ c=0.9,\qquad \ell_m:=\frac{L\,m_{0^{++}}}{1.586}=3.972\,\frac n\beta\Bigl(1+\frac{c}{\beta}\Bigr),\label{eq:lm}\\
+ \text{string tension:}\quad &\beta_I\,a\sqrt\sigma=1.341-\frac{0.421}{\beta_I},\quad \beta_I=\beta\,\langle\tfrac12\tr U_p\rangle,\qquad \ell_\sigma:=\frac{L\sqrt\sigma}{0.3351}.\label{eq:ls}
+\end{align}
+\emph{Origin of the coefficients.} Eq.~\eqref{eq:ls} is Teper's Eq.~(67), fitted for $\beta\ge3.0$, with the mean-field coupling $\beta_I$ of his Eq.~(36); the plaquette is our measured $p_{2n}$ at the crossing. Eq.~\eqref{eq:lm} is a project fit (\folder{lit-continuum/} \S3): $6.3\approx4.718\times1.341$ (mass ratio of Teper's Tab.~28 times the string normalisation), and $c=0.9$ is a coefficient of the \emph{string tension} transferred to the mass (assuming $m/\sqrt\sigma$ constant): Teper's bare-$\beta$ fit, Eq.~(63), $\beta a\sqrt\sigma=1.324(12)+1.20(11)/\beta$ for $\beta\ge4.5$, gives $c=1.20/1.324=0.906$, with an uncertainty of roughly $\pm0.08$ that is only indicative (intercept and slope are anticorrelated and their covariance is not published); his Eq.~(65), with a $1/\beta^2$ term and $\beta\ge3.0$, gives $0.95(38)/1.337\approx0.7$. The uncertainty of the scale setting is not propagated into $\ell_m$ or $\ell_\sigma$. The form was compared with Teper's masses (Tab.~23) only for $\beta\ge3.75$ (e.g.\ $2.10$ against $2.07(9)$ at $\beta=3.75$). Teper's Eq.~(49), on $O(a^2)$ corrections, concerns ratios of masses, not the $\beta$--$a$ relation. The normalisations $1.586$ and $0.3351$ convert to units of $g^2$: $0.3351(8)$ is the $SU(2)$ value of Lucini--Teper \cite[Tab.~5]{LuciniTeper2002}, whose $m/g^2=4.716(21)\times0.3351(8)=1.580$ is $0.4\%$ below the $1.586$ used here (a $0.4\%$ rescaling of $\ell_m$, the same for all $n$). The two scale settings are not independent (same data set) but use different bare variables.
+\emph{Out of domain} (\estim): all $n=4$ crossings ($\beta_c=2.70$--$3.24$) lie below $3.75$ for the glueball form and, at levels $0.05$ and $0.1$, below $3.0$ for Eq.~\eqref{eq:ls}; for $n\ge6$ all crossings have $\beta_c\ge3.80$; the coefficient $c$ itself is fitted for $\beta\ge4.5$.
+
+\paragraph{Result: an effective rescaling consistent on $n=4,\dots,12$} (\numer\ + \lit\ fits). In physical units the thresholds of all sides agree (Tables~\ref{tab:thr} and~\ref{tab:spread}). At levels $0.25$ and $0.5$ the rms spread over $n=4,\dots,12$ is $1.0/0.8\%$ (glueball) and $1.5/0.9\%$ (string), against $5.7/5.6\%$ in bare units; for $n\ge6$ the two scales agree entry by entry within $1.5\%$ ($4.5\%$ at $n=4$, extrapolated). At level $0.1$ the rms spread is $2$--$3\%$; at $1/20$ it is $4.4\%$, driven by the poorly determined $n=10,12$ crossings. Two cautions limit this statement.
+\begin{itemize}
+\item \emph{What the correction can absorb.} Since $\beta_c\propto n$ at nearly fixed threshold, a factor $1+c/\beta$ absorbs any drift of order $1/n$ in $\ell_0$. If $c$ is optimised on the same thresholds, the best values are $c=0.95$--$1.02$ (rms $0.9\%$ at $0.25$, $0.6\%$ at $0.5$), close to the literature value $0.906$; the agreement is a consistency check of an independent coefficient, not a test that could detect a slow logarithmic drift. \emph{An asymptotic $\log n$ term is not excluded} by data with $n\le12$.
+\item \emph{Anchor.} A common offset $+0.02$ in $\Delta$ for $n\ge8$ (within the anchor uncertainty) raises the glueball rms at level $1/20$ from $4.4\%$ to $7.4\%$, and only slightly at $0.25$ and $0.5$ (\folder{review-note-scaling/output.txt}; scenarios, not bounds).
+\end{itemize}
+Excluding $n=10$, the level $1/20$ is reached at
+\[
+ \ell_m=7.46\text{--}7.86,\qquad L\,m_{0^{++}}=11.8\text{--}12.5,\qquad L\sqrt\sigma=2.50\text{--}2.75\qquad(\estim),
+\]
+and with the $n=8$ anchor at its measured central value $\ell_m(1/20)=8.10$ for $n=8$. The bare drift of $\ell_0$ is accounted for by the factor $\ell_m/\ell_0=0.993(1+0.9/\beta_c)$: $1.32$ at $\beta_c=2.7$ ($n=4$), $1.12$ at $\beta_c=6.9$ ($n=12$).
+
+\begin{table}[t]
+\centering\small
+\input{tables/spread.tex}
+\caption{Mean threshold size over $n=4,6,8,10,12$ (central crossings) and its spread, in bare and physical units; ``optimal $c$'': value of $c$ in Eq.~\eqref{eq:lm} that minimises the glueball rms at that level, fitted on the same points (for comparison only; the note uses $c=0.9$). \numer; \folder{note-scaling/tables.py}.}
+\label{tab:spread}
+\end{table}
+
+\paragraph{One lattice step at fixed size.} A stepwise form of (B) uses $D_k=\Delta(n_{k+1};\beta_{k+1})-\Delta(n_k;\beta_k)$ along a chosen trajectory of equal size: $\Delta(n_k;\beta_k)=\Delta(n_0;\beta_0)+\sum_{i<k}D_i$ (\proved, elementary). To obtain (B) one would still need the identification of the limit, a summable tail of $|D_k|$, and uniformity over the size window. Table~\ref{tab:onestep} gives $D$ for $4\to8$ and $6\to12$ at equal bare, glueball and string size. \emph{$D$ depends on the scale used to define ``equal size''}: at normalised size $6$, $4\to8$ gives $+0.116\pm0.028$ (bare), $+0.011\pm0.031$ (glueball) and $-0.149\pm0.031$ (string); over the table $\max|D|/\sigma$ is $4.2$ (bare), $1.7$ (glueball) and $4.9$ (string). The coarse $n=4$ couplings ($\beta=2.7$--$3.4$) are outside the mass-fit domain. The errors are nominal: the two campaigns are treated as independent, but the seeds coincide at identical $(N,\beta,\text{chain})$ across campaigns (Appendix~\ref{app:repro}), so a cross-covariance exists and has not been estimated. Over the reported grid the largest deviation from zero, in units of the nominal error, is $1.7$ for the glueball definition and $4.2$ and $4.9$ for the bare and string ones; in any case this does not by itself test (B). The equal-size couplings are obtained by inverting the size maps on a fine grid in $\beta$.
+
+\begin{table}[t]
+\centering\small
+\input{tables/onestep.tex}
+\caption{One-step defect $D=\Delta(2n)-\Delta(n)$ at equal size for three definitions of size; nominal errors in quadrature (cross-covariance between campaigns not estimated). ``--'': outside the measured range. Conditional on the anchor for $n\ge8$. \numer; \folder{note-scaling/tables.py} (agrees with \folder{review-note-scaling/output.txt}).}
+\label{tab:onestep}
+\end{table}
+
+%======================================================================
+\section{Monotonicity in $\beta$}\label{sec:mono}
+
+If $\Delta(n;\beta)$ were non-decreasing in $\beta$ for each $n$, a certificate at one $\beta$ would cover all smaller $\beta$, and (for every large $n$) $\Delta_\infty$ would be non-increasing in $\ell$. Since $\partial_\beta\Delta=24n^3(p_n-p_{2n})$, the question is whether $p_n\ge p_{2n}$. What is known (\folder{study-monotonicity/}, reviewed by one Claude referee in \folder{review-monotonicity/}; \S Q2 not reviewed):
+\begin{itemize}
+\item \emph{Two dimensions} (\proved): for $U(1)$, $SU(2)$, $\mathbb Z_2$, on any torus with $A$ plaquettes, $p(A,\beta)$ is strictly decreasing in $A$ for every $\beta>0$.
+\item \emph{Three-dimensional $\mathbb Z_2$} (\proved\ for large coupling, \numer\ threshold): monotonicity is false; $p_2(K)<p_4(K)$ for $K\gtrsim0.775$. Consequently, \emph{a proof for $SU(2)$ that uses only properties shared with $\mathbb Z_2$} (reflection positivity, chessboard estimates, GKS inequalities, a positive character expansion) cannot work; proofs that use specific features of $SU(2)$ are not excluded.
+\item \emph{Spectral form} (\proved, not reviewed). On a slice with transfer-matrix ratios $x_j=\lambda_j/\lambda_0$, $y_j=x_j^n$, $a_S=\sum_{j\ge1}y_j$, $b_S=\sum_{j\ge1}y_j^2$: $d_S=2\log(1+a_S)-\log(1+b_S)$ and $\partial_\beta d_S=2n\sum_j\kappa_jc_j$ with $\kappa_j=\partial_\beta\log x_j$, $c_j=y_j[1/(1+a_S)-y_j/(1+b_S)]$. \emph{Lemma A:} if $a_S\le1$ then $c_j\ge0$. Since $\Delta\le\log2$ forces $a_S\le1$ on the three slices, where $\Delta\le\log2$ monotonicity follows if every excited level has $\kappa_j\ge0$ (every gap $aE_j$ non-increasing in $\beta$). In $\mathbb Z_2$ exactly this fails, through the approach from above to the topological value $\log4$ per slice.
+\item \emph{Data} (\numer). On all $125$ nodes with $\beta>0$ (both runs), $d\Delta/d\beta$ is negative at $40$ nodes, never below $-2\sigma$ (most negative $-1.97\sigma$, $n=4$, $\beta=1.7$). The dedicated sign test (\folder{delta-map/out/sign/}) gives at $n=4$, in units of $d\Delta/d\beta$: $-0.0001\pm0.0031$ at $\beta=1.7$ (compatible with zero), $+0.0067\pm0.0032$ at $1.9$, $+0.0056\pm0.0031$ at $2.0$, $+0.0038\pm0.0029$ at $0.5$. The data show no significant violation for $SU(2)$; they do not establish monotonicity.
+\end{itemize}
+
+%======================================================================
+\section{Interpretation: a Gaussian tail, and the conversion lemma}\label{sec:interp}
+
+\paragraph{Gaussian tail} (\numer, \estim). Here $\ell=g^2L$ is dimensionless, so $\kappa$ is a pure number in the coordinates used ($\ell_0$ or $\ell_m$), to be compared with $\sigma/g^4$. On the points with $4\sigma<\Delta<1.5$, a generalised least-squares fit with the full covariance prefers $\log\Delta=c-\kappa\,\ell_m^2$ to a linear dependence on $\ell_m$ (Table~\ref{tab:tail}). In bare units $\kappa$ decreases with $n$ ($0.205\to0.13$); in glueball units it is $0.104$--$0.109$ for $n=4,6,8,12$, close to $\sigma/g^4=0.3351^2=0.112$, but $0.092\pm0.005$ for $n=10$, about $4\sigma$ below. With $4$--$6$ points on a non-asymptotic range the statistical errors are small compared with the model uncertainty.
+
+\begin{table}[t]
+\centering\small
+\input{tables/tail.tex}
+\caption{GLS fit of $\log\Delta=c-\kappa\,\ell^2$ on the points $4\sigma<\Delta<1.5$, full covariance; $\kappa$ dimensionless (in the coordinate $\ell_0$ or $\ell_m$), statistical errors; last column: $\chi^2$ of a fit linear in $\ell_m$. Compare $\sigma/g^4=0.112$. \numer; \folder{note-scaling/tables.py} (agrees with \folder{review-note-scaling/output.txt}).}
+\label{tab:tail}
+\end{table}
+
+\emph{Hypothesis: winding flux states.} A decay $e^{-\sigma L^2}$ is what states with winding electric flux (torelons) would give: a tube wrapped around a box of side $L$ has energy $\approx\sigma L$ and costs action $\approx\sigma L^2$ over a Euclidean time $L$. An effective string model without free parameters (\folder{fixed-box/} \S8, \folder{fixed-box/string\_model.py}: exact telescope of $\Delta$ over the three slices, Nambu--Goto flux states with transverse momenta plus $0^{++}$ and $2^\pm$ glueballs, literature inputs) reproduces the measured $\Delta$ within a factor $0.9$--$1.15$ for $n=6,\dots,12$ (up to $1.6$ for $n=4$ near threshold) and puts the level $1/20$ at $L\sqrt\sigma=2.62$ (\estim; the same reservations on the scale setting apply, and the model was compared with the data after they were known). This supports, but does not establish, the attribution. It is a \emph{hypothesis to be tested by direct spectral measurements}: flux-sector energies, projected traces and $n_S(\tau)$ on every slice of the telescope, now being measured (\folder{flux-box/}, queue \texttt{out\_flux}; no results yet). At larger sizes the neutral (glueball) channel may dominate.
+
+\paragraph{Lemma C} (\folder{architecture/} \S1.4; \proved, not reviewed). \emph{Hypotheses:} the transfer matrix $T_S$ of each slice is positive and trace class (so the traces below are finite), with eigenvalues $e^{-E_{S,0}}>e^{-E_{S,1}}\ge\dots$ and a non-degenerate vacuum; write $\bar E_{S,j}:=E_{S,j}-E_{S,0}$ for the gaps \emph{relative to the vacuum}. Then, on the slices $S\in\{t\times t,2t\times t,2t\times2t\}$ of the telescope of $\Delta(t)$, with weights $w_S=4,2,1$ and every $0<\tau<t$,
+\[
+ \Delta(t)\le2\sum_Sw_S\,e^{-(t-\tau)\bar E_{S,1}}\,n_S(\tau),\qquad n_S(\tau)=\sum_{j\ge1}e^{-\tau\bar E_{S,j}}.
+\]
+With $\tau=t/2$ and $n_S(t/2)\le1$, $\Delta(t)<\epsilon_0$ follows if $t\,\bar E_{S,1}>2\log(14/\epsilon_0)$ on every slice (\proved; rational majorants $2\log(14/0.031)\le12.23$ and $2\log(14/0.050)\le11.27$ checked in \folder{review-note-scaling-2/}). This is a \emph{sufficient} criterion only. In the continuum it turns (A) into Hamiltonian statements for $2+1$-dimensional Yang--Mills on small spatial tori. At the same threshold $\epsilon_0=1/20$ and in the same scale as the data (\estim, literature values): if the lowest relative gap were the glueball, $L\,m\ge11.27$ means $\ell_m\ge7.11$, to be compared with the measured $\ell_m(1/20)=7.46$--$7.86$ ($n\ne10$); if it were a flux state with $\bar E_{S,1}\approx\sigma L$, $\sigma L^2\ge11.27$ means $\ell_\sigma\ge10.02$, to be compared with the measured $\ell_\sigma(1/20)=7.45$--$8.19$. These comparisons do not quantify how much of $\Delta$ comes from flux sectors. In this form (A) reads as confinement in one finite box plus a count of low states.
+
+%======================================================================
+\section{What is proved, certified, numerical, estimated}\label{sec:limits}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Statement & Status \\
+\midrule
+Slice gap and seed on $[1.50,1.80]$, $m/g^2>0.0336$ & \cert\ \cite{Francescato2026}; model referees only\\
+Ordinary lemma; $\Delta(2n)\le16\Delta(n)^2$ for $\Delta(n)\le0.031$ & \proved\ \cite{Francescato2026}; model referees\\
+Proposition~\ref{prop:R} (reduction) & \pgiven\ (A), (B), (C); two model referees\\
+(A), (B), (C); existence of $\Delta_\infty$ & \conj\\
+2D: convergence at fixed area without $\log n$; monotonicity & \numer\ on exact formula; \proved\\
+3D $\mathbb Z_2$ counterexample; Lemma A; Lemma C & \proved; one Claude referee / not reviewed\\
+Map of $\Delta$, thresholds (bootstrap) & \numer; $n\ge8$ conditional on $\Delta(B_0)=0$\\
+Effective rescaling consistent on $n=4,\dots,12$; $L\,m\approx12$, $L\sqrt\sigma\approx2.6$ & \numer\ + \lit\ fits; \estim; $\log n$ drift not excluded\\
+One-step defect small at equal glueball size & \numer; scale-dependent; nominal errors\\
+Gaussian tail, $\kappa\approx\sigma$; attribution to flux states & \numer, \estim; hypothesis under test\\
+No significant violation of monotonicity for $SU(2)$ & \numer; open as a statement\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Limits.} (1) No mass gap is proved for any $\beta>1.80$; the slice gap at every $\beta\ge1.5$ is reduced to (A), (B), (C), which are open, and (A) is the crossover problem itself. (2) Monte Carlo errors are statistical; the anchor $\Delta(B_0)=0$ is a systematic outside the error bars, and the quadrature comparison is not an error bound; the cross-covariance between campaigns is not estimated. (3) The physical scale uses literature fits, extrapolated for $n=4$; the scaling statement is strongest at the levels $0.25$, $0.5$ and does not exclude a slow logarithmic drift. (4) $L\,m\approx12$ and $L\sqrt\sigma\approx2.6$ are estimates, not bounds. (5) The continuum heuristics of \S\ref{sec:cont} are not documented here; the Sussman--Alp\"oge documents are unvetted work in progress. (6) The work was produced with language models (Claude); the note was reviewed by a GPT Sol referee (\folder{review-note-scaling/}: ``publishable as a note after substantial corrections to the numerical reading''); this revision applies those corrections, and a second GPT reading (\folder{review-note-scaling-2/}: ``publishable as a note with minor corrections'') led to the minor corrections now applied. No human has reviewed it.
+
+%======================================================================
+\appendix
+\section{Reproducibility}\label{app:repro}
+
+\paragraph{Campaigns} (\folder{delta-map/}, run on the project workstation; parameters as recorded in \folder{delta-map/README.md}).
+\begin{itemize}
+\item \emph{Campaign 1} (\texttt{out\_delta}, $n=4,6,8$ from $\beta=0$): \texttt{gen\_jobs.py --hours 4:20,6:120,8:130 --bmax 4:5,6:5,8:5}; grid $\beta=0,0.5,1$, then $1$--$2$ step $0.1$, $2$--$3$ step $0.25$, $3$--$5$ step $0.25$; 4 chains per node; $1000$ thermalisation sweeps; one overrelaxation per sweep; sweeps per node optimised as $T_1\propto w\sqrt v$ on the $n$ torus and $T_1/8$ on the $2n$ torus (columns \texttt{sweeps\_n}, \texttt{sweeps\_2n} of the CSV). Output \folder{delta-map/out/delta\_table.csv}.
+\item \emph{Campaign 2} (\texttt{out\_delta2}, $n=8,10,12$): \texttt{gen\_jobs.py --bmin 8:3,10:3,12:4 --bmax 8:6.5,10:7.5,12:8.5 --hours 8:150,10:300,12:450}; analysis with \texttt{analyze.py --beta0} (anchor $\Delta(B_0)=0$). Output \folder{delta-map/out/delta2/}.
+\item \emph{Sign test} (\texttt{out\_sign}): 64 jobs, $n=4$, $\beta=0.5,1.7,1.9,2.0$, chains 11--18. Output \folder{delta-map/out/sign/SUMMARY.txt}.
+\end{itemize}
+\paragraph{Seeds.} Each job $(\beta,N,\text{chain})$ uses the deterministic seed $\text{chain}+1000\cdot\mathrm{round}(10^4\beta)+10^9N$ (\folder{delta-map/run\_job.py}). Seeds are therefore independent across $\beta$ within a run, but \emph{identical} across campaigns at equal $(N,\beta,\text{chain})$; e.g.\ the $N=8$ torus at $\beta\in[3,5]$ appears in campaign 1 (as $2n$ for $n=4$) and in campaign 2 (as $n$ for $n=8$).
+\paragraph{Analysis rules.} Error of $p_N$: largest block error over binnings $\times1,\times2,\times4$. Integral: $\Delta=Wg$ (Simpson, quadratic interpolation per panel), covariance $W\operatorname{diag}(s_g^2)W^T$; trapezoid as a comparison. Crossing of a level: last upward linear crossing in $\beta$. Bootstrap: Gaussian on the nodes, $20\,000$ replicas, RNG seed $20261209$; a replica is accepted if it has an upward crossing and its final-node value is $\ge$ the level; percentiles $16/84$ and $0.135/99.865$ conditional on acceptance. Anchor scenario: the anchor is drawn independently of the campaign-2 nodes, an assumption, since the node $\beta=3$ enters both integrals (weight $1/12$ in the full anchor). Inversion of the size maps for $D$ on a grid of $40\,001$ points (string: decreasing branch $\beta_I>2\cdot0.421/1.341$). Tail: GLS with the full covariance of $\log\Delta$. The recomputed $\Delta$, $\sigma$ and $\Delta_{\rm trap}$ agree with the archived CSV values to $<10^{-7}$.
+\paragraph{Commands} (from \texttt{mass\_gap\_YM/}).
+\begin{verbatim}
+.venv/bin/python note-scaling/tables.py   # tables.txt, tables/*.tex (< 1 s)
+cd note-scaling && pdflatex note && bibtex note
+pdflatex note && pdflatex note && cd ..
+sha256sum -c note-scaling/MANIFEST.sha256   # sources, CSV
+\end{verbatim}
+Independent audit: \texttt{review-note-scaling/recompute.py} (GPT referee) $\to$ \folder{review-note-scaling/output.txt}; the threshold columns also reproduce \folder{fixed-box/scaling.txt} and \folder{fixed-box/scaling\_improved.txt}. Block-level data and raw chains are on the workstation and are not part of the snapshot.
+
+\bibliographystyle{plain}
+\bibliography{note}
+\end{document}

@@ -1,0 +1,86 @@
+NUMERICAL / ESTIMATE. Bootstrap R = 20000, seed 20261209, last upward crossing; Delta(B0)=0 assumed for n >= 8.
+n=4: max |recomputed - archived| (Delta, err, trap) = 5.2e-08; max |Simpson - trap| = 0.0158
+n=6: max |recomputed - archived| (Delta, err, trap) = 2.8e-08; max |Simpson - trap| = 0.0080
+n=8: max |recomputed - archived| (Delta, err, trap) = 2.6e-08; max |Simpson - trap| = 0.0040
+n=10: max |recomputed - archived| (Delta, err, trap) = 6.2e-09; max |Simpson - trap| = 0.0081
+n=12: max |recomputed - archived| (Delta, err, trap) = 4.3e-09; max |Simpson - trap| = 0.0157
+n=8 full: max |recomputed - archived| (Delta, err, trap) = 3.9e-09; max |Simpson - trap| = 0.0246
+
+level | n | beta_c central | bootstrap median [16,84] | l0 [16,84] | l_m [16,84] [0.135,99.865] | l_s central | no-crossing % | multi-crossing % | Simpson->trap shift of l_m
+0.05 |  4 | 2.696 | 2.695 [2.640,2.752] | 5.93 [5.81,6.06] | 7.86 [7.66,8.07] [7.53,8.53] | 8.19 | 0.0 | 0.0 | +0.078
+0.05 |  6 | 3.799 | 3.799 [3.684,3.879] | 6.32 [6.19,6.51] | 7.76 [7.57,8.05] [7.25,11.34] | 7.86 | 0.0 | 0.2 | +0.011
+0.05 |  8 | 5.020 | 5.019 [4.878,5.103] | 6.37 [6.27,6.56] | 7.46 [7.32,7.72] [7.07,8.62] | 7.45 | 0.0 | 0.0 | -0.000
+0.05 | 10 | 5.440 | 5.455 [4.166,5.879] | 7.35 [6.80,9.60] | 8.51 [7.79,11.59] [7.15,15.34] | 8.48 | 0.0 | 13.9 | +0.116
+0.05 | 12 | 6.914 | 6.919 [6.399,7.209] | 6.94 [6.66,7.50] | 7.79 [7.44,8.50] [7.01,13.49] | 7.74 | 0.0 | 23.5 | +0.079
+
+0.10 |  4 | 2.819 | 2.819 [2.799,2.840] | 5.68 [5.63,5.72] | 7.43 [7.37,7.50] [7.24,7.64] | 7.73 | 0.0 | 0.0 | +0.044
+0.10 |  6 | 3.957 | 3.957 [3.875,4.020] | 6.07 [5.97,6.19] | 7.39 [7.25,7.58] [7.06,8.03] | 7.46 | 0.0 | 0.0 | +0.021
+0.10 |  8 | 5.191 | 5.193 [5.109,5.265] | 6.16 [6.08,6.26] | 7.18 [7.07,7.32] [6.92,7.71] | 7.16 | 0.0 | 0.0 | +0.000
+0.10 | 10 | 5.950 | 5.949 [5.596,6.201] | 6.72 [6.45,7.15] | 7.69 [7.34,8.24] [6.97,12.51] | 7.65 | 0.0 | 1.0 | +0.030
+0.10 | 12 | 7.225 | 7.229 [6.959,7.433] | 6.64 [6.46,6.90] | 7.42 [7.19,7.74] [6.85,10.74] | 7.37 | 0.0 | 0.9 | +0.048
+
+0.25 |  4 | 3.037 | 3.037 [3.027,3.047] | 5.27 [5.25,5.29] | 6.78 [6.75,6.81] [6.70,6.86] | 7.00 | 0.0 | 0.0 | +0.028
+0.25 |  6 | 4.234 | 4.234 [4.189,4.268] | 5.67 [5.62,5.73] | 6.83 [6.76,6.91] [6.65,7.09] | 6.86 | 0.0 | 0.0 | +0.018
+0.25 |  8 | 5.505 | 5.505 [5.458,5.541] | 5.81 [5.78,5.86] | 6.72 [6.67,6.78] [6.57,6.92] | 6.69 | 0.0 | 0.0 | +0.001
+0.25 | 10 | 6.533 | 6.532 [6.418,6.619] | 6.12 [6.04,6.23] | 6.92 [6.82,7.06] [6.63,7.49] | 6.88 | 0.0 | 0.0 | +0.019
+0.25 | 12 | 7.769 | 7.768 [7.617,7.887] | 6.18 [6.09,6.30] | 6.85 [6.73,7.00] [6.52,7.37] | 6.80 | 0.0 | 0.0 | +0.019
+
+0.50 |  4 | 3.235 | 3.236 [3.225,3.246] | 4.95 [4.93,4.96] | 6.28 [6.25,6.30] [6.22,6.35] | 6.44 | 0.0 | 0.0 | +0.026
+0.50 |  6 | 4.507 | 4.507 [4.480,4.527] | 5.33 [5.30,5.36] | 6.34 [6.31,6.39] [6.25,6.48] | 6.36 | 0.0 | 0.0 | +0.010
+0.50 |  8 | 5.827 | 5.827 [5.799,5.856] | 5.49 [5.46,5.52] | 6.30 [6.26,6.33] [6.19,6.41] | 6.27 | 0.0 | 0.0 | +0.002
+0.50 | 10 | 6.977 | 6.978 [6.904,7.041] | 5.73 [5.68,5.79] | 6.43 [6.36,6.50] [6.25,6.65] | 6.39 | 0.0 | 0.0 | +0.011
+0.50 | 12 | 8.305 | 8.301 [8.211,8.388] | 5.78 [5.72,5.85] | 6.36 [6.29,6.44] [6.20,6.61] | 6.32 | 1.2 | 0.0 | +0.018
+
+Anchor test n=8: full run from 0 gives Delta(8;3) = 0.0487 +- 0.0507 (trapezoid 0.0630)
+  level 0.05: l_m anchor 0 -> 7.46; anchor 0.0487 -> 8.10; anchor ~ N(0.049,0.051) independent of the run-2 nodes: median 7.75 [16,84] [7.34,8.37] (accepted replicas), start above level 49.1 %, no accepted upward crossing 30.7 %
+  level 0.10: l_m anchor 0 -> 7.18; anchor 0.0487 -> 7.46; anchor ~ N(0.049,0.051) independent of the run-2 nodes: median 7.43 [16,84] [7.12,7.95] (accepted replicas), start above level 15.4 %, no accepted upward crossing 7.2 %
+  level 0.25: l_m anchor 0 -> 6.72; anchor 0.0487 -> 6.85; anchor ~ N(0.049,0.051) independent of the run-2 nodes: median 6.85 [16,84] [6.70,7.01] (accepted replicas), start above level 0.0 %, no accepted upward crossing 0.0 %
+  level 0.50: l_m anchor 0 -> 6.30; anchor 0.0487 -> 6.36; anchor ~ N(0.049,0.051) independent of the run-2 nodes: median 6.36 [16,84] [6.29,6.45] (accepted replicas), start above level 0.0 %, no accepted upward crossing 0.0 %
+
+Spread across n of central threshold sizes: rms/mean and (max-min)/mean in %
+level 0.05 l0: mean 6.58, max-min 21.5 %, rms 7.6 %
+level 0.05 lm: mean 7.88, max-min 13.3 %, rms 4.4 %
+level 0.05 ls: mean 7.94, max-min 12.9 %, rms 4.5 %
+level 0.10 l0: mean 6.25, max-min 16.7 %, rms 6.2 %
+level 0.10 lm: mean 7.42, max-min 6.8 %, rms 2.2 %
+level 0.10 ls: mean 7.47, max-min 7.5 %, rms 2.7 %
+level 0.25 l0: mean 5.81, max-min 15.7 %, rms 5.7 %
+level 0.25 lm: mean 6.82, max-min 3.0 %, rms 1.0 %
+level 0.25 ls: mean 6.85, max-min 4.6 %, rms 1.5 %
+level 0.50 l0: mean 5.45, max-min 15.3 %, rms 5.6 %
+level 0.50 lm: mean 6.34, max-min 2.4 %, rms 0.8 %
+level 0.50 ls: mean 6.35, max-min 2.8 %, rms 0.9 %
+level 0.05: c minimising the glueball rms = 1.02 (rms 4.33 %); c = 0.9 -> 4.37 %; c = 0 -> 7.61 %
+level 0.10: c minimising the glueball rms = 0.95 (rms 2.14 %); c = 0.9 -> 2.16 %; c = 0 -> 6.19 %
+level 0.25: c minimising the glueball rms = 0.98 (rms 0.90 %); c = 0.9 -> 0.98 %; c = 0 -> 5.69 %
+level 0.50: c minimising the glueball rms = 1.02 (rms 0.61 %); c = 0.9 -> 0.84 %; c = 0 -> 5.56 %
+
+One-step defect D = Delta(2n) - Delta(n) at equal size (errors nominal: runs treated as independent)
+4->8 8.0 | bare: -0.011 +- 0.021 (beta 2.00/4.00; trap-Simpson -0.003) | mass: -0.037 +- 0.026 (beta 2.66/4.73; trap-Simpson -0.005) | string: -0.053 +- 0.026 (beta 2.74/4.73; trap-Simpson -0.007)
+4->8 7.5 | bare: -0.015 +- 0.023 (beta 2.13/4.27; trap-Simpson -0.002) | mass: -0.045 +- 0.027 (beta 2.80/5.00; trap-Simpson -0.007) | string: -0.094 +- 0.027 (beta 2.88/4.99; trap-Simpson -0.010)
+4->8 7.0 | bare: -0.005 +- 0.024 (beta 2.29/4.57; trap-Simpson -0.000) | mass: -0.033 +- 0.028 (beta 2.96/5.31; trap-Simpson -0.011) | string: -0.111 +- 0.028 (beta 3.04/5.30; trap-Simpson -0.013)
+4->8 6.5 | bare: +0.024 +- 0.026 (beta 2.46/4.92; trap-Simpson +0.000) | mass: -0.019 +- 0.029 (beta 3.14/5.67; trap-Simpson -0.013) | string: -0.122 +- 0.029 (beta 3.21/5.64; trap-Simpson -0.013)
+4->8 6.0 | bare: +0.116 +- 0.028 (beta 2.67/5.33; trap-Simpson -0.004) | mass: +0.011 +- 0.031 (beta 3.36/6.08; trap-Simpson -0.013) | string: -0.149 +- 0.031 (beta 3.42/6.05; trap-Simpson -0.013)
+6->12 8.0 | bare: +0.018 +- 0.045 (beta 3.00/6.00; trap-Simpson +0.016) | mass: +0.001 +- 0.051 (beta 3.70/6.75; trap-Simpson +0.008) | string: -0.008 +- 0.051 (beta 3.74/6.71; trap-Simpson +0.008)
+6->12 7.5 | bare: +0.017 +- 0.048 (beta 3.20/6.40; trap-Simpson +0.014) | mass: +0.003 +- 0.053 (beta 3.91/7.15; trap-Simpson +0.005) | string: -0.015 +- 0.053 (beta 3.94/7.11; trap-Simpson +0.004)
+6->12 7.0 | bare: +0.045 +- 0.051 (beta 3.43/6.86; trap-Simpson +0.010) | mass: +0.002 +- 0.055 (beta 4.14/7.61; trap-Simpson +0.003) | string: -0.025 +- 0.055 (beta 4.17/7.57; trap-Simpson +0.002)
+6->12 6.5 | bare: +0.110 +- 0.054 (beta 3.69/7.38; trap-Simpson +0.007) | mass: +0.004 +- 0.057 (beta 4.41/8.14; trap-Simpson +0.004) | string: -0.031 +- 0.057 (beta 4.43/8.09; trap-Simpson +0.003)
+6->12 6.0 | bare: +0.232 +- 0.057 (beta 4.00/8.00; trap-Simpson +0.005) | mass: - | string: -
+max |D|/sigma: bare 4.18, mass 1.66, string 4.85
+
+Tail: GLS log Delta = c - kappa*l^p with full covariance, points 4 sigma < Delta < 1.5 (sigma/g^4 = 0.3351^2 = 0.1123)
+n= 4 points 4 (dof 2): kappa(l0^2) = 0.205 +- 0.002; kappa(l_m^2) = 0.109 +- 0.001, chi2 5.35; linear-in-l_m chi2 55.78
+n= 6 points 5 (dof 3): kappa(l0^2) = 0.165 +- 0.003; kappa(l_m^2) = 0.104 +- 0.002, chi2 3.95; linear-in-l_m chi2 21.43
+n= 8 points 6 (dof 4): kappa(l0^2) = 0.152 +- 0.003; kappa(l_m^2) = 0.106 +- 0.002, chi2 4.51; linear-in-l_m chi2 18.16
+n=10 points 5 (dof 3): kappa(l0^2) = 0.126 +- 0.007; kappa(l_m^2) = 0.092 +- 0.005, chi2 3.19; linear-in-l_m chi2 6.07
+n=12 points 4 (dof 2): kappa(l0^2) = 0.137 +- 0.014; kappa(l_m^2) = 0.104 +- 0.011, chi2 0.78; linear-in-l_m chi2 1.18
+
+Sign of g = dDelta/dbeta on all nodes with beta > 0
+n=4: nodes 24, negative 8, min g/sigma -1.97 at beta 1.70, below -2 sigma 0
+n=6: nodes 24, negative 9, min g/sigma -1.39 at beta 2.50, below -2 sigma 0
+n=8: nodes 15, negative 5, min g/sigma -0.85 at beta 3.50, below -2 sigma 0
+n=10: nodes 19, negative 5, min g/sigma -0.52 at beta 4.75, below -2 sigma 0
+n=12: nodes 19, negative 4, min g/sigma -0.85 at beta 5.50, below -2 sigma 0
+n=8 (full run): nodes 24, negative 9, min g/sigma -1.09 at beta 1.00, below -2 sigma 0
+total nodes 125, negative 40
+

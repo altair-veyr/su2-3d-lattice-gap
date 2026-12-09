@@ -1,0 +1,56 @@
+# su2-3d-lattice-gap — Vega / mass_gap_YM public release
+
+**Author:** Alberto Francescato, independent researcher (contact: altair_veyr@proton.me).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026).
+Licences and the release checklist below are proposals awaiting the author's confirmation.
+
+## What this is
+Two documents and everything needed to check them:
+
+1. **`paper-2026/`** — *A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson
+   SU(2) lattice gauge theory at every coupling β ∈ [1.50, 1.80]: a computer-assisted proof.* A certified "seed" (the doubling defect
+   Δ(4;β) < 1/20 on the whole band, certified with stated hypotheses) plus a doubling recursion and an ordinary lemma give a
+   volume-uniform transfer-matrix gap and uniqueness of the periodic infinite-volume limit on that band; an area law follows via a
+   theorem of Sussman–Alpöge checked by model referees.
+2. **`note-scaling/`** — *The doubling defect of three-dimensional SU(2) Wilson theory at fixed physical box size: a reduction of the
+   gap problem and numerical evidence* (companion note). It reduces the gap at every β to a statement about **one periodic box of fixed
+   physical size** (the project form of the Sussman–Alpöge *box inequality*, whose priority is theirs) and maps Δ numerically: with a
+   physical scale the threshold Δ = 1/20 sits at L·m ≈ 12 (L√σ ≈ 2.6), consistent across lattice sizes n = 4…12 [numerical].
+
+## What is proved, certified, numerical (read this first)
+- **Proved** (given the certificate): the doubling recursion, the ordinary lemma, the assembly (Proposition R of the note).
+- **Certified with hypotheses**: Δ(4;β) < 1/20 on [1.50, 1.80] (interval/rational layers re-run; the floating-point kernels and the
+  hypotheses H2–H5 are listed in the paper's tables).
+- **Numerical / estimates**: the map of Δ, the scaling at fixed physical size, the flux-tube reading. These are *not* proofs.
+- **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
+  non-perturbative statement, (A) in the note.
+
+## AI assistance and review (important)
+The proofs, code, computations and reviews were produced with language models from three families (Anthropic Claude, OpenAI GPT,
+DeepSeek), directed by the author. **All referee work so far has been done by
+language models** (reports in the `review-*` folders). **No human expert has yet checked the proofs.** Please read the results with this in mind;
+corrections and expert comments are very welcome.
+
+## Reproducing
+- Paper: `archive-2026/REPRODUCE.md` (commands and expected outputs), `archive-2026/ENVIRONMENT.md` (software), `archive-2026/MANIFEST.sha256`
+  (`sha256sum -c archive-2026/MANIFEST.sha256` from this folder). Some heavy kernels were run on a 32-thread workstation; their logs are included.
+- Note: `note-scaling/` appendix and `note-scaling/MANIFEST.sha256` (`sha256sum -c note-scaling/MANIFEST.sha256` from this folder);
+  Monte Carlo code in `delta-map/`, analyses in `fixed-box/`.
+- Whole folder: `SHA256SUMS`.
+
+## Layout
+`paper-2026/` paper · `note-scaling/` note · `archive-2026/` reproducibility archive of the paper · folders cited by the paper
+(`certify-ff/`, `band-grid*/`, `lemma-M/`, `su2-*`, `lean-pilot/`, …) · `delta-map/`, `fixed-box/` data and analyses of the note ·
+`review-*` referee reports (model referees). Working notes are partly in Italian (each README has an English part).
+
+## Licence (proposed, to be confirmed by the author)
+Code: MIT (`LICENSE`). Text, data, logs and certificates: CC BY 4.0 (`LICENSE-DATA`). Third-party manuscripts are **not** included and are
+cited instead.
+
+---
+
+## Sintesi in italiano
+Cartella pronta per un eventuale repository pubblico, **non ancora pubblicata**: articolo (gap e unicità certificati su β ∈ [1,50; 1,80]),
+nota sullo scaling (riduzione della fascia a una scatola di grandezza fisica fissa, priorità dello schema a Sussman–Alpöge) e tutto ciò che
+serve a ricontrollarli. Tutti i referee finora sono modelli linguistici; nessun esperto umano ha ancora controllato le dimostrazioni.
+Licenze e lista di controllo (`RELEASE-CHECKLIST.md`) sono proposte da confermare.

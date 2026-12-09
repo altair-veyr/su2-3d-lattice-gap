@@ -1,0 +1,2 @@
+seed=39571; 242 exact vertices; discrepancies=0; nonzero=185; opposite local code phase=102; inadmissible external triangle=57
+coordinate maxima (E,N,W,S,x,NE,NW,SW,SE)=(24, 24, 24, 24, 24, 24, 24, 24, 24)

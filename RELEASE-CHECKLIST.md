@@ -1,0 +1,19 @@
+# Release checklist (to be decided by the author; nothing has been done)
+
+- [ ] Confirm licences (`LICENSE` MIT for code, `LICENSE-DATA` CC BY 4.0) and remove the "PROPOSED" lines.
+- [x] Quotation length check (9 Dec 2026): verbatim word-run comparison against the Sussman–Alpöge manuscripts (script kept in the private
+      repository, `archive-2026/quote_overlap.py`): longest shared run 16 words (definitions/formulas, attributed); `complete-theory/`: none;
+      paper ≤ 14 words; note ≤ 10 words. No long quotations; the earlier alarm was a false positive of a quote-mark scan.
+- [ ] Decide where the preprints go (arXiv needs an endorser for a new submitter; Hexagon accepts AI-assisted works with disclosure) and
+      put the identifiers in `README.md` and `CITATION.cff`.
+- [ ] Ideally: one reading by a human expert before wide announcement.
+- [ ] Push this folder to https://github.com/altair-veyr/su2-3d-lattice-gap (repository created by the author on 9 Dec 2026, empty).
+- [ ] Optional: archive on Zenodo for a DOI.
+Prepared 9 Dec 2026 from the private repository at commit shown in `SOURCE_COMMIT`.
+
+- [x] Privacy pass (9 Dec 2026): no .env/password/key/token files; no AI session traces; local home paths and the workstation hostname
+      redacted in 11 files (logs and scripts; scripts now use relative paths). Because of this, the hashes of those files in
+      `archive-2026/MANIFEST.sha256` and `note-scaling/MANIFEST.sha256` were regenerated in this public copy and differ from the private archive.
+- [x] The name of the computing workstation was replaced by "workstation" everywhere (35 files; one file renamed to
+      `su2-tail/L4/upstream-workstation.sha256`); the paper PDF was rebuilt; the old referee build `review-paper-final/paper.pdf` was removed.
+      Manifests in this public copy regenerated accordingly.

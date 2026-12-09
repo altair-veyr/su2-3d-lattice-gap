@@ -1,0 +1,192 @@
+==============================================================================
+[0] autocontrollo del valutatore
+    FF(0,...,0) = 0
+    monotonia (9 coordinate, +1e-6): violazioni 0
+
+==============================================================================
+[1] FF stretto ricalcolato dai log (mappa razionale indipendente)
+
+  beta = 1.75   variante "Rayleigh"
+    ingressi  xh=0.029221036  yh=0.025518979  zh=0.025612397  r0=0.066052975  r1=0.003927199  r2=0.000038498  r3=0.014863096  r4=0.115520821  R2=0.000658787
+    FF razionale (ingressi stampati) 0.026726839596
+    ceil9                            0.026726840
+    README/TABLE                     0.026726834
+    scarto                           +5.596e-09  (+5.596 unita 1e-9)
+    finestra (ingressi +-1e-9)       [0.026726829764; 0.026726839596]
+    ceil9 possibili                  [0.026726830; 0.026726840]   README dentro? True
+    valore interno nel dominio       True
+    margine delta_s  tab -0.016470334  finestra [-0.016470340; -0.016470330]  OK
+    margine 0.031    tab +0.004273166  finestra [0.004273160; 0.004273170]  OK
+    margine 0.050    tab +0.023273166  finestra [0.023273160; 0.023273170]  OK
+    ricostruzione dai P stampati vs "FF inputs upper":
+      xh  da P 0.029221037   log 0.029221036   diff +1.34e-09
+      yh  da P 0.025518980   log 0.025518979   diff +5.09e-10
+      zh  da P 0.025612397   log 0.025612397   diff -7.28e-11
+    controlli ausiliari del log:
+      firstv   log 0.025943214  ricalc 0.025943214  diff +2.50e-10
+      rterm    log 0.005268557  ricalc 0.005268561  diff +3.76e-09
+
+  beta = 1.8   variante "Coda E12 e leve"
+    ingressi  xh=0.041965129  yh=0.032028298  zh=0.034276291  r0=0.076165139  r1=0.005702858  r2=0.000086007  r3=0.019100581  r4=0.128589931  R2=0.001087735
+    FF razionale (ingressi stampati) 0.049414320446
+    ceil9                            0.049414321
+    README/TABLE                     0.049414318
+    scarto                           +2.446e-09  (+2.446 unita 1e-9)
+    finestra (ingressi +-1e-9)       [0.049414309754; 0.049414320446]
+    ceil9 possibili                  [0.049414310; 0.049414321]   README dentro? True
+    valore interno nel dominio       True
+    margine delta_s  tab -0.039157818  finestra [-0.039157821; -0.039157810]  OK
+    margine 0.031    tab -0.018414318  finestra [-0.018414321; -0.018414310]  OK
+    margine 0.050    tab +0.000585682  finestra [0.000585679; 0.000585690]  OK
+    ricostruzione dai P stampati vs "FF inputs upper":
+      xh  da P 0.041965131   log 0.041965129   diff +1.77e-09
+      yh  da P 0.032028298   log 0.032028298   diff -3.07e-10
+      zh  da P 0.034276292   log 0.034276291   diff +5.91e-10
+    controlli ausiliari del log:
+      firstv   log 0.034870500  ricalc 0.034870500  diff +2.91e-10
+      rterm    log 0.008697149  ricalc 0.008697151  diff +1.76e-09
+
+==============================================================================
+[1b] replay del bilancio E8 (CFF4) a beta = 1,75 dentro assemble-e10
+    FF upper nel log     0.028139595
+    ricalcolo razionale  0.028139602447   ceil9 0.028139603
+    finestra 9 dp        [0.028139593; 0.028139603]   log dentro? True
+    README CFF4 a 1,75  0,028139595 -> coerente
+
+==============================================================================
+[1c] stessa cosa con il Temple E10 non raffinato (r_1^12)
+    FF ricalcolato       0.051050311522   ceil9 0.051050312
+    log TABLE            0.051050308  dentro [0.051050301; 0.051050312]? True
+    differenza dai due tetti di coda: +0.001635991 (r_1^12 contro alpha_12)
+
+==============================================================================
+[2] robustezza del margine a beta = 1,80 (soglia 0,050)
+    FF = 0.049414320446   margine su 0,050 = 0.000585680
+    contributo di ciascun ingresso (controcfattuale a zero):
+      xh  -> FF = 0.049414320   contributo +0.000000000
+      yh  -> FF = 0.049414320   contributo +0.000000001
+      zh  -> FF = 0.008700353   contributo +0.040713968
+      r0  -> FF = 0.049414320   contributo +0.000000000
+      r1  -> FF = 0.049414320   contributo +0.000000000
+      r2  -> FF = 0.049414318   contributo +0.000000003
+      r3  -> FF = 0.048600636   contributo +0.000813684
+      r4  -> FF = 0.049414320   contributo +0.000000000
+      R2  -> FF = 0.040717170   contributo +0.008697151
+    sensibilita' locale dFF/d(ingresso) e margine speso:
+      xh  dFF/dxh = 0.000000
+      yh  dFF/dyh = 0.000000
+      zh  dFF/dzh = 2.616902
+      r0  dFF/dr0 = 0.000000
+      r1  dFF/dr1 = 0.000000
+      r2  dFF/dr2 = 0.000064
+      r3  dFF/dr3 = 0.085858
+      r4  dFF/dr4 = 0.000000
+      R2  dFF/dR2 = 7.991303
+    budget: massimo valore dell'ingresso con gli altri fissi
+    ingresso       attuale   budget 0,050   variazione   relativo
+          xh   0.041965129    0.687344000    +6.45e-01  +1537.89%   (0,031: nessuno)
+          yh   0.032028298    0.276618000    +2.45e-01   +763.67%   (0,031: nessuno)
+          zh   0.034276291    0.034499000    +2.23e-04     +0.65%   (0,031: 0.025954000)
+          r0   0.076165139    0.958004000    +8.82e-01  +1157.80%   (0,031: nessuno)
+          r1   0.005702858    0.599583000    +5.94e-01 +10413.73%   (0,031: nessuno)
+          r2   0.000086007    0.039206000    +3.91e-02 +45484.66%   (0,031: nessuno)
+          r3   0.019100581    0.024984000    +5.88e-03    +30.80%   (0,031: nessuno)
+          r4   0.128589931    0.607379000    +4.79e-01   +372.34%   (0,031: nessuno)
+          R2   0.001087735    0.001161000    +7.33e-05     +6.74%   (0,031: nessuno)
+    confronto con i "zh target" del log:
+      log: 0,025954 per 0,031 e 0,034499 per 0,050
+
+    lo stesso a beta = 1,75 (soglie 0,031 e 0,050):
+    FF = 0.026726839596
+      xh  azzerato -> 0.026726840
+      yh  azzerato -> 0.026726839
+      zh  azzerato -> 0.005269734
+      r0  azzerato -> 0.026726840
+      r1  azzerato -> 0.026726840
+      r2  azzerato -> 0.026726839
+      r3  azzerato -> 0.026388888
+      r4  azzerato -> 0.026726840
+      R2  azzerato -> 0.021458279
+      budget zh per 0,031: 0.027873000  (attuale 0.025612397)
+      budget R2 per 0,031: 0.001193000  (attuale 0.000658787)
+      budget r3 per 0,031: 0.053208000  (attuale 0.014863096)
+
+==============================================================================
+[3] contenimento degli intervalli E10 in CFB/CFF4
+
+  beta = 1.75  (variante "Rayleigh" contro baseline CFF4)
+    Z (2, 2, 2)  E10 [1.344751182; 1.455680913]  dentro [1.344751182; 1.455680913]? True
+    P (2, 2, 2)  E10 [1.128148857; 1.147145297]  dentro [1.128148857; 1.147145297]? True
+    Z (4, 2, 2)  E10 [1.429334970; 1.444300236]  dentro [1.429334970; 1.444605540]? True
+    P (4, 2, 2)  E10 [1.278045521; 1.282966989]  dentro [1.278045521; 1.283205482]? True
+    Z (4, 4, 2)  E10 [1.571020532; 2.086003170]  dentro [1.571020532; 2.086885166]? True
+    P (4, 4, 2)  E10 [1.604531369; 1.625211452]  dentro [1.604524080; 1.625823475]? True
+    Z (4, 4, 4)  E10 [2.576216980; 4.351409225]  dentro [2.576200313; 4.355089694]? True
+    P (4, 4, 4)  E10 [2.574520920; 2.641312267]  dentro [2.574497527; 2.643301974]? True
+
+  beta = 1.8  (variante "Coda E12 e leve" contro baseline CFB)
+    Z (2, 2, 2)  E10 [1.394128385; 1.550586984]  dentro [1.394128385; 1.550586984]? True
+    P (2, 2, 2)  E10 [1.147861902; 1.175493742]  dentro [1.147861902; 1.175493742]? True
+    Z (4, 2, 2)  E10 [1.499738184; 1.523765057]  dentro [1.499738184; 1.524467709]? True
+    P (4, 2, 2)  E10 [1.324998596; 1.332064327]  dentro [1.324998596; 1.332604324]? True
+    Z (4, 4, 2)  E10 [1.672133799; 2.321859947]  dentro [1.672133799; 2.324001794]? True
+    P (4, 4, 2)  E10 [1.718464967; 1.748170095]  dentro [1.718448224; 1.749677578]? True
+    Z (4, 4, 4)  E10 [2.956334078; 5.391033610]  dentro [2.956301564; 5.400984338]? True
+    P (4, 4, 4)  E10 [2.953121865; 3.056098701]  dentro [2.953064323; 3.061371649]? True
+
+  beta = 1.85  (variante "Rayleigh" contro baseline CFB)
+    Z (2, 2, 2)  E10 [1.449229466; 1.668506183]  dentro [1.449229466; 1.668506183]? True
+    P (2, 2, 2)  E10 [1.169807472; 1.209895454]  dentro [1.169807472; 1.209895454]? True
+    Z (4, 2, 2)  E10 [1.580507992; 1.620106442]  dentro [1.580507992; 1.620854000]? True
+    P (4, 2, 2)  E10 [1.378605780; 1.389399970]  dentro [1.378605780; 1.389971832]? True
+    Z (4, 4, 2)  E10 [1.789081663; 2.624744883]  dentro [1.789081663; 2.627167690]? True
+    P (4, 4, 2)  E10 [1.852414230; 1.897642529]  dentro [1.852385352; 1.899232056]? True
+    Z (4, 4, 4)  E10 [3.437756707; 6.889285697]  dentro [3.437693932; 6.902010067]? True
+    P (4, 4, 4)  E10 [3.431438613; 3.601047304]  dentro [3.431331627; 3.607082539]? True
+
+  beta = 1.9  (variante "Rayleigh" contro baseline CFB)
+    Z (2, 2, 2)  E10 [1.510571550; 1.816072970]  dentro [1.510571550; 1.816072970]? True
+    P (2, 2, 2)  E10 [1.194150762; 1.252160009]  dentro [1.194150762; 1.252160009]? True
+    Z (4, 2, 2)  E10 [1.673154854; 1.738338633]  dentro [1.673154854; 1.739501333]? True
+    P (4, 2, 2)  E10 [1.439730253; 1.456172929]  dentro [1.439730253; 1.457053053]? True
+    Z (4, 4, 2)  E10 [1.924281512; 3.021821203]  dentro [1.924281512; 3.025864886]? True
+    P (4, 4, 2)  E10 [2.009833550; 2.079519425]  dentro [2.009774279; 2.082083824]? True
+    Z (4, 4, 4)  E10 [4.052419820; 9.131403382]  dentro [4.052299719; 9.155858309]? True
+    P (4, 4, 4)  E10 [4.039431748; 4.324401944]  dentro [4.039193503; 4.335073959]? True
+
+  beta = 2.0  (variante "Temple" contro baseline CFB)
+    Z (2, 2, 2)  E10 [1.654210997; 2.237668781]  dentro [1.654210997; 2.237668781]? True
+    P (2, 2, 2)  E10 [1.250723661; 1.371221606]  dentro [1.250723661; 1.371221606]? True
+    Z (4, 2, 2)  E10 [1.901357068; 2.082419143]  dentro [1.901357068; 2.163659413]? True
+    P (4, 2, 2)  E10 [1.588608957; 1.630207463]  dentro [1.588608957; 1.692884480]? True
+    Z (4, 4, 2)  E10 [2.261139377; 4.336469485]  dentro [2.261139377; 4.681422054]? True
+    P (4, 4, 2)  E10 [2.403140841; 2.659746548]  dentro [2.396205349; 2.868198120]? True
+    Z (4, 4, 4)  E10 [5.843181397; 18.804967587]  dentro [5.843181397; 21.915712443]? True
+    P (4, 4, 4)  E10 [5.775125704; 7.074300453]  dentro [5.741839651; 8.226617155]? True
+
+    righe confrontate 40, violazioni 0
+
+  contenimento su tutte le varianti (non solo la selezionata):
+    varianti controllate 14, con violazioni 0
+
+==============================================================================
+[4] verdetto
+    beta 1.75: ricalcolo 0.026726840 vs tabella 0.026726834 -> riprodotto
+    beta 1.8: ricalcolo 0.049414321 vs tabella 0.049414318 -> riprodotto
+
+[5] tutte le righe TABLE di assemble-e10.log (finestra 9 dp)
+    1.75  Rayleigh           tabella 0.026726834  finestra [0.026726830; 0.026726840]  OK  margini OK
+    1.75  Temple             tabella 0.026738468  finestra [0.026738460; 0.026738470]  OK  margini OK
+    1.8   Coda E12           tabella 0.049648628  finestra [0.049648622; 0.049648633]  OK  margini OK
+    1.8   Coda E12 e leve    tabella 0.049414318  finestra [0.049414310; 0.049414321]  OK  margini OK
+    1.8   Entrambe           tabella 0.050811271  finestra [0.050811265; 0.050811276]  OK  margini OK
+    1.8   Purezza            tabella 0.050840755  finestra [0.050840749; 0.050840759]  OK  margini OK
+    1.8   Rayleigh           tabella 0.051020735  finestra [0.051020729; 0.051020740]  OK  margini OK
+    1.8   Temple             tabella 0.051050308  finestra [0.051050301; 0.051050312]  OK  margini OK
+    1.85  Rayleigh           tabella 0.103900764  finestra [0.103900757; 0.103900770]  OK  margini OK
+    1.85  Temple             tabella 0.103979821  finestra [0.103979816; 0.103979829]  OK  margini OK
+    1.9   Rayleigh           tabella 0.236666243  finestra [0.236666238; 0.236666255]  OK  margini OK
+    1.9   Temple             tabella 0.236905673  finestra [0.236905666; 0.236905682]  OK  margini OK
+    2.0   Rayleigh           tabella        None  finestra            fuori dominio  OK
+    2.0   Temple             tabella        None  finestra            fuori dominio  OK
+    righe con tabella nel ricalcolo: 14, fuori: 0

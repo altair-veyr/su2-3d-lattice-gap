@@ -1,0 +1,1 @@
+beta=1.5: 3712 closed-form entries agree (max diff 2.7e-15); 5922 bounded entries inside the Cauchy-Schwarz bound (mean |exact|/bound 0.187); 231 canonical keys, 85s

@@ -1,0 +1,5 @@
+log Z0 upper 0.441969999048109439
+log Z3 lower 3.49672417384940
+Delta upper <= 0.0390358186
+below 0.050 True
+margin at least 10% True

@@ -1,0 +1,49 @@
+{"parity_count": 131072, "parity_histogram": {"0": 1, "4": 24, "6": 128, "8": 876, "10": 3584, "12": 13160, "14": 28032, "16": 39462, "18": 28032, "20": 13160, "22": 3584, "24": 876, "26": 128, "28": 24, "32": 1}, "candidate_counts": {"8": 77469, "10": 697277, "12": 5635029, "14": 41588661}}
+{"P_dimensions": {"0": 285, "1": 52, "2": 52}, "shell_complement_dimensions": {"(0, 0)": 0, "(4, 0)": 0, "(4, 1)": 0, "(4, 2)": 0, "(6, 0)": 0, "(6, 1)": 0, "(6, 2)": 0, "(8, 0)": 64, "(8, 1)": 232, "(8, 2)": 232, "(8, 3)": 280}, "valid_label_rows": {"(0, 0)": 1, "(4, 0)": 16, "(4, 1)": 4, "(4, 2)": 4, "(6, 0)": 32, "(6, 1)": 48, "(6, 2)": 48, "(8, 0)": 268, "(8, 1)": 232, "(8, 2)": 232, "(8, 3)": 264}, "enumerated_candidates": 77469, "enumeration_seconds": 0.11404146800032322, "candidate_seconds": 1.4720916495672234e-06, "linear_extrapolation_seconds": {"8": 0.11404146800032323, "10": 1.0264556491352848, "12": 8.29527913596914, "14": 61.22232057478204}, "total_seconds": 0.1690627100006168}
+strand keys 1200
+strand progress 200
+strand progress 400
+strand progress 600
+strand progress 800
+strand progress 1000
+strand progress 1200
+caps 0 947.2915739362296
+shell 0 10 0.00034035387853377334 0.00034035387853377334
+shell 0 12 0.00029205133425450974 0.00029205133425450974
+shell 0 14 2.140640225440271e-05 2.140640225440271e-05
+sector 0 [np.float64(1.5440238735806702), np.float64(0.009465859898193894), np.float64(1.0208185893743894e-05), np.float64(0.0010922836958198567), np.float64(0.00014888396396028626), np.float64(0.00027142965158513)]
+caps 1 13.778644852919003
+shell 1 10 1.3171746341812953e-05 1.3171746341812953e-05
+shell 1 12 3.802673515400848e-05 3.802673515400848e-05
+shell 1 14 4.50370008942543e-06 4.50370008942543e-06
+sector 1 [np.float64(2.734092392673411e-07), np.float64(7.059022091058377e-07), np.float64(7.11682375666655e-07), np.float64(5.210449865387513e-06), np.float64(3.8459700860010075e-05), np.float64(0.0002597978818845852)]
+caps 2 13.778644852919003
+shell 2 10 1.3171746341812953e-05 1.3171746341812953e-05
+shell 2 12 3.802673515400848e-05 3.802673515400848e-05
+shell 2 14 4.50370008942543e-06 4.50370008942543e-06
+sector 2 [np.float64(2.734092392673411e-07), np.float64(7.059022087751046e-07), np.float64(7.116823745652663e-07), np.float64(5.210449862150996e-06), np.float64(3.845970083025026e-05), np.float64(0.0002597978818845852)]
+sector 3 [np.float64(0.0001462081521260507)]
+{"trace_upper": ["1.555769065181082748", "1.555769065181082749"], "log_Z0_upper": ["0.441969999048109438", "0.441969999048109439"]}
+	Command being timed: ".venv/bin/python su2-final/certify_small.py"
+	User time (seconds): 460.04
+	System time (seconds): 0.24
+	Percent of CPU this job got: 198%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:52.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 423936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 162992
+	Voluntary context switches: 3905
+	Involuntary context switches: 4805
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

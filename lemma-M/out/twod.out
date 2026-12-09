@@ -1,0 +1,15 @@
+A=    1: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 5.199e-05 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=    2: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 7.485e-05 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=    3: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 9.293e-05 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=    4: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 1.086e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=    6: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 1.356e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=    8: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 1.593e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=   16: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 2.378e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=   32: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 3.651e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=   64: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 5.872e-04 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 0)
+A=  128: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 1.031e-03 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 1)
+A=  256: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 2.141e-03 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 21)
+A= 1024: min over beta in [0.01, 400.0] of d log(O/E)/dbeta = 9.623e-03 at beta=400.000  (all > 0: True; smallest beta points skipped for underflow: 232)
+A=1 closed form check beta 0.5 0.12309186781922932 0.12309186781922898
+A=1 closed form check beta 1.5 0.33142029515281823 0.3314202951528181
+A=1 closed form check beta 5.0 0.6329925125267147 0.6329925125267147

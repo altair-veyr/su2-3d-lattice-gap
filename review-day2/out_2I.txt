@@ -1,0 +1,10 @@
+== 2I (|G|=120) toro (1, 1, 1) beta=1.5
+   brute fatti (3s)
+   indip. dalla posizione: max rel |brute_i-brute_0| = 0.0
+   indip. dalla posizione: max rel |brute_i-brute_0| = 0.0
+   dir tempo 0: max rel err traccia/brute (8 twist) = 3.33e-16  [Z0=9.942680e-02]
+   dir tempo 1: max rel err traccia/brute (8 twist) = 3.33e-16  [Z0=9.942680e-02]
+   dir tempo 2: max rel err traccia/brute (8 twist) = 3.33e-16  [Z0=9.942680e-02]
+   Z[z]/Z: {(0, 0, 0): np.float64(1.0), (0, 0, 1): np.float64(0.325683), (0, 1, 0): np.float64(0.325683), (0, 1, 1): np.float64(0.180427), (1, 0, 0): np.float64(0.325683), (1, 0, 1): np.float64(0.180427), (1, 1, 0): np.float64(0.180427), (1, 1, 1): np.float64(0.140081)}
+   max_z Z[z]/Z = 0.3256831798657636  min = 0.1400811781019631
+   Zhat[f]/Z: {(0, 0, 0): np.float64(0.332302), (0, 0, 1): np.float64(0.125647), (0, 1, 0): np.float64(0.125647), (0, 1, 1): np.float64(0.079246), (1, 0, 0): np.float64(0.125647), (1, 0, 1): np.float64(0.079246), (1, 1, 0): np.float64(0.079246), (1, 1, 1): np.float64(0.053019)}

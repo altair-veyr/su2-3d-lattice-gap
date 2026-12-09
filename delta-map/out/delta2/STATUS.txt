@@ -1,0 +1,5 @@
+BKG queue ~/mass_gap_YM/out_delta2/jobs.txt — status at 2026-12-08 17:45:22  (host workstation)
+load1 = 3.99 ; own jobs running = 0 / max 24 ; MAXLOAD = 30
+jobs: total 424 ; launched in this run 424 ; skipped (already done) 0 ; done markers 424
+result lines saved: 65920 ; last result written: 2026-12-08 17:44:52.727778512 +0100 ~/mass_gap_YM/out_delta2/dm_N20_b7.5000_c3.jsonl
+state: FINISHED at 2026-12-08 17:45:22; jobs without a done marker: 0

@@ -1,0 +1,50 @@
+beta = 1,80, variante "Coda E12 e leve"
+  FF = 0.049414320446   margine su 0,050 = 0.000585680
+  P_422 sup = 1.332064327
+  P_442 sup = 1.748170095
+  P_444 inf = 2.953121865
+  zh = log(P442^2/P444) = 0.034276291  (ricalcolo dai P 0.034276292)
+
+  FF come funzione di zh (altri ingressi fissi):
+    zh = 0.000000 -> FF = 0.008700353   sotto 0,050
+    zh = 0.010000 -> FF = 0.011838597   sotto 0,050
+    zh = 0.020000 -> FF = 0.021576699   sotto 0,050
+    zh = 0.030000 -> FF = 0.039138327   sotto 0,050
+    zh = 0.034276 -> FF = 0.049414320   sotto 0,050
+    zh = 0.040000 -> FF = 0.066122045   SOPRA 0,050
+    zh = 0.050000 -> FF = 0.104672049   SOPRA 0,050
+    zh = 0.060000 -> FF = 0.157758754   SOPRA 0,050
+    zh = 0.100000 -> FF = 0.648277021   SOPRA 0,050
+    minimo in zh = 0: FF = 0.008700353 (quindi P_444 = P_442^2 non basterebbe a scendere sotto 0.008700)
+
+  tetto su zh con gli altri fissi: 0.034499275
+  margine in zh: +0.000222984 (+0.65% relativo)
+
+  traduzione sugli ingressi primari (zh = 2 log P442 - log P444):
+    P_442 puo' salire fino a  1.748365013  (+0.011%)
+    P_444 puo' scendere fino a 2.952463438  (-0.022%)
+    P_422 puo' salire fino a  1.332138586  (+0.006%)  [P442 ~ P422^2]
+
+  se invece si azzera un singolo ingresso (diagnostica del log):
+    xh  = 0 -> FF = 0.049414320
+    yh  = 0 -> FF = 0.049414320
+    zh  = 0 -> FF = 0.008700353
+    r0  = 0 -> FF = 0.049414320
+    r1  = 0 -> FF = 0.049414320
+    r2  = 0 -> FF = 0.049414318
+    r3  = 0 -> FF = 0.048600636
+    r4  = 0 -> FF = 0.049414320
+    R2  = 0 -> FF = 0.040717170
+
+  margine su 0,031: mancano 0.018414320 di FF
+  tetto su zh per 0,031: 0,025954 (log), ricalcolato sotto
+    ricalcolo 0.025955
+
+  confronto con la coda r_1^12 (Temple E10 non raffinato):
+    FF(Temple, r_1^12) = 0.051050312
+    guadagno della coda raffinata = +0.001635991
+    in unita' di zh: 0.000625163  (dFF/dzh = 2,617)
+    differenza di zh fra i due: 0.000609230
+
+  budget su zh anche per delta_s (soglia 0,0102565):
+    zh <= 0.007010 basterebbe (attuale 0.034276)
