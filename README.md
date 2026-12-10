@@ -12,7 +12,7 @@ Two documents and everything needed to check them:
    Δ(4;β) < 1/20 on the whole band, certified with stated hypotheses) plus a doubling recursion and an ordinary lemma give a
    volume-uniform transfer-matrix gap and uniqueness of the periodic infinite-volume limit on that band; an area law follows via a
    theorem of Sussman–Alpöge checked by model referees.
-2. **`note-scaling/`** — *The doubling defect of three-dimensional SU(2) Wilson theory at fixed physical box size: a reduction of the
+2. **`note-scaling/`** — preprint **hexagon:2612.01028** (https://hexagonmath.org/2612.01028; submitted 10 Dec 2026, in moderation) — *The doubling defect of three-dimensional SU(2) Wilson theory at fixed physical box size: a reduction of the
    gap problem and numerical evidence* (companion note). It reduces the gap at every β to a statement about **one periodic box of fixed
    physical size** (the project form of the Sussman–Alpöge *box inequality*, whose priority is theirs) and maps Δ numerically: with a
    physical scale the threshold Δ = 1/20 sits at L·m ≈ 12 (L√σ ≈ 2.6), consistent across lattice sizes n = 4…12 [numerical].
