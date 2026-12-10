@@ -173,6 +173,34 @@ Etichetta: **[D, verificato da Lean]** per le implicazioni; rivisto dal referee 
   stima H(0,050) — non verificata; a e = 0,05 la stima 16e² non vale: H(0,05) ≈ 0,04385 > 16e² = 0,04 [numerico]); le ipotesi del `TransferModel` (§5).
 - **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 7,5–8,8 s, 3,3 GB RSS massimi (307 righe). `lake build` completo rieseguito dal coordinatore dopo aver cancellato i file compilati del modulo: «Built LeanPilot.Doubling16 (6.6s)», «Build completed successfully (5584 jobs)», 3,3 GB; assiomi standard su tutti i teoremi stampati.
 
+### 7. `LeanPilot/SeedThreshold.lean` — soglia del seme oltre 0,050 con la mappa stretta (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 9 teoremi). Etichetta:
+**[D, verificato da Lean]** sotto le ipotesi di `MapHyp`/`TransferModel` (§5); rivisto dal referee GPT Sol (RLN3, vedi l'ultimo punto). I file già committati non sono toccati.
+- H(x) = 4F(x) + 2F(2x + F(x)) + F(4x + 2F(x) + F(2x + F(x))) (`Hmap`); `Dom x` : i tre argomenti di F sono < log(1+√2).
+- `MapHyp.doubling_of_H_le` : Δ(n) ≤ s ⇒ Δ(2n) ≤ (H(s)/s²)·Δ(n)² (da `F_scale`, θ = Δ(n)/s). `MapHyp.doubling_q` : se H(s) ≤ q·s
+  allora Δ(2n) ≤ (q/s)·Δ(n)²; `MapHyp.step_H` : Δ(n) ≤ x ⇒ Δ(2n) ≤ H(x); `MapHyp.iterate_q` : seme Δ(n₀) ≤ s, 0 < q ≤ 1,
+  K = q/s ⇒ Δ(2^k n₀) ≤ s e KΔ(2^k n₀) ≤ (KΔ(n₀))^{2^k} ≤ q^{2^k}. **Dimostrati.**
+- Certificati: `F_le_of'` (Taylor di exp all'ordine 9 e sei termini di −log(1−w), entrambi con resto), `H_le_of_bounds`
+  (da F(x) ≤ A, F(2x+A) ≤ B, F(4x+2A+B) ≤ D segue H(x) ≤ 4A+2B+D e `Dom x`); razionali a 11–15 cifre arrotondati per
+  eccesso e controllati da `norm_num` (controprova: un maggiorante abbassato di 10⁻⁶ fa fallire la compilazione).
+- **Soglia certificata:** `cert05542` : **H(0,05542) ≤ 0,0554194458 = 0,99999·0,05542**. Il punto fisso di H è ≈ 0,05542
+  [numerico: H(0,05542)/0,05542 = 0,999981, H(0,05543)/0,05543 = 1,00021], quindi 0,05542 è in pratica il massimo per questa
+  strada. `row05542_gap` : seme Δ(n₀) ≤ 0,05542 ⇒ per ogni lato quadrato M ≥ n₀ e i ≠ i₀ con λ_i > 0,
+  n₀(log λ₀ − log λ_i) ≥ log(1/0,99999) ≈ 1,0·10⁻⁵ (costante positiva ma minuscola: vicino al punto fisso la contrazione è lenta).
+- **Nuova riga a 0,055:** `row055_gap` : seme Δ(n₀) ≤ 0,055 ⇒ **n₀(log λ₀ − log λ_i) ≥ log(1/0,982) > 0,018**. Conto: sei passi
+  certificati di H (`orbit0`–`orbit5`): Δ ≤ 0,055 → 0,054460972 → 0,053247086 → 0,050576696 → 0,045003336 → 0,034640072 →
+  0,019518793 alle scale 2^k n₀, k = 0…6; per k ≤ 5, 2Δ_k ≤ 0,982^{2^k}; dalla scala 2⁶n₀ il raddoppio K = 16 di §6
+  (Δ ≤ 0,031) e 16·0,019518793 = 0,3123 ≤ 0,982⁶⁴ = 0,3127 danno 2Δ ≤ 0,982^{2^k} per ogni k; `row_of_bounds` (generico)
+  converte questo in (λ_i/λ₀)^{n₀} ≤ 0,982. Il c diretto log(1/q) con q = 0,9903 sarebbe ≈ 0,0097 [numerico]: i passi a mano
+  lo quasi raddoppiano; l'ottimo numerico della stessa strada (più passi, coda K = 16) è ≈ 0,019.
+- **Confronto con la riga 0,050 dell'articolo (0,306/n₀, via orbite) [numerico, non in Lean]:** la nostra strada a 0,050
+  (orbita di H: 0,05 → 0,04385 → 0,03270 → 0,01724 → 0,00447, poi K = 16) dà c ≈ 0,16–0,17/n₀, **meno** dell'articolo. Motivo:
+  seguiamo solo Δ = 4x + 2y + z, circa 7 volte le componenti, con K = 16 (base 16Δ ≈ 112ε), mentre l'articolo segue le componenti
+  con C = 29,4 (base Cε). Per seme 0,031 vale il contrario (0,70 in Lean; la stessa via scalare con coda K = 16 non supera 0,7505 [referee RLN3, intervalli razionali]; contro 0,612). La nostra strada
+  serve dunque a **estendere la soglia** (0,050 → 0,05542), non a migliorare la costante a 0,050.
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 5,0–6,9 s, 3,3 GB RSS massimi (383 righe).
+- **Referee GPT (RLN3, 10 dic, `review-lean-threshold/`): enunciati fedeli con correzioni di testo.** Ipotesi da leggere negli enunciati: `MapHyp`, scala positiva, s > 0 e i tre argomenti di F a s sotto L (`Dom s`); `doubling_q`/`iterate_q` richiedono H(s) ≤ qs con 0 < q ≤ 1 e n₀ > 0; `row_of_bounds` richiede 2Δ(2^k n₀) ≤ r^{2^k} per ogni k; i decimali in ℝ sono razionali esatti. Costanti ricalcolate con intervalli razionali (punto fisso in [0,05542082; 0,05542084]; sei passi fino a 0,019518793; log(1/0,982) ≥ 0,01816), script rieseguito dal coordinatore con output identico. **Portata in β:** a β = 1,85 la mappa FF completa sui tetti archiviati dà ≈ 0,1039 (la stima quadratica 0,085 del coordinatore la sottostimava): 1,85 resta scoperto; servirebbe certificare ẑ ≤ 0,034 stringendo P₄₄₂ o P₄₄₄.
+
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
   la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
@@ -358,6 +386,34 @@ Label: **[D, checked by Lean]** for the implications; reviewed by the GPT Sol re
 - **Left out:** the 0.050 row (it would need J = 2 steps with the orbits of Appendix `app:arithmetic`, or an analogous bound
   on H(0.050) — not checked; at e = 0.05 the bound 16e² does not hold: H(0.05) ≈ 0.04385 > 16e² = 0.04 [numerical]); the `TransferModel` hypotheses (§5).
 - **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 7.5–8.8 s, 3.3 GB peak RSS (307 lines). Full `lake build` rerun by the coordinator after deleting the module's compiled files: "Built LeanPilot.Doubling16 (6.6s)", "Build completed successfully (5584 jobs)", 3.3 GB; standard axioms on all printed theorems.
+
+### 7. `LeanPilot/SeedThreshold.lean` — seed threshold beyond 0.050 with the tight map (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 9 theorems). Label:
+**[D, checked by Lean]** under the hypotheses of `MapHyp`/`TransferModel` (§5); reviewed by the GPT Sol referee (RLN3, see the last item). Committed files are untouched.
+- H(x) = 4F(x) + 2F(2x + F(x)) + F(4x + 2F(x) + F(2x + F(x))) (`Hmap`); `Dom x` : the three arguments of F are < log(1+√2).
+- `MapHyp.doubling_of_H_le` : Δ(n) ≤ s ⇒ Δ(2n) ≤ (H(s)/s²)·Δ(n)² (from `F_scale`, θ = Δ(n)/s). `MapHyp.doubling_q` : if
+  H(s) ≤ q·s then Δ(2n) ≤ (q/s)·Δ(n)²; `MapHyp.step_H` : Δ(n) ≤ x ⇒ Δ(2n) ≤ H(x); `MapHyp.iterate_q` : seed Δ(n₀) ≤ s,
+  0 < q ≤ 1, K = q/s ⇒ Δ(2^k n₀) ≤ s and KΔ(2^k n₀) ≤ (KΔ(n₀))^{2^k} ≤ q^{2^k}. **Proved.**
+- Certificates: `F_le_of'` (order-9 Taylor bound of exp and six terms of −log(1−w), both with remainder), `H_le_of_bounds`
+  (F(x) ≤ A, F(2x+A) ≤ B, F(4x+2A+B) ≤ D give H(x) ≤ 4A+2B+D and `Dom x`); rationals with 11–15 digits rounded up and checked by
+  `norm_num` (counter-test: lowering one bound by 10⁻⁶ makes compilation fail).
+- **Certified threshold:** `cert05542` : **H(0.05542) ≤ 0.0554194458 = 0.99999·0.05542**. The fixed point of H is ≈ 0.05542
+  [numerical: H(0.05542)/0.05542 = 0.999981, H(0.05543)/0.05543 = 1.00021], so 0.05542 is in practice the maximum for this
+  route. `row05542_gap` : seed Δ(n₀) ≤ 0.05542 ⇒ for every square side M ≥ n₀ and i ≠ i₀ with λ_i > 0,
+  n₀(log λ₀ − log λ_i) ≥ log(1/0.99999) ≈ 1.0·10⁻⁵ (positive but tiny: near the fixed point the contraction is slow).
+- **New row at 0.055:** `row055_gap` : seed Δ(n₀) ≤ 0.055 ⇒ **n₀(log λ₀ − log λ_i) ≥ log(1/0.982) > 0.018**. Computation: six
+  certified steps of H (`orbit0`–`orbit5`): Δ ≤ 0.055 → 0.054460972 → 0.053247086 → 0.050576696 → 0.045003336 → 0.034640072 →
+  0.019518793 at the scales 2^k n₀, k = 0…6; for k ≤ 5, 2Δ_k ≤ 0.982^{2^k}; from the scale 2⁶n₀ the K = 16 doubling of §6
+  (Δ ≤ 0.031) and 16·0.019518793 = 0.3123 ≤ 0.982⁶⁴ = 0.3127 give 2Δ ≤ 0.982^{2^k} for every k; `row_of_bounds` (generic)
+  turns this into (λ_i/λ₀)^{n₀} ≤ 0.982. The direct c = log(1/q) with q = 0.9903 would be ≈ 0.0097 [numerical]: the hand
+  steps nearly double it; the numerical optimum of the same route (more steps, K = 16 tail) is ≈ 0.019.
+- **Comparison with the paper's 0.050 row (0.306/n₀, via orbits) [numerical, not in Lean]:** our route at 0.050 (orbit of H:
+  0.05 → 0.04385 → 0.03270 → 0.01724 → 0.00447, then K = 16) gives c ≈ 0.16–0.17/n₀, **less** than the paper. Reason: we
+  track only Δ = 4x + 2y + z, about 7 times the components, with K = 16 (base 16Δ ≈ 112ε), while the paper tracks the
+  components with C = 29.4 (base Cε). For seed 0.031 it is the other way round (0.70 in Lean; the same scalar route with K = 16 tail does not exceed 0.7505 [RLN3 referee, rational intervals]; against
+  0.612). Our route therefore **extends the threshold** (0.050 → 0.05542); it does not improve the constant at 0.050.
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 5.0–6.9 s, 3.3 GB peak RSS (383 lines).
+- **GPT referee (RLN3, 10 Dec, `review-lean-threshold/`): faithful statements with text corrections.** Hypotheses to read in the statements: `MapHyp`, positive scale, s > 0 and the three arguments of F at s below L (`Dom s`); `doubling_q`/`iterate_q` need H(s) ≤ qs with 0 < q ≤ 1 and n₀ > 0; `row_of_bounds` needs 2Δ(2^k n₀) ≤ r^{2^k} for every k; decimals in ℝ are exact rationals. Constants recomputed with rational intervals (fixed point in [0.05542082, 0.05542084]; six steps down to 0.019518793; log(1/0.982) ≥ 0.01816), script rerun by the coordinator with identical output. **Reach in β:** at β = 1.85 the full FF map on the archived bounds gives ≈ 0.1039 (the coordinator's quadratic estimate 0.085 underestimated it): 1.85 stays uncovered; one would need to certify ẑ ≤ 0.034 by tightening P₄₄₂ or P₄₄₄.
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the

@@ -42,7 +42,9 @@ corrections and expert comments are very welcome.
   model (`OrdinaryDoubling.lean`). The tight map gives Δ(2n) ≤ 16Δ(n)² if Δ(n) ≤ 0.031; with n₀ ≥ 1 and seed Δ(n₀) ≤ 0.031 the model gives
   n₀(log λ₀ − log λᵢ) > log(1/0.496) ≈ 0.701 for every M ≥ n₀ and i ≠ i₀ with λᵢ > 0 of the M×M slice (`Doubling16.lean`; the paper's
   bound for this row is 0.612). The model assumes a representation by traces of finite real PSD matrices, side symmetry and ℓᵖ monotonicity;
-  the infinite-dimensional Wilson transfer stays out. Statements reviewed by GPT model referees (`review-lean-seed/`, `review-lean-doubling/`).
+  the infinite-dimensional Wilson transfer stays out. The seed threshold rises from 0.050 to 0.05542, the fixed point of the tight map
+  (`SeedThreshold.lean`; seed ≤ 0.055 gives n₀·m > 0.018 on every square slice M ≥ n₀). Statements reviewed by GPT model referees
+  (`review-lean-seed/`, `review-lean-doubling/`, `review-lean-threshold/`).
 
 ## Layout
 `paper-2026/` paper · `note-scaling/` note · `archive-2026/` reproducibility archive of the paper · folders cited by the paper

@@ -9,7 +9,7 @@ a2d049f06fb42551ecbd9aa1ac517dda04ada53532b65892c63ca23ff406da71  ./architecture
 48141525fda66c492ec660a438c257c56f115ce7ed3f37447de3fd570b1e6f98  ./archive-2026/list_files.sh
 eff38760785fe7f1b32c18d506420439923317c648e01edb00492dc1531f6e3a  ./archive-2026/make_archive.sh
 6e34d2506c65b676d4cfb7b5dfb108895f6f8287841b037d74ff849052e9265f  ./archive-2026/MANIFEST.md
-45923185b4717481782e62fd0107d6caccd7f8deeddea60f1ea3f47875912aeb  ./archive-2026/MANIFEST.sha256
+32a00b0ac1f33752ffda850392e9ed873340b01f7d3781435ca8952bbd9e4298  ./archive-2026/MANIFEST.sha256
 61ed861d1f2cda1cfec6fe1fd8f569447754b38701e05bbe3bfae2f1da6e28ff  ./archive-2026/MISSING_LOCAL.txt
 82bf323fac67bcb7fcc685c1c8b4d00dd578b5059969b29a79d0d67285fedcf6  ./archive-2026/README.md
 792154f3786cbaec82dce2e2c0a3c993088c9327eca9bcdff0356c604e16b180  ./archive-2026/REPRODUCE.md
@@ -848,13 +848,14 @@ a88fef4d3efa63c9f9f5c948dd5ba1de3ea09d828ce8388ee83fa3d039e734a4  ./lean-pilot/L
 ecd03e0505e4e72d328d8fe56299fa08ddf0b53007b35a2cbc64c5521012895d  ./lean-pilot/LeanPilot/Constants.lean
 6df6807f1c646c6028458c72ed59863c5e982af5bd1f6453a171a86dca74a576  ./lean-pilot/LeanPilot/Doubling16.lean
 aa638705ed6fcc5975092b001ab35e220bc6d36edabd38f64d0a238304246766  ./lean-pilot/LeanPilot/Doubling.lean
-fef431bad9cb5efc5605e673eed71db5df26b55a3f7c324bdffd2f77ae860273  ./lean-pilot/LeanPilot.lean
+2b5557e00f3308baf3b1cfd9c6931bd05760eece0191f2b69b2415a04a439109  ./lean-pilot/LeanPilot.lean
 4eef5fd135fe35f20438db71a297ca44525f9fb40012511acbe497c612e442a9  ./lean-pilot/LeanPilot/OrdinaryDoubling.lean
 2147dc07a47c7a321f161a69847660796249c7f49754bc45a973edc7ad8140c8  ./lean-pilot/LeanPilot/SeedCriterion.lean
+38df27a6085cc615964cec1adae2b03bb84507e0e8f9d2372dd7825a1b0fa471  ./lean-pilot/LeanPilot/SeedThreshold.lean
 41fcc044bac3e2a7246c36944f73c499bb09e386895418c3352d5a47daca3563  ./lean-pilot/LeanPilot/SpectralMatrix.lean
 eeb8bdfab61aa71675e7db10b578d1c9855955e5785ee21bfc4d72a805ea132d  ./lean-pilot/LeanPilot/SpectralV.lean
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./lean-pilot/lean-toolchain
-c95101947b1ba3a9e693a30dab2a9e08a2b0932dc9337e7fd8e41eb8f914eba5  ./lean-pilot/README.md
+6f2fc5185376d5d0689f5dc3e5216b0e6ba8eb4e024f8905119c1c3285a5913c  ./lean-pilot/README.md
 e337affc61b4cb6f7161a1e97bd113e51777e4fd2c362983a607ef85c4d28bda  ./lemma-M/analyze.py
 3eaccc408cbcf3a42dd8073c6cba762ca820efde1372045e7b70bf01a74b72f8  ./lemma-M/cert_traces.py
 87c758b932c26799cb094485d56253e0f3b662b3192f7b66734de4257fc34a45  ./lemma-M/check2I.py
@@ -1087,7 +1088,7 @@ bc554e5db8b69a80368a58b55a79b1954e4bbb6b1f0f918e5d7311bbceaff5e8  ./paper-2026/R
 0c157de4e43da37aa94efece67d98c15525a0783c17512e2ec4511e098bee653  ./paper-ff/paper.pdf
 2c235056be91dc8ebdb8d3e8647fc76f749d7b686096363b969c3293f32269de  ./paper-ff/paper.tex
 4482d44934a13bbfa3ca1859f7b90e096169c19971c4dd7c56058597a126db61  ./paper-ff/README.md
-42f4d7d4b9e585d89f0974f4c3461ef674d3bd0f08ee036abd5bf32f2c60b951  ./README.md
+e4de4f17f1618646fc4b30b7f6a32eff12df125bd4c6f144f5389dec635ee5b1  ./README.md
 d98f774a469af4d39c8eeddc1555481364ea7c0126daaeb81f13c87320fe0a83  ./RELEASE-CHECKLIST.md
 785ec559cf0f1af82880fa076b0051db7a6098c570b19fa1e4d45b69edbcc920  ./review-band-grid-2-full/README.md
 7e7bebe6dfac23138b7056dd6ecf617977cf780bcc02821cc037d45f06310f1a  ./review-band-grid-2-full/rebuild_all.out
@@ -1179,6 +1180,11 @@ f2562df5bac8881199dbbcecc2774a8211d422478056274d326cbd4b36c5e94e  ./review-lean-
 2835eaa95161bcfc7346a4e8631c6fb26cac5816b6fe7b992b5cfedca8136af9  ./review-lean-seed/lean-check.log
 9320fc83c38a38213f0550d7e960425228b3c99c65aa82f0516ba111611ceb5c  ./review-lean-seed/Proofs.md
 548d97052ae2a1fdec242bb73ea532fb4721e964030207c71439e2aec7fb428f  ./review-lean-seed/README.md
+799a2adbe1c58b46800e626bfdf774cfc9679873c94c9ca3058535c439eadeca  ./review-lean-threshold/check_constants.py
+220619a5944505d65ae075237f2f0a25ad02fe35bcbadfd072fa92f4c418bf85  ./review-lean-threshold/constants.log
+5a096ce636a62a1291838d076b3964e862764d29e64df8163b40d5c5ae41a07e  ./review-lean-threshold/grep.log
+8851adcbd031a4af346058b02d6d71a2f2f69f5565891ccb6bebd9ad304d103d  ./review-lean-threshold/lean-check.log
+4c80790ad7d0f44e401f1cc6c96e99e930c7a2c6d6bc299c527987c31ac320fc  ./review-lean-threshold/README.md
 0a3c2543fc9c47b4baa468d3920d2ff9e1df0d9d909153f501e655d1b6fc912f  ./review-lemma-M/band.out
 8bafeead55f5da1e8d305297d9bb6e620c7e1ed52ca570306dd039347dd825b5  ./review-lemma-M/band.py
 3a83827c0f43ef2a224e511eb490cd78cea38f8bdb927c844e6fbe57be6e3eaa  ./review-lemma-M/grid.out
@@ -1258,7 +1264,7 @@ b60cfaa1bea619e7b611c9a4613ad4bbae42aa3406bedc6c25f3b637ef07aebd  ./seed-reimpl/
 d0726c66bd2ac2662ebb8619702f7b1735b0b490c638c7d3c50afaf9d5cf9943  ./seed-reimpl/twobytwo_N12.json
 389a1549143954cea36b5a7fd292a1f4fb785552915f456af1ccb0de70e4044e  ./seed-reimpl/twobytwo_N12.log
 8b4346a2474564b31357bec68378e83e1fd0efc0fa43b501e0cce0914a9c4ca5  ./seed-reimpl/twobytwo.py
-38be4a938e792917f25075bb0f1cf720fc4704b5edec15e8d1b216b482faf7e8  ./SOURCE_COMMIT
+4e61872ddb5b020d9ec3884d2b45340c71f6cf7290df520198482551339bbbb3  ./SOURCE_COMMIT
 98c12679bf9276e77c259fc495bc212c6d5730c3f6e0d6b097b2e405c65470ed  ./su2-final/budget_dominant.log
 c28839bb44420059e67434ed04470995efe680b98950aa481bb49b0eb33b81d7  ./su2-final/budget_filter.log
 3d2ae0e94bd9564dde2e565b6ac422b7b1d3beb4c89931f6857f81d636ed606a  ./su2-final/budget.log

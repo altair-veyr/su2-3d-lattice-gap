@@ -6,3 +6,4 @@ import LeanPilot.SpectralMatrix
 import LeanPilot.SeedCriterion
 import LeanPilot.OrdinaryDoubling
 import LeanPilot.Doubling16
+import LeanPilot.SeedThreshold
