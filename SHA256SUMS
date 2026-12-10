@@ -1085,8 +1085,8 @@ bc554e5db8b69a80368a58b55a79b1954e4bbb6b1f0f918e5d7311bbceaff5e8  ./paper-2026/R
 0c157de4e43da37aa94efece67d98c15525a0783c17512e2ec4511e098bee653  ./paper-ff/paper.pdf
 2c235056be91dc8ebdb8d3e8647fc76f749d7b686096363b969c3293f32269de  ./paper-ff/paper.tex
 4482d44934a13bbfa3ca1859f7b90e096169c19971c4dd7c56058597a126db61  ./paper-ff/README.md
-32a53d649eb4c30ba901ae69a8487e9d8ccce42e5890c4d03ed9cf950709be68  ./README.md
-cfd5e6503c117f93653baaece9ef727ecc3c25bfe0d4dcaf0317dc6670b87098  ./RELEASE-CHECKLIST.md
+7d3404d37d8ca744f9c896404cd0d274a059b3e980d84be6465477843f12db1e  ./README.md
+d98f774a469af4d39c8eeddc1555481364ea7c0126daaeb81f13c87320fe0a83  ./RELEASE-CHECKLIST.md
 785ec559cf0f1af82880fa076b0051db7a6098c570b19fa1e4d45b69edbcc920  ./review-band-grid-2-full/README.md
 7e7bebe6dfac23138b7056dd6ecf617977cf780bcc02821cc037d45f06310f1a  ./review-band-grid-2-full/rebuild_all.out
 85d13acbc840f8fd772fc80ea959730f77ef468f712a5f9effb5197d2d7ab610  ./review-band-grid-2-full/rebuild_all.py

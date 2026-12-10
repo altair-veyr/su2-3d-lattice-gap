@@ -4,7 +4,7 @@
 - [x] Quotation length check (9 Dec 2026): verbatim word-run comparison against the Sussman–Alpöge manuscripts (script kept in the private
       repository, `archive-2026/quote_overlap.py`): longest shared run 16 words (definitions/formulas, attributed); `complete-theory/`: none;
       paper ≤ 14 words; note ≤ 10 words. No long quotations; the earlier alarm was a false positive of a quote-mark scan.
-- [x] Paper published on Hexagon on 9 Dec 2026: hexagon:2612.00919v1 (published paper.tex byte-identical to this repository's source); the note was submitted on 10 Dec 2026: hexagon:2612.01028 (in moderation).
+- [x] Paper published on Hexagon on 9 Dec 2026: hexagon:2612.00919v1 (published paper.tex byte-identical to this repository's source); the note was published on 10 Dec 2026: hexagon:2612.01028v1 (published note.tex and tables byte-identical to the uploaded source; the repository copy of note.tex keeps the bibliography in note.bib).
 - [ ] (was) Decide where the preprints go (arXiv needs an endorser for a new submitter; Hexagon accepts AI-assisted works with disclosure) and
       put the identifiers in `README.md` and `CITATION.cff`.
 - [ ] Ideally: one reading by a human expert before wide announcement.
