@@ -107,7 +107,7 @@ teoremi principali). Etichetta: **[D, verificato da Lean]** per le implicazioni;
 
 ### 5. `LeanPilot/OrdinaryDoubling.lean` — funzione F, mappa a tre passi, prima riga del Lemma 3.3 (10 dic 2026)
 **Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 14 teoremi, in fondo al file).
-Etichetta: **[D, verificato da Lean]** per le implicazioni; *non rivisto* da referee. `SeedCriterion.lean` non è stato toccato
+Etichetta: **[D, verificato da Lean]** per le implicazioni; rivisto dal referee GPT Sol il 10 dic (RLN2, `review-lean-doubling/`): **enunciati fedeli con correzioni di testo** — il modello assume una rappresentazione con matrici PSD reali finite, la simmetria dei lati (su tutte le terne) e la monotonia ℓᵖ nel lato 1; traccia, monotonia, non negatività e purezza riguardano lati positivi; la rappresentazione Wilson sullo spazio fisico a dimensione infinita e la prova per orbite dell'articolo restano fuori. `SeedCriterion.lean` non è stato toccato
 (viene importato). Notazione: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); l'indice Lean
 `Fin 3` 0,1,2 corrisponde alle direzioni 1,2,3 dell'articolo.
 - **Punto 1, purezza ⇒ F (teorema, non più ipotesi).** `power_sum_ineq` : per x_i ≥ 0, S₂ ≤ S₁² e 2(S₂² − S₄) ≤ (S₁² − S₂)²
@@ -148,7 +148,7 @@ Etichetta: **[D, verificato da Lean]** per le implicazioni; *non rivisto* da ref
 
 ### 6. `LeanPilot/Doubling16.lean` — la mappa stretta implica Δ(2n) ≤ 16Δ(n)² per Δ(n) ≤ 0,031 (10 dic 2026)
 **Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 9 teoremi). Etichetta:
-**[D, verificato da Lean]**; formalizza la deduzione «Raccordo» del referee GPT (`review-lean-seed/Proofs.md`); *non rivisto*.
+**[D, verificato da Lean]**; formalizza la deduzione «Raccordo» del referee GPT (`review-lean-seed/Proofs.md`); rivisto dal referee GPT Sol (RLN2, `review-lean-doubling/`): enunciati fedeli; costanti ricalcolate in aritmetica razionale esatta (H(0,031) ≤ 0,0153690 < 0,015376; log(1/0,496) > 0,7011; a n₀ = 4: 0,175 contro 0,153; H(0,05) ≈ 0,04385 > 0,04), script rieseguito dal coordinatore con output identico. Nota: `criterion16_gap'` dà il minorante non stretto 0,6931/n₀ sulle tre fette del telescopio, `row031_gap` quello stretto log(1/0,496)/n₀ su ogni fetta quadrata M ≥ n₀.
 - `F_scale` : F(θv) ≤ θ²F(v) per 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convessità di exp: e^{θv} − 1 ≤ θ(e^v − 1); concavità di log:
   −log(1 − θ²w) ≤ −θ² log(1 − w)). **Dimostrato.**
 - **Stima certificata** `H_le` : con e = 0,031, A = F(e) ≤ 0,0004958 (`A_le`), B = F(2e + 0,0004958) ≤ 0,0020817 (`B_le`),
@@ -292,7 +292,7 @@ hypothesis**. Reviewed by the GPT Sol referee on 10 Dec (`review-lean-seed/`): *
 
 ### 5. `LeanPilot/OrdinaryDoubling.lean` — function F, three-step map, first row of Lemma 3.3 (10 Dec 2026)
 **No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 14 theorems, end of file).
-Label: **[D, checked by Lean]** for the implications; *not reviewed* by referees. `SeedCriterion.lean` was not touched
+Label: **[D, checked by Lean]** for the implications; reviewed by the GPT Sol referee on 10 Dec (RLN2, `review-lean-doubling/`): **faithful statements with text corrections** — the model assumes a representation by finite real PSD matrices, side symmetry (on all triples) and ℓᵖ monotonicity in side 1; trace, monotonicity, nonnegativity and purity concern positive sides; the Wilson representation on the infinite-dimensional physical space and the paper's orbit proof stay out. `SeedCriterion.lean` was not touched
 (it is imported). Notation: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); the Lean index
 `Fin 3` 0,1,2 is the paper's direction 1,2,3.
 - **Point 1, purity ⇒ F (a theorem, no longer a hypothesis).** `power_sum_ineq` : for x_i ≥ 0, S₂ ≤ S₁² and
@@ -334,7 +334,7 @@ Label: **[D, checked by Lean]** for the implications; *not reviewed* by referees
 
 ### 6. `LeanPilot/Doubling16.lean` — the tight map implies Δ(2n) ≤ 16Δ(n)² for Δ(n) ≤ 0.031 (10 Dec 2026)
 **No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 9 theorems). Label:
-**[D, checked by Lean]**; it formalizes the "Raccordo" deduction of the GPT referee (`review-lean-seed/Proofs.md`); *not reviewed*.
+**[D, checked by Lean]**; it formalizes the "Raccordo" deduction of the GPT referee (`review-lean-seed/Proofs.md`); reviewed by the GPT Sol referee (RLN2, `review-lean-doubling/`): faithful statements; constants recomputed in exact rational arithmetic (H(0.031) ≤ 0.0153690 < 0.015376; log(1/0.496) > 0.7011; at n₀ = 4: 0.175 versus 0.153; H(0.05) ≈ 0.04385 > 0.04), script rerun by the coordinator with identical output. Note: `criterion16_gap'` gives the non-strict bound 0.6931/n₀ on the three telescope slices, `row031_gap` the strict bound log(1/0.496)/n₀ on every square slice M ≥ n₀.
 - `F_scale` : F(θv) ≤ θ²F(v) for 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convexity of exp: e^{θv} − 1 ≤ θ(e^v − 1); concavity of log:
   −log(1 − θ²w) ≤ −θ² log(1 − w)). **Proved.**
 - **Certified bound** `H_le` : with e = 0.031, A = F(e) ≤ 0.0004958 (`A_le`), B = F(2e + 0.0004958) ≤ 0.0020817 (`B_le`),

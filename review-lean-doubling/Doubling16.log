@@ -1,0 +1,10 @@
+'LeanPilot.OrdinaryDoubling.F_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.F_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.H_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.MapHyp.doubling16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.MapHyp.iterate16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.TransferModel.row031_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.TransferModel.row031_gap_070' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.TransferModel.H2_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanPilot.OrdinaryDoubling.TransferModel.criterion16_gap'' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=7.32 maxrss_KiB=3273552 exit=0

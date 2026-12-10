@@ -38,10 +38,11 @@ corrections and expert comments are very welcome.
   Monte Carlo code in `delta-map/`, analyses in `fixed-box/`.
 - Whole folder: `SHA256SUMS`.
 - Lean (`lean-pilot/`, Lean 4 + Mathlib, no `sorry`, standard axioms only; `lake build` from `lean-pilot/`): spectral form of the slice defect
-  and the seed + doubling criterion (`SeedCriterion.lean`, GPT referee report in `review-lean-seed/`); the three-step map and the first
-  row of the ordinary doubling lemma (`OrdinaryDoubling.lean`); the tight map implies Δ(2n) ≤ 16Δ(n)² for Δ(n) ≤ 0.031, giving
-  n₀·m > log(1/0.496) ≈ 0.701 on every square slice M ≥ n₀ (`Doubling16.lean`). Hypotheses about the lattice (trace formula for a
-  finite transfer matrix, side symmetry, ℓᵖ monotonicity) are explicit; the last two files have not yet been reviewed by a referee.
+  and the seed + doubling criterion (`SeedCriterion.lean`). Lean checks the three-step map and the first row of Lemma 3.3 in a finite transfer
+  model (`OrdinaryDoubling.lean`). The tight map gives Δ(2n) ≤ 16Δ(n)² if Δ(n) ≤ 0.031; with n₀ ≥ 1 and seed Δ(n₀) ≤ 0.031 the model gives
+  n₀(log λ₀ − log λᵢ) > log(1/0.496) ≈ 0.701 for every M ≥ n₀ and i ≠ i₀ with λᵢ > 0 of the M×M slice (`Doubling16.lean`; the paper's
+  bound for this row is 0.612). The model assumes a representation by traces of finite real PSD matrices, side symmetry and ℓᵖ monotonicity;
+  the infinite-dimensional Wilson transfer stays out. Statements reviewed by GPT model referees (`review-lean-seed/`, `review-lean-doubling/`).
 
 ## Layout
 `paper-2026/` paper · `note-scaling/` note · `archive-2026/` reproducibility archive of the paper · folders cited by the paper
