@@ -62,7 +62,7 @@ Il margine più stretto è c(0,0081534): 1,428325… contro 1,4283 (margine rela
 ### 4. `LeanPilot/SeedCriterion.lean` — criterio «seme + raddoppio ⇒ gap» per sistemi di trasferimento (10 dic 2026)
 Enunciati astratti, **senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su tutti i
 teoremi principali). Etichetta: **[D, verificato da Lean]** per le implicazioni; tutto ciò che è specifico di Yang–Mills è
-**ipotesi esplicita**. *Non rivisto* da referee.
+**ipotesi esplicita**. Rivisto dal referee GPT Sol il 10 dic (`review-lean-seed/`): **enunciati fedeli con correzioni di testo**, vedi l'ultimo punto.
 - **Punto 1, forma spettrale.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; per T reale simmetrica semidefinita positiva
   con autovalore massimo λ₀ > 0 in i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t,
   b = Σ_{i≠i₀}(λ_i/λ₀)^{2t} (λ₀ si cancella; da `trace_pow_mul`). `defect_nonneg` : d ≥ 0 è **dimostrato**, non ipotesi.
@@ -96,6 +96,82 @@ teoremi principali). Etichetta: **[D, verificato da Lean]** per le implicazioni;
   istanza di `TransferSystem` (Tr T^t = Z tramite `partition_eq_trace`) e dedurre da `criterion` un `GappedTransfer` per ogni
   fetta del telescopio, lasciando (H2) e il seme come ipotesi numeriche dichiarate: un enunciato piccolo che non chiede di
   validare i nostri numeri.
+- **Referee GPT (10 dic, `review-lean-seed/`).** Enunciati fedeli; 15 `#print axioms` solo standard; istanza non vacua
+  T = diag(1, 1/1000), n₀ = 1 [dimostrato a mano]; costanti ricalcolate in aritmetica razionale (rieseguite dal coordinatore).
+  Correzioni: il gap logaritmico richiede anche λ_i > 0 e n₀ ≥ 1; g è un maggiorante esplicito, asintoticamente ottimale per
+  ε → 0⁺. **Novità [dimostrato dal referee, fuori da Lean, in attesa di un secondo referee]:** la mappa stretta del Lemma 3.2
+  *implica* (H2) con K = 16 per Δ(n) ≤ 0,031 (F(θv) ≤ θ²F(v) per convessità, quindi Δ(2n) ≤ H(Δ(n)) ≤ (Δ/0,031)²·H(0,031) e
+  H(0,031) ≤ 0,015372 < 16·0,031² = 0,015376). Con l'interpolazione ne seguirebbe m_M > log(1/0,496)/n₀ = 0,7012/n₀ per ogni
+  quadrato M ≥ n₀, meglio dello 0,6121/n₀ della seconda riga del Lemma 3.3. La frase sopra «l'articolo non contiene
+  Δ(2n) ≤ 16Δ(n)²» resta vera alla lettera, ma il punto (i) del confronto cade se la deduzione è confermata.
+
+### 5. `LeanPilot/OrdinaryDoubling.lean` — funzione F, mappa a tre passi, prima riga del Lemma 3.3 (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 14 teoremi, in fondo al file).
+Etichetta: **[D, verificato da Lean]** per le implicazioni; *non rivisto* da referee. `SeedCriterion.lean` non è stato toccato
+(viene importato). Notazione: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); l'indice Lean
+`Fin 3` 0,1,2 corrisponde alle direzioni 1,2,3 dell'articolo.
+- **Punto 1, purezza ⇒ F (teorema, non più ipotesi).** `power_sum_ineq` : per x_i ≥ 0, S₂ ≤ S₁² e 2(S₂² − S₄) ≤ (S₁² − S₂)²
+  (è 1 − P′ ≤ (1−P)²/(2P²) con P = S₂/S₁², P′ = S₄/S₂²; per induzione sull'insieme finito). `defect_two_mul_le_F` : per T reale
+  simmetrica semidefinita positiva con un autovalore > 0, **d(T,t) < L ⇒ d(T,2t) ≤ F(d(T,t))** (Lemma `lem:purity`, prima parte).
+- **Punto 2, stime reali (dimostrate).** `F_mono` : F crescente su [0, L); `F_le` : F(u) ≤ (3/5)u² per 0 ≤ u ≤ 3/40
+  (da e^u − 1 ≤ u + u² e −log(1−s) ≤ s/(1−s)); `C_mul_deltaS_lt` : C·δ_s < 1/2; `seven_deltaS_le` : 7δ_s ≤ 3/40;
+  `three_fortieths_lt_L` : 3/40 < L.
+- **Punto 3, mappa a tre passi (Lemma `lem:map`) per B : ℕ×ℕ×ℕ → ℝ qualsiasi.** d_i(n) = 2B(n) − B(D_i n),
+  Δ(n) = 8B(n,n,n) − B(2n,2n,2n). **Algebra pura, senza ipotesi:** `telescope` : Δ(n) = 4d₁(n,n,n) + 2d₂(2n,n,n) + d₃(2n,2n,n);
+  `rectangle` : d_i(D_j n) = 2d_i(n) + d_j(D_i n) − 2d_j(n) (eq. `eq:rectangle`); `Δ_two_mul` : Δ(2n) = 4a + 2b + c;
+  `zz_two_mul` : z(2n) = c. **Ipotesi** (struttura `MapHyp`, solo su tori con lati positivi): d_i ≥ 0, simmetria per
+  permutazione dei lati, raddoppio di purezza d_i(D_i n) ≤ F(d_i(n)) se d_i(n) < L. `three_step_map` (n ≥ 1):
+  z < L ⇒ a ≤ F(z); 2z + a < L ⇒ b ≤ F(2z + a); 4z + 2a + b < L ⇒ c ≤ F(4z + 2a + b); Δ(2n) = 4a + 2b + c; z ≤ Δ(n); z′ = c
+  (z = d₃(2n,2n,n), a = d₁(2n,2n,2n), b = d₂(4n,2n,2n), c = d₃(4n,4n,2n), come nell'articolo).
+- **Punto 4, prima riga del Lemma 3.3.** `MapHyp.step` : z ≤ ε ≤ δ_s ⇒ a, b, c ≤ Cε² (gli argomenti di F restano ≤ 7ε ≤ 3/40).
+  `MapHyp.iterate` : seme Δ(n₀) ≤ ε₀ ≤ δ_s ⇒ per ogni k, z(2^k n₀) ≤ ε_k e **Δ(2^k n₀) ≤ 7ε_k**, ε_k = C⁻¹(Cε₀)^{2^k}
+  (`C_mul_epsSeq`). Poi il **modello di trasferimento finito** `TransferModel`: B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t con T_{m₂,m₃}
+  una `Slice` di `SeedCriterion.lean` (reale simmetrica PSD di dimensione finita: qui entra come ipotesi la positività di
+  riflessione), simmetria per permutazione e monotonia di B(n)/|n| nel lato 1 (forma moltiplicata a·B(a′,b,c) ≤ a′·B(a,b,c),
+  0 < a ≤ a′) come **ipotesi**; tutte solo per lati positivi. Per un tale modello `TransferModel.mapHyp` **dimostra** le
+  ipotesi di `MapHyp` (d_i ≥ 0 da `SeedCriterion.defect_nonneg`, purezza da `defect_two_mul_le_F`). `interpolation` :
+  per n ≤ M ≤ 2n, 4n²·d₁(n,M,M) ≤ M²·Δ(n), quindi d₁(n,M,M) ≤ Δ(n) («Interpolation» della prova, dimostrata dalla monotonia).
+  `first_row_ratio` : per 2^k n₀ ≤ M ≤ 2^{k+1} n₀ e i ≠ i₀, (λ_i/λ₀)^{2^k n₀} ≤ e^{7ε_k} − 1 ≤ 8ε_k < (Cε₀)^{2^k}
+  (eq. `eq:gap` tramite `SeedCriterion.ratio_le_of_defect`). **`first_row_gap`** : seme Δ(n₀) ≤ ε₀ ≤ δ_s, ε₀ > 0, n₀ ≥ 1 ⇒
+  per **ogni lato quadrato M ≥ n₀** e ogni i ≠ i₀ con λ_i > 0, **n₀·(log λ₀ − log λ_i) > log(1/(Cε₀))**, cioè
+  m_M > n₀⁻¹ log[1/(Cε₀)]: è la prima riga della tabella del Lemma 3.3, condizionata alle ipotesi del modello.
+- **Che cosa resta fuori.** (i) Le righe 0,031 e 0,050 (soglie asimmetriche): servirebbero la convessità di F, la mappa
+  «looser» monotona e convessa limitata sul simplesso 4x + 2y + z ≤ δ dai valori sulle orbite dei vertici, i maggioranti
+  razionali di F e l'aritmetica delle orbite dell'Appendice `app:arithmetic` (non letta per questo compito: descrizione
+  dal testo della prova), e il passo e^{−nm} < 1/19 sulle scale iniziali; nulla di questo è formalizzato. (ii) Il passaggio
+  dal reticolo a B: che log Z del toro SU(2) sia log Tr T^t per un operatore di trasferimento (in dimensione infinita,
+  sul settore fisico), la positività di riflessione, la simmetria per permutazione e la monotonia ℓ^p (Z(v) ≤ Z(u)^{v/u})
+  sono **ipotesi** dei campi di `TransferModel`. (iii) La monotonia ℓ^p stessa, pur essendo una disuguaglianza
+  elementare sugli autovalori, non è dimostrata qui (nessun lemma pronto in Mathlib v4.36.0).
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 5,6–6,0 s, 3,3 GB RSS massimi
+  (647 righe). `lake build` completo rieseguito dal coordinatore dopo aver cancellato i file compilati del modulo: «Built LeanPilot.OrdinaryDoubling (5.8s)», «Build completed successfully (5582 jobs)»; restano solo avvisi di stile (righe oltre 100 caratteri, sistema di moduli).
+
+### 6. `LeanPilot/Doubling16.lean` — la mappa stretta implica Δ(2n) ≤ 16Δ(n)² per Δ(n) ≤ 0,031 (10 dic 2026)
+**Senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su 9 teoremi). Etichetta:
+**[D, verificato da Lean]**; formalizza la deduzione «Raccordo» del referee GPT (`review-lean-seed/Proofs.md`); *non rivisto*.
+- `F_scale` : F(θv) ≤ θ²F(v) per 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convessità di exp: e^{θv} − 1 ≤ θ(e^v − 1); concavità di log:
+  −log(1 − θ²w) ≤ −θ² log(1 − w)). **Dimostrato.**
+- **Stima certificata** `H_le` : con e = 0,031, A = F(e) ≤ 0,0004958 (`A_le`), B = F(2e + 0,0004958) ≤ 0,0020817 (`B_le`),
+  D = F(4e + 2·0,0004958 + 0,0020817) ≤ 0,009223 (`D_le`), e 4A⁺ + 2B⁺ + D⁺ = 0,0153696 < 16e² = 0,015376. Strumento:
+  `F_le_of` (Taylor di exp all'ordine 6 con resto, `Real.exp_bound'`; serie di −log(1−w) a tre termini con resto w⁴/(1−w),
+  `Real.abs_log_sub_add_sum_range_le`); i razionali intermedi (12 cifre) sono verificati da `norm_num`, arrotondati per
+  eccesso. Valori veri [numerico, 40 cifre]: A = 0,00049579…, B = 0,00208164…, D = 0,00922254…, H = 0,01536900…; margine
+  finale ≈ 6·10⁻⁶. Tutti gli argomenti di F sono ≤ 0,1271 < 1/2 < log(1+√2) (`half_lt_L`).
+- `MapHyp.doubling16` : sotto le ipotesi della mappa a tre passi (`MapHyp`), **Δ(n) ≤ 0,031 ⇒ Δ(2n) ≤ 16Δ(n)²** (con
+  θ = Δ(n)/e: a ≤ θ²A⁺, b ≤ θ²B⁺, c ≤ θ²D⁺, quindi Δ(2n) ≤ θ²·16e² = 16Δ(n)²). `MapHyp.iterate16` : seme Δ(n₀) ≤ 0,031 ⇒
+  Δ(2^k n₀) ≤ (16Δ(n₀))^{2^k}/16 ≤ 0,496^{2^k}/16.
+- **Riga migliorata in un `TransferModel`** (stesse ipotesi del modello di §5): `row031_ratio` : (λ_i/λ₀)^{2^k n₀} ≤ e^Δ − 1 ≤ 2Δ
+  ≤ 0,496^{2^k}/8 < 0,496^{2^k} per 2^k n₀ ≤ M ≤ 2^{k+1} n₀; **`row031_gap`** : seme Δ(n₀) ≤ 0,031 ⇒ per ogni lato quadrato
+  M ≥ n₀ e ogni i ≠ i₀ con λ_i > 0, **n₀(log λ₀ − log λ_i) > log(1/0,496)**; `row031_gap_070` : > 0,70 (log(1/0,496) =
+  0,70117… [numerico]; Lean dimostra e^{0,7} < 1/0,496). Confronto: la riga 0,031 dell'articolo dà m_M > ½·log(500/147)/n₀
+  = 0,612/n₀; qui 0,70/n₀ (sotto le stesse ipotesi analitiche del modello; la riga dell'articolo usa i limiti sulle orbite,
+  qui si usa la mappa stretta con K = 16).
+- **Raccordo con `SeedCriterion.lean`** (non modificato): `TransferModel.toTelescope` costruisce la `TransferTelescope` con le
+  fette n×n, 2n×n, 2n×2n; `toTelescope_Δ` : il suo Δ coincide con Δ(n) = 8B(n,n,n) − B(2n,2n,2n) (n ≥ 1); **`H2_16`** :
+  l'ipotesi (H2) con K = 16 è ora un teorema dal seme 0,031; `criterion16_gap'` : `criterion16_gap` senza (H2).
+- **Resta fuori:** la riga 0,050 (servirebbe J = 2 passi con le orbite dell'Appendice `app:arithmetic`, oppure un'analoga
+  stima H(0,050) — non verificata; a e = 0,05 la stima 16e² non vale: H(0,05) ≈ 0,04385 > 16e² = 0,04 [numerico]); le ipotesi del `TransferModel` (§5).
+- **Tempo di compilazione** (portatile, `LEAN_NUM_THREADS=4 lake env lean`, un file): 7,5–8,8 s, 3,3 GB RSS massimi (307 righe). `lake build` completo rieseguito dal coordinatore dopo aver cancellato i file compilati del modulo: «Built LeanPilot.Doubling16 (6.6s)», «Build completed successfully (5584 jobs)», 3,3 GB; assiomi standard su tutti i teoremi stampati.
 
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
@@ -172,7 +248,7 @@ c(0.0081534): 1.428325… vs 1.4283 (relative margin 2·10⁻⁵); it passes wit
 ### 4. `LeanPilot/SeedCriterion.lean` — "seed + doubling ⇒ gap" criterion for transfer systems (10 Dec 2026)
 Abstract statements, **no `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on all main
 theorems). Label: **[D, checked by Lean]** for the implications; everything specific to Yang–Mills is an **explicit
-hypothesis**. *Not reviewed* by a referee.
+hypothesis**. Reviewed by the GPT Sol referee on 10 Dec (`review-lean-seed/`): **faithful statements with text corrections**, see the last item.
 - **Point 1, spectral form.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; for T real symmetric PSD with top eigenvalue
   λ₀ > 0 at i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t, b = Σ_{i≠i₀}(λ_i/λ₀)^{2t}
   (λ₀ cancels; from `trace_pow_mul`). `defect_nonneg` : d ≥ 0 is **proved**, not assumed.
@@ -205,6 +281,83 @@ hypothesis**. *Not reviewed* by a referee.
   an instance of `TransferSystem` (Tr T^t = Z via `partition_eq_trace`) and derive from `criterion` a `GappedTransfer` for each
   telescope slice, keeping (H2) and the seed as declared numerical hypotheses: a small statement that does not ask anyone to
   validate our numbers.
+- **GPT referee (10 Dec, `review-lean-seed/`).** Faithful statements; 15 `#print axioms` standard only; non-vacuous instance
+  T = diag(1, 1/1000), n₀ = 1 [proved by hand]; constants recomputed in rational arithmetic (rerun by the coordinator).
+  Corrections: the logarithmic gap also needs λ_i > 0 and n₀ ≥ 1; g is an explicit upper bound, asymptotically optimal as
+  ε → 0⁺. **New [proved by the referee, outside Lean, awaiting a second referee]:** the tight map of Lemma 3.2 *implies* (H2)
+  with K = 16 for Δ(n) ≤ 0.031 (F(θv) ≤ θ²F(v) by convexity, hence Δ(2n) ≤ H(Δ(n)) ≤ (Δ/0.031)²·H(0.031) and
+  H(0.031) ≤ 0.015372 < 16·0.031² = 0.015376). With the interpolation this would give m_M > log(1/0.496)/n₀ = 0.7012/n₀ for
+  every square M ≥ n₀, better than the 0.6121/n₀ of the second row of Lemma 3.3. The sentence above "the paper does not
+  contain Δ(2n) ≤ 16Δ(n)²" stays literally true, but item (i) of the comparison falls if the deduction is confirmed.
+
+### 5. `LeanPilot/OrdinaryDoubling.lean` — function F, three-step map, first row of Lemma 3.3 (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 14 theorems, end of file).
+Label: **[D, checked by Lean]** for the implications; *not reviewed* by referees. `SeedCriterion.lean` was not touched
+(it is imported). Notation: F(u) = −log(1 − ½(e^u − 1)²), L = log(1+√2), C = 147/5, δ_s = −log(97/98); the Lean index
+`Fin 3` 0,1,2 is the paper's direction 1,2,3.
+- **Point 1, purity ⇒ F (a theorem, no longer a hypothesis).** `power_sum_ineq` : for x_i ≥ 0, S₂ ≤ S₁² and
+  2(S₂² − S₄) ≤ (S₁² − S₂)² (this is 1 − P′ ≤ (1−P)²/(2P²) with P = S₂/S₁², P′ = S₄/S₂²; by induction on the finite set).
+  `defect_two_mul_le_F` : for T real symmetric positive semidefinite with an eigenvalue > 0,
+  **d(T,t) < L ⇒ d(T,2t) ≤ F(d(T,t))** (Lemma `lem:purity`, first claim).
+- **Point 2, real estimates (proved).** `F_mono` : F increasing on [0, L); `F_le` : F(u) ≤ (3/5)u² for 0 ≤ u ≤ 3/40
+  (from e^u − 1 ≤ u + u² and −log(1−s) ≤ s/(1−s)); `C_mul_deltaS_lt` : C·δ_s < 1/2; `seven_deltaS_le` : 7δ_s ≤ 3/40;
+  `three_fortieths_lt_L` : 3/40 < L.
+- **Point 3, three-step map (Lemma `lem:map`) for any B : ℕ×ℕ×ℕ → ℝ.** d_i(n) = 2B(n) − B(D_i n),
+  Δ(n) = 8B(n,n,n) − B(2n,2n,2n). **Pure algebra, no hypotheses:** `telescope` : Δ(n) = 4d₁(n,n,n) + 2d₂(2n,n,n) + d₃(2n,2n,n);
+  `rectangle` : d_i(D_j n) = 2d_i(n) + d_j(D_i n) − 2d_j(n) (eq. `eq:rectangle`); `Δ_two_mul` : Δ(2n) = 4a + 2b + c;
+  `zz_two_mul` : z(2n) = c. **Hypotheses** (structure `MapHyp`, only on tori with positive sides): d_i ≥ 0, permutation
+  symmetry of the sides, purity doubling d_i(D_i n) ≤ F(d_i(n)) if d_i(n) < L. `three_step_map` (n ≥ 1):
+  z < L ⇒ a ≤ F(z); 2z + a < L ⇒ b ≤ F(2z + a); 4z + 2a + b < L ⇒ c ≤ F(4z + 2a + b); Δ(2n) = 4a + 2b + c; z ≤ Δ(n); z′ = c
+  (z = d₃(2n,2n,n), a = d₁(2n,2n,2n), b = d₂(4n,2n,2n), c = d₃(4n,4n,2n), as in the paper).
+- **Point 4, first row of Lemma 3.3.** `MapHyp.step` : z ≤ ε ≤ δ_s ⇒ a, b, c ≤ Cε² (the arguments of F stay ≤ 7ε ≤ 3/40).
+  `MapHyp.iterate` : seed Δ(n₀) ≤ ε₀ ≤ δ_s ⇒ for every k, z(2^k n₀) ≤ ε_k and **Δ(2^k n₀) ≤ 7ε_k**, ε_k = C⁻¹(Cε₀)^{2^k}
+  (`C_mul_epsSeq`). Then the **finite transfer model** `TransferModel`: B(t,m₂,m₃) = log Tr T_{m₂,m₃}^t with T_{m₂,m₃} a
+  `Slice` of `SeedCriterion.lean` (real symmetric PSD, finite-dimensional: reflection positivity enters here as a
+  hypothesis), permutation symmetry and monotonicity of B(n)/|n| in side 1 (multiplied form a·B(a′,b,c) ≤ a′·B(a,b,c),
+  0 < a ≤ a′) as **hypotheses**; all only for positive sides. For such a model `TransferModel.mapHyp` **proves** the
+  hypotheses of `MapHyp` (d_i ≥ 0 from `SeedCriterion.defect_nonneg`, purity from `defect_two_mul_le_F`). `interpolation` :
+  for n ≤ M ≤ 2n, 4n²·d₁(n,M,M) ≤ M²·Δ(n), hence d₁(n,M,M) ≤ Δ(n) (the proof's "Interpolation", proved from monotonicity).
+  `first_row_ratio` : for 2^k n₀ ≤ M ≤ 2^{k+1} n₀ and i ≠ i₀, (λ_i/λ₀)^{2^k n₀} ≤ e^{7ε_k} − 1 ≤ 8ε_k < (Cε₀)^{2^k}
+  (eq. `eq:gap` through `SeedCriterion.ratio_le_of_defect`). **`first_row_gap`** : seed Δ(n₀) ≤ ε₀ ≤ δ_s, ε₀ > 0, n₀ ≥ 1 ⇒
+  for **every square side M ≥ n₀** and every i ≠ i₀ with λ_i > 0, **n₀·(log λ₀ − log λ_i) > log(1/(Cε₀))**, i.e.
+  m_M > n₀⁻¹ log[1/(Cε₀)]: the first row of the table of Lemma 3.3, conditional on the model hypotheses.
+- **What is left out.** (i) Rows 0.031 and 0.050 (asymmetric thresholds): they would need convexity of F, the monotone
+  convex "looser" map bounded on the simplex 4x + 2y + z ≤ δ by its values on the vertex orbits, the rational majorants
+  of F and the orbit arithmetic of Appendix `app:arithmetic` (not read for this task: description taken from the text of
+  the proof), and the step e^{−nm} < 1/19 on the early scales; none of this is formalized. (ii) The passage from the lattice
+  to B: that log Z of the SU(2) torus is log Tr T^t for a transfer operator (infinite-dimensional, on the physical sector),
+  reflection positivity, permutation symmetry and the ℓ^p monotonicity (Z(v) ≤ Z(u)^{v/u}) are **hypotheses** (fields of
+  `TransferModel`). (iii) The ℓ^p monotonicity itself, although an elementary inequality on eigenvalues, is not proved
+  here (no ready-made lemma in Mathlib v4.36.0).
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 5.6–6.0 s, 3.3 GB peak RSS (647 lines).
+  Full `lake build` rerun by the coordinator after deleting the module's compiled files: "Built LeanPilot.OrdinaryDoubling (5.8s)", "Build completed successfully (5582 jobs)"; only style warnings remain.
+
+### 6. `LeanPilot/Doubling16.lean` — the tight map implies Δ(2n) ≤ 16Δ(n)² for Δ(n) ≤ 0.031 (10 Dec 2026)
+**No `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on 9 theorems). Label:
+**[D, checked by Lean]**; it formalizes the "Raccordo" deduction of the GPT referee (`review-lean-seed/Proofs.md`); *not reviewed*.
+- `F_scale` : F(θv) ≤ θ²F(v) for 0 ≤ θ ≤ 1, 0 ≤ v < log(1+√2) (convexity of exp: e^{θv} − 1 ≤ θ(e^v − 1); concavity of log:
+  −log(1 − θ²w) ≤ −θ² log(1 − w)). **Proved.**
+- **Certified bound** `H_le` : with e = 0.031, A = F(e) ≤ 0.0004958 (`A_le`), B = F(2e + 0.0004958) ≤ 0.0020817 (`B_le`),
+  D = F(4e + 2·0.0004958 + 0.0020817) ≤ 0.009223 (`D_le`), and 4A⁺ + 2B⁺ + D⁺ = 0.0153696 < 16e² = 0.015376. Tool:
+  `F_le_of` (order-6 Taylor bound of exp with remainder, `Real.exp_bound'`; three-term series of −log(1−w) with remainder
+  w⁴/(1−w), `Real.abs_log_sub_add_sum_range_le`); the intermediate rationals (12 digits) are checked by `norm_num`, rounded
+  up. True values [numerical, 40 digits]: A = 0.00049579…, B = 0.00208164…, D = 0.00922254…, H = 0.01536900…; final margin
+  ≈ 6·10⁻⁶. All arguments of F are ≤ 0.1271 < 1/2 < log(1+√2) (`half_lt_L`).
+- `MapHyp.doubling16` : under the hypotheses of the three-step map (`MapHyp`), **Δ(n) ≤ 0.031 ⇒ Δ(2n) ≤ 16Δ(n)²** (with
+  θ = Δ(n)/e: a ≤ θ²A⁺, b ≤ θ²B⁺, c ≤ θ²D⁺, hence Δ(2n) ≤ θ²·16e² = 16Δ(n)²). `MapHyp.iterate16` : seed Δ(n₀) ≤ 0.031 ⇒
+  Δ(2^k n₀) ≤ (16Δ(n₀))^{2^k}/16 ≤ 0.496^{2^k}/16.
+- **Improved row in a `TransferModel`** (same model hypotheses as §5): `row031_ratio` : (λ_i/λ₀)^{2^k n₀} ≤ e^Δ − 1 ≤ 2Δ
+  ≤ 0.496^{2^k}/8 < 0.496^{2^k} for 2^k n₀ ≤ M ≤ 2^{k+1} n₀; **`row031_gap`** : seed Δ(n₀) ≤ 0.031 ⇒ for every square side
+  M ≥ n₀ and every i ≠ i₀ with λ_i > 0, **n₀(log λ₀ − log λ_i) > log(1/0.496)**; `row031_gap_070` : > 0.70 (log(1/0.496) =
+  0.70117… [numerical]; Lean proves e^{0.7} < 1/0.496). Comparison: the paper's 0.031 row gives m_M > ½·log(500/147)/n₀
+  = 0.612/n₀; here 0.70/n₀ (under the same analytic hypotheses of the model; the paper's row uses the orbit bounds, here the
+  tight map with K = 16 is used).
+- **Link with `SeedCriterion.lean`** (unchanged): `TransferModel.toTelescope` builds the `TransferTelescope` with slices
+  n×n, 2n×n, 2n×2n; `toTelescope_Δ` : its Δ equals Δ(n) = 8B(n,n,n) − B(2n,2n,2n) (n ≥ 1); **`H2_16`** : hypothesis (H2) with
+  K = 16 is now a theorem from the seed 0.031; `criterion16_gap'` : `criterion16_gap` without (H2).
+- **Left out:** the 0.050 row (it would need J = 2 steps with the orbits of Appendix `app:arithmetic`, or an analogous bound
+  on H(0.050) — not checked; at e = 0.05 the bound 16e² does not hold: H(0.05) ≈ 0.04385 > 16e² = 0.04 [numerical]); the `TransferModel` hypotheses (§5).
+- **Compile time** (laptop, `LEAN_NUM_THREADS=4 lake env lean`, one file): 7.5–8.8 s, 3.3 GB peak RSS (307 lines). Full `lake build` rerun by the coordinator after deleting the module's compiled files: "Built LeanPilot.Doubling16 (6.6s)", "Build completed successfully (5584 jobs)", 3.3 GB; standard axioms on all printed theorems.
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the

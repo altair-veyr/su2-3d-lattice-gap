@@ -4,3 +4,5 @@ import LeanPilot.Constants
 import LeanPilot.SpectralV
 import LeanPilot.SpectralMatrix
 import LeanPilot.SeedCriterion
+import LeanPilot.OrdinaryDoubling
+import LeanPilot.Doubling16

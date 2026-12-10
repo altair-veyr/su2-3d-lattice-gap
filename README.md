@@ -37,6 +37,11 @@ corrections and expert comments are very welcome.
 - Note: `note-scaling/` appendix and `note-scaling/MANIFEST.sha256` (`sha256sum -c note-scaling/MANIFEST.sha256` from this folder);
   Monte Carlo code in `delta-map/`, analyses in `fixed-box/`.
 - Whole folder: `SHA256SUMS`.
+- Lean (`lean-pilot/`, Lean 4 + Mathlib, no `sorry`, standard axioms only; `lake build` from `lean-pilot/`): spectral form of the slice defect
+  and the seed + doubling criterion (`SeedCriterion.lean`, GPT referee report in `review-lean-seed/`); the three-step map and the first
+  row of the ordinary doubling lemma (`OrdinaryDoubling.lean`); the tight map implies Δ(2n) ≤ 16Δ(n)² for Δ(n) ≤ 0.031, giving
+  n₀·m > log(1/0.496) ≈ 0.701 on every square slice M ≥ n₀ (`Doubling16.lean`). Hypotheses about the lattice (trace formula for a
+  finite transfer matrix, side symmetry, ℓᵖ monotonicity) are explicit; the last two files have not yet been reviewed by a referee.
 
 ## Layout
 `paper-2026/` paper · `note-scaling/` note · `archive-2026/` reproducibility archive of the paper · folders cited by the paper
