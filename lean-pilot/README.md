@@ -1,6 +1,6 @@
 # lean-pilot — pilota di formalizzazione in Lean 4
 
-Stato al 4 dic 2026, 16:58 circa. Lean v4.36.0 + Mathlib v4.36.0 (già in `.lake/`, nessuna nuova dipendenza).
+Stato al 4 dic 2026, 16:58 circa (aggiunto il 10 dic: §4 `SeedCriterion.lean`). Lean v4.36.0 + Mathlib v4.36.0 (già in `.lake/`, nessuna nuova dipendenza).
 **`lake build` passa senza `sorry`** (verificato con `grep` e con `#print axioms`: solo `propext`, `Classical.choice`,
 `Quot.sound`, gli assiomi standard di Mathlib). Etichetta: **[D, verificato da Lean]** per gli enunciati qui sotto, che
 sono *versioni formalizzate di pezzi* della catena, non la catena intera.
@@ -59,6 +59,44 @@ Il margine più stretto è c(0,0081534): 1,428325… contro 1,4283 (margine rela
 - `iter_succ_le_half` e `tail_sum_le : Σ_{j<N} Δ_{k+j} ≤ 2Δ_k` per Δ₀ ≤ 1/32 (somma convergente, come serve al Corollario V∞);
 - esempi numerici: Δ₀ = 0,031 ⇒ Δ₃ < 2,3·10⁻⁴, Δ₅ < 10⁻¹⁰.
 
+### 4. `LeanPilot/SeedCriterion.lean` — criterio «seme + raddoppio ⇒ gap» per sistemi di trasferimento (10 dic 2026)
+Enunciati astratti, **senza `sorry`**, assiomi solo `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` su tutti i
+teoremi principali). Etichetta: **[D, verificato da Lean]** per le implicazioni; tutto ciò che è specifico di Yang–Mills è
+**ipotesi esplicita**. *Non rivisto* da referee.
+- **Punto 1, forma spettrale.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; per T reale simmetrica semidefinita positiva
+  con autovalore massimo λ₀ > 0 in i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t,
+  b = Σ_{i≠i₀}(λ_i/λ₀)^{2t} (λ₀ si cancella; da `trace_pow_mul`). `defect_nonneg` : d ≥ 0 è **dimostrato**, non ipotesi.
+- **Punto 2, dal difetto al gap.** `ratio_le_of_defect` : d ≤ ε ⇒ (λ_i/λ₀)^t ≤ e^ε − 1 (è la stima di purezza dell'articolo,
+  eq. (gap) nella prova del Lemma 3.3: **coincide**). `ratio_le_gSharp` : se ε < log 2, (λ_i/λ₀)^t ≤ g(ε) = u/(2 − u²),
+  u = e^ε − 1, dalla disuguaglianza (1+y)²/(1+y²) ≤ e^d (un livello y più un resto r: b ≤ y² + r, a = y + r). `gap_of_defect` :
+  t·(log λ₀ − log λ_i) ≥ log(1/g(ε)) per λ_i > 0. **Confronto [numerico, double]:** g ≈ u/2, quindi si guadagna ≈ log 2 su t·m
+  rispetto all'articolo (ε = 0,031: 3,458 → 4,150; ε = 0,050: 2,970 → 3,662). Perché: l'articolo usa p₁ ≤ 1 − p₀ (come se tutto
+  il peso eccitato potesse stare su un livello *senza* contare il suo quadrato in b); il caso peggiore vero è un solo livello,
+  dove e^d = (1+y)²/(1+y²) ≈ 1 + 2y. Il guadagno è un fattore 2 in y, non cambia l'ordine di grandezza.
+- **Punto 3, il criterio.** Struttura `Slice` (tipo finito, T simmetrica PSD — la positività di riflessione entra qui come
+  ipotesi —, i₀, λ₀ > 0 massimo) e `TransferTelescope` (`slice : ℕ → Fin 3 → Slice`, le fette n×n, 2n×n, 2n×2n).
+  (H1) è la **definizione** `Δ n = 4 d(T₁(n),n) + 2 d(T₂(n),n) + d(T₃(n),n)`; d_S ≥ 0 e d_S ≤ Δ sono dimostrati.
+  (H2) `Δ(2^{k+1} n₀) ≤ K Δ(2^k n₀)²` (solo lungo la catena diadica) e (H3) `K Δ(n₀) ≤ q < 1`, K ≥ 2, sono **ipotesi**.
+  `decay` : K Δ(2^k n₀) ≤ (K Δ(n₀))^{2^k}; `decay16` (K = 16, Δ(n₀) ≤ 0,031): Δ(2^k n₀) ≤ `iter` Δ(n₀) k ≤ 0,496^{2^k}/16
+  (da `Doubling.lean`). `criterion` : per ogni k, ogni fetta s e ogni i ≠ i₀, (λ_i/λ₀)^{n₀} ≤ q; `criterion_gap` :
+  n₀·(log λ₀ − log λ_i) ≥ log(1/q), **uniforme in k**; `criterion16_gap` : con K = 16 e seme 0,031, n₀·m ≥ 0,6931
+  (il valore vero log(1/0,496) = 0,70117… [numerico]; Lean dimostra il minorante 0,6931 < log 2 < log(1/0,496)).
+- **Confronto con il Lemma 3.3 (riga Δ(n₀) ≤ 0,031: m_M > ½ log(500/147)/n₀ = 0,61208/n₀, arrotondato per difetto).**
+  Il nostro 0,6931/n₀ *sembra* migliore ma **non è confrontabile**: (i) (H2) con K = 16 è un'ipotesi, non un lemma
+  dell'articolo — l'articolo dimostra la mappa a tre passi con F (Lemma 3.2) sui difetti direzionali, con C = 147/5 e limiti
+  sulle orbite dei vertici, e non contiene Δ(2n) ≤ 16Δ(n)²; (ii) noi copriamo solo le tre fette del telescopio alle scale
+  2^k n₀ (tempo n_k), l'articolo tutte le fette quadrate M ≥ n₀ (interpolazione d₁(n,M,M) ≤ Δ(n)); (iii) la nostra catena
+  usa la stima grezza e^Δ − 1 ≤ 2Δ ≤ KΔ. La forma generale n₀·m ≥ log(1/(K Δ₀)) è la stessa della prima riga del Lemma 3.3,
+  log(1/(C ε₀)), con K al posto di C = 147/5: istanziare (H2) con la mappa vera è il passo mancante.
+- **Punto 4, Lemma A.** `lemmaA` : a ≤ 1, 0 ≤ y ≤ a, y² ≤ b ⇒ y(1/(1+a) − y/(1+b)) ≥ 0 (prova del referee:
+  1 + b − y(1+a) = (1−y)² + y(1−a) + (b − y²)); `lemmaA_matrix` : la stessa per ogni livello j ≠ i₀ di una fetta.
+- **Tempo di build** (portatile, `LEAN_NUM_THREADS=4`): modulo 2,6 s, `lake env lean` 2,3 s, `lake build` completo 5,0 s,
+  3,3 GB RSS massimi.
+- **Proposta al gruppo YM** (`repo-study/README.md` §4, decisione del committente): riscrivere `Slice`/`TransferTelescope` come
+  istanza di `TransferSystem` (Tr T^t = Z tramite `partition_eq_trace`) e dedurre da `criterion` un `GappedTransfer` per ogni
+  fetta del telescopio, lasciando (H2) e il seme come ipotesi numeriche dichiarate: un enunciato piccolo che non chiede di
+  validare i nostri numeri.
+
 ## Che cosa resta fuori
 - Pezzo 1: il caso complesso hermitiano (qui solo reale simmetrico, che è il caso del nucleo di trasferimento reale);
   la versione in dimensione infinita (operatori di classe traccia su L² della fetta);
@@ -87,7 +125,7 @@ SpectralMatrix 2,8 s (3,2 GB). `lake build` dei singoli moduli in sequenza: 5–
 
 # lean-pilot — Lean 4 formalization pilot (English)
 
-Status as of 4 Dec 2026, about 16:58. Lean v4.36.0 + Mathlib v4.36.0 (already in `.lake/`, no new dependency).
+Status as of 4 Dec 2026, about 16:58 (added 10 Dec: §4 `SeedCriterion.lean`). Lean v4.36.0 + Mathlib v4.36.0 (already in `.lake/`, no new dependency).
 **`lake build` passes with no `sorry`** (checked with `grep` and `#print axioms`: only `propext`, `Classical.choice`,
 `Quot.sound`, the standard Mathlib axioms). Label: **[D, checked by Lean]** for the statements below, which are
 *formalized versions of pieces* of the chain, not the whole chain.
@@ -130,6 +168,43 @@ c(0.0081534): 1.428325… vs 1.4283 (relative margin 2·10⁻⁵); it passes wit
 - `doubly_exp_decay : 0 ≤ Δ₀ ≤ 0.031 → iter Δ₀ k ≤ 0.496 ^ (2 ^ k) / 16` and `doubly_exp_decay_half` (≤ (1/2)^(2^k)/16);
 - `iter_succ_le_half` and `tail_sum_le : Σ_{j<N} Δ_{k+j} ≤ 2Δ_k` for Δ₀ ≤ 1/32 (convergent sum, as needed for Corollary V∞);
 - numerical examples: Δ₀ = 0.031 ⇒ Δ₃ < 2.3·10⁻⁴, Δ₅ < 10⁻¹⁰.
+
+### 4. `LeanPilot/SeedCriterion.lean` — "seed + doubling ⇒ gap" criterion for transfer systems (10 Dec 2026)
+Abstract statements, **no `sorry`**, axioms only `propext`, `Classical.choice`, `Quot.sound` (`#print axioms` on all main
+theorems). Label: **[D, checked by Lean]** for the implications; everything specific to Yang–Mills is an **explicit
+hypothesis**. *Not reviewed* by a referee.
+- **Point 1, spectral form.** `defect T t := 2 log Tr T^t − log Tr T^(2t)`; for T real symmetric PSD with top eigenvalue
+  λ₀ > 0 at i₀: `defect_spectral` : d(T,t) = 2 log(1+a) − log(1+b), a = Σ_{i≠i₀}(λ_i/λ₀)^t, b = Σ_{i≠i₀}(λ_i/λ₀)^{2t}
+  (λ₀ cancels; from `trace_pow_mul`). `defect_nonneg` : d ≥ 0 is **proved**, not assumed.
+- **Point 2, from defect to gap.** `ratio_le_of_defect` : d ≤ ε ⇒ (λ_i/λ₀)^t ≤ e^ε − 1 (the paper's purity bound, eq. (gap)
+  in the proof of Lemma 3.3: **identical**). `ratio_le_gSharp` : if ε < log 2, (λ_i/λ₀)^t ≤ g(ε) = u/(2 − u²), u = e^ε − 1,
+  from (1+y)²/(1+y²) ≤ e^d (one level y plus a remainder r: b ≤ y² + r, a = y + r). `gap_of_defect` :
+  t·(log λ₀ − log λ_i) ≥ log(1/g(ε)) for λ_i > 0. **Comparison [numerical, double]:** g ≈ u/2, so t·m gains ≈ log 2 over the
+  paper (ε = 0.031: 3.458 → 4.150; ε = 0.050: 2.970 → 3.662). Why: the paper uses p₁ ≤ 1 − p₀ (as if all excited weight could
+  sit on one level *without* its square counting in b); the true worst case is a single level, where e^d = (1+y)²/(1+y²) ≈ 1 + 2y.
+  The gain is a factor 2 in y, not a change of order.
+- **Point 3, the criterion.** Structure `Slice` (finite type, symmetric PSD T — reflection positivity enters here as a
+  hypothesis —, i₀, top eigenvalue λ₀ > 0) and `TransferTelescope` (`slice : ℕ → Fin 3 → Slice`, slices n×n, 2n×n, 2n×2n).
+  (H1) is the **definition** `Δ n = 4 d(T₁(n),n) + 2 d(T₂(n),n) + d(T₃(n),n)`; d_S ≥ 0 and d_S ≤ Δ are proved.
+  (H2) `Δ(2^{k+1} n₀) ≤ K Δ(2^k n₀)²` (only along the dyadic chain) and (H3) `K Δ(n₀) ≤ q < 1`, K ≥ 2, are **hypotheses**.
+  `decay` : K Δ(2^k n₀) ≤ (K Δ(n₀))^{2^k}; `decay16` (K = 16, Δ(n₀) ≤ 0.031): Δ(2^k n₀) ≤ `iter` Δ(n₀) k ≤ 0.496^{2^k}/16
+  (from `Doubling.lean`). `criterion` : for every k, slice s and i ≠ i₀, (λ_i/λ₀)^{n₀} ≤ q; `criterion_gap` :
+  n₀·(log λ₀ − log λ_i) ≥ log(1/q), **uniform in k**; `criterion16_gap` : with K = 16 and seed 0.031, n₀·m ≥ 0.6931
+  (true value log(1/0.496) = 0.70117… [numerical]; Lean proves the lower bound 0.6931 < log 2 < log(1/0.496)).
+- **Comparison with Lemma 3.3 (row Δ(n₀) ≤ 0.031: m_M > ½ log(500/147)/n₀ = 0.61208/n₀, rounded down).** Our 0.6931/n₀
+  *looks* better but is **not comparable**: (i) (H2) with K = 16 is a hypothesis, not a lemma of the paper — the paper proves
+  the three-step map with F (Lemma 3.2) on directional defects, with C = 147/5 and vertex-orbit bounds, and does not contain
+  Δ(2n) ≤ 16Δ(n)²; (ii) we cover only the three telescope slices at scales 2^k n₀ (time n_k), the paper all square slices
+  M ≥ n₀ (interpolation d₁(n,M,M) ≤ Δ(n)); (iii) our chain uses the crude e^Δ − 1 ≤ 2Δ ≤ KΔ. The general form
+  n₀·m ≥ log(1/(K Δ₀)) is the same as the first row of Lemma 3.3, log(1/(C ε₀)), with K in place of C = 147/5: instantiating
+  (H2) with the true map is the missing step.
+- **Point 4, Lemma A.** `lemmaA` : a ≤ 1, 0 ≤ y ≤ a, y² ≤ b ⇒ y(1/(1+a) − y/(1+b)) ≥ 0 (referee's proof:
+  1 + b − y(1+a) = (1−y)² + y(1−a) + (b − y²)); `lemmaA_matrix` : the same for every level j ≠ i₀ of a slice.
+- **Build time** (laptop, `LEAN_NUM_THREADS=4`): module 2.6 s, `lake env lean` 2.3 s, full `lake build` 5.0 s, 3.3 GB peak RSS.
+- **Proposal to the YM group** (`repo-study/README.md` §4, the commissioner's decision): restate `Slice`/`TransferTelescope` as
+  an instance of `TransferSystem` (Tr T^t = Z via `partition_eq_trace`) and derive from `criterion` a `GappedTransfer` for each
+  telescope slice, keeping (H2) and the seed as declared numerical hypotheses: a small statement that does not ask anyone to
+  validate our numbers.
 
 ## What is left out
 - Piece 1: the complex Hermitian case (here only real symmetric, the case of a real transfer kernel); the
