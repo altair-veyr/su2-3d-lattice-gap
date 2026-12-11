@@ -38,7 +38,7 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 reduces to one statement (C) — for every large β a periodic box of bounded physical size where the centre-twist budget W ≤ 0.0459 and the
 neutral part Δ⁰ ≤ 0.004 (Lemmas U and N). On the coarsest lattice (n = 2) both are **certified** at two couplings (`coarse-cert/`);
 numerically the U-edge is flat at ℓ_m ≈ 8 for n = 4, 6, 8 and the twist weights at fixed physical size are stable (κ ≈ 1;
-`coverage-map/`, `center-twist/kappa46/`). The missing step is a one-sided ultraviolet bound; six routes we tried and where they stop are
+`coverage-map/`, `center-twist/kappa46/`). The missing step is a one-sided ultraviolet bound; ten routes we tried and where they stop are
 in the note (`nucleus-twist/`, `lemma-N/`, `lemma-P-2d/`, `lemma-P-u1/`, `lemma-P-3d/`, `scale-question/`, `uv-twist-bound/`,
 `constrained-hessian/`, `tube-lemma/`, `hierarchical-toy/`, `tomboulis/`, `kappa-coarse/`, `mk-test/`). Each study has a GPT model referee
 in the matching `review-*` folder, except sections 2–3 of `coverage-map/` (numerical re-analyses). Raw Monte Carlo data are not included

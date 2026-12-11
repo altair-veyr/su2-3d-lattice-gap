@@ -1,0 +1,127 @@
+      S tau   T    beta  L=ln(1+nS)      +-      n_S  L+2s<=ln2  method
+4x4: beta=3.3579 outside the nodes [0.0, 3.0]
+4x4: beta=3.0798 outside the nodes [0.0, 3.0]
+4x4: beta=3.7032 outside the nodes [0.0, 3.0]
+4x4: beta=4.1442 outside the nodes [0.0, 3.0]
+4x4: beta=4.7283 outside the nodes [0.0, 3.0]
+4x4: beta=4.2744 outside the nodes [0.0, 3.0]
+4x4: beta=5.3093 outside the nodes [0.0, 3.0]
+  4x4     2   8   2.072      0.0058  0.0250   0.0059        yes  spline integral
+  4x4     2   8   2.230      0.0382  0.0256   0.0389        yes  spline integral
+  4x4     2   8   2.422      0.1034  0.0264   0.1090        yes  spline integral
+  4x4     2   8   2.659      0.2216  0.0275   0.2481        yes  spline integral
+  4x4     2   8   2.960      0.4488  0.0295   0.5664        yes  spline integral
+  4x4     2   8   2.851      0.3591  0.0287   0.4320        yes  spline integral
+      [4x4] max|Simpson-spline| at nodes = 0.0101;  nodes 10, beta in [0.5, 3.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = -0.0135 +- 0.0230
+6x6: beta=4.1442 outside the nodes [0.0, 4.0]
+6x6: beta=4.7283 outside the nodes [0.0, 4.0]
+6x6: beta=4.2744 outside the nodes [0.0, 4.0]
+6x6: beta=5.3093 outside the nodes [0.0, 4.0]
+  6x6     3  12   2.072      0.0172  0.0240   0.0173        yes  spline integral
+  6x6     3  12   2.230      0.0150  0.0242   0.0151        yes  spline integral
+  6x6     3  12   2.422      0.0137  0.0250   0.0138        yes  spline integral
+  6x6     3  12   2.659      0.0198  0.0267   0.0200        yes  spline integral
+  6x6     3  12   2.960      0.0363  0.0288   0.0370        yes  spline integral
+  6x6     3  12   3.358      0.0856  0.0303   0.0894        yes  spline integral
+  6x6     3  12   2.851      0.0308  0.0281   0.0312        yes  spline integral
+  6x6     3  12   3.080      0.0434  0.0294   0.0444        yes  spline integral
+  6x6     3  12   3.703      0.2000  0.0309   0.2215        yes  spline integral
+      [6x6] max|Simpson-spline| at nodes = 0.0052;  nodes 14, beta in [0.5, 4.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = -0.0114 +- 0.0192
+8x4: beta=3.3579 outside the nodes [0.0, 3.0]
+8x4: beta=3.0798 outside the nodes [0.0, 3.0]
+8x4: beta=3.7032 outside the nodes [0.0, 3.0]
+8x4: beta=4.1442 outside the nodes [0.0, 3.0]
+8x4: beta=4.7283 outside the nodes [0.0, 3.0]
+8x4: beta=4.2744 outside the nodes [0.0, 3.0]
+8x4: beta=5.3093 outside the nodes [0.0, 3.0]
+  8x4     2   8   2.072      0.0376  0.0264   0.0383        yes  spline integral
+  8x4     2   8   2.230      0.0764  0.0269   0.0794        yes  spline integral
+  8x4     2   8   2.422      0.1464  0.0274   0.1576        yes  spline integral
+  8x4     2   8   2.659      0.2688  0.0284   0.3083        yes  spline integral
+  8x4     2   8   2.960      0.5272  0.0299   0.6942        yes  spline integral
+  8x4     2   8   2.851      0.4190  0.0293   0.5204        yes  spline integral
+      [8x4] max|Simpson-spline| at nodes = 0.0106;  nodes 10, beta in [0.5, 3.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = -0.0364 +- 0.0195
+8x8: beta=5.3093 outside the nodes [0.0, 5.0]
+  8x8     4  16   2.072      0.0027  0.0226   0.0027        yes  spline integral
+  8x8     4  16   2.230      0.0064  0.0231   0.0064        yes  spline integral
+  8x8     4  16   2.422      0.0155  0.0239   0.0156        yes  spline integral
+  8x8     4  16   2.659      0.0200  0.0252   0.0202        yes  spline integral
+  8x8     4  16   2.960      0.0109  0.0259   0.0110        yes  spline integral
+  8x8     4  16   3.358      0.0072  0.0265   0.0072        yes  spline integral
+  8x8     4  16   2.851      0.0128  0.0258   0.0129        yes  spline integral
+  8x8     4  16   3.080      0.0110  0.0261   0.0110        yes  spline integral
+  8x8     4  16   3.703      0.0193  0.0277   0.0194        yes  spline integral
+  8x8     4  16   4.144      0.0625  0.0284   0.0645        yes  spline integral
+  8x8     4  16   4.728      0.1914  0.0293   0.2109        yes  spline integral
+  8x8     4  16   4.274      0.0836  0.0286   0.0872        yes  spline integral
+      [8x8] max|Simpson-spline| at nodes = 0.0064;  nodes 18, beta in [0.5, 5.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = 0.0172 +- 0.0176
+12x6: beta=4.1442 outside the nodes [0.0, 4.0]
+12x6: beta=4.7283 outside the nodes [0.0, 4.0]
+12x6: beta=4.2744 outside the nodes [0.0, 4.0]
+12x6: beta=5.3093 outside the nodes [0.0, 4.0]
+ 12x6     3  12   2.072      0.0181  0.0228   0.0182        yes  spline integral
+ 12x6     3  12   2.230      0.0179  0.0235   0.0180        yes  spline integral
+ 12x6     3  12   2.422      0.0213  0.0246   0.0215        yes  spline integral
+ 12x6     3  12   2.659      0.0322  0.0257   0.0327        yes  spline integral
+ 12x6     3  12   2.960      0.0559  0.0263   0.0575        yes  spline integral
+ 12x6     3  12   3.358      0.1053  0.0277   0.1110        yes  spline integral
+ 12x6     3  12   2.851      0.0483  0.0261   0.0495        yes  spline integral
+ 12x6     3  12   3.080      0.0640  0.0266   0.0661        yes  spline integral
+ 12x6     3  12   3.703      0.2145  0.0281   0.2392        yes  spline integral
+      [12x6] max|Simpson-spline| at nodes = 0.0079;  nodes 14, beta in [0.5, 4.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = 0.0261 +- 0.0170
+16x8: beta=5.3093 outside the nodes [0.0, 5.0]
+ 16x8     4  16   2.072     -0.0175  0.0239  -0.0174        yes  spline integral
+ 16x8     4  16   2.230     -0.0160  0.0247  -0.0159        yes  spline integral
+ 16x8     4  16   2.422     -0.0137  0.0254  -0.0136        yes  spline integral
+ 16x8     4  16   2.659     -0.0132  0.0263  -0.0132        yes  spline integral
+ 16x8     4  16   2.960     -0.0031  0.0279  -0.0031        yes  spline integral
+ 16x8     4  16   3.358      0.0012  0.0286   0.0012        yes  spline integral
+ 16x8     4  16   2.851     -0.0067  0.0275  -0.0067        yes  spline integral
+ 16x8     4  16   3.080     -0.0007  0.0282  -0.0007        yes  spline integral
+ 16x8     4  16   3.703      0.0131  0.0293   0.0132        yes  spline integral
+ 16x8     4  16   4.144      0.0510  0.0301   0.0523        yes  spline integral
+ 16x8     4  16   4.728      0.1641  0.0303   0.1783        yes  spline integral
+ 16x8     4  16   4.274      0.0681  0.0301   0.0705        yes  spline integral
+      [16x8] max|Simpson-spline| at nodes = 0.0041;  nodes 18, beta in [0.5, 5.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = -0.0167 +- 0.0165
+8x8: beta=3.3579 outside the nodes [0.0, 3.0]
+8x8: beta=3.0798 outside the nodes [0.0, 3.0]
+8x8: beta=3.7032 outside the nodes [0.0, 3.0]
+8x8: beta=4.1442 outside the nodes [0.0, 3.0]
+8x8: beta=4.7283 outside the nodes [0.0, 3.0]
+8x8: beta=4.2744 outside the nodes [0.0, 3.0]
+8x8: beta=5.3093 outside the nodes [0.0, 3.0]
+  8x8     2   8   2.072      0.0188  0.0234   0.0190        yes  spline integral
+  8x8     2   8   2.230      0.0466  0.0241   0.0477        yes  spline integral
+  8x8     2   8   2.422      0.0904  0.0254   0.0946        yes  spline integral
+  8x8     2   8   2.659      0.1797  0.0266   0.1968        yes  spline integral
+  8x8     2   8   2.960      0.4200  0.0278   0.5220        yes  spline integral
+  8x8     2   8   2.851      0.3084  0.0271   0.3613        yes  spline integral
+      [8x8] max|Simpson-spline| at nodes = 0.0049;  nodes 10, beta in [0.5, 3.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = -0.0137 +- 0.0189
+12x12: beta=4.1442 outside the nodes [0.0, 4.0]
+12x12: beta=4.7283 outside the nodes [0.0, 4.0]
+12x12: beta=4.2744 outside the nodes [0.0, 4.0]
+12x12: beta=5.3093 outside the nodes [0.0, 4.0]
+ 12x12    3  12   2.072      0.0054  0.0233   0.0054        yes  spline integral
+ 12x12    3  12   2.230      0.0071  0.0239   0.0071        yes  spline integral
+ 12x12    3  12   2.422      0.0058  0.0249   0.0058        yes  spline integral
+ 12x12    3  12   2.659      0.0122  0.0258   0.0123        yes  spline integral
+ 12x12    3  12   2.960      0.0314  0.0265   0.0319        yes  spline integral
+ 12x12    3  12   3.358      0.0735  0.0279   0.0762        yes  spline integral
+ 12x12    3  12   2.851      0.0261  0.0263   0.0265        yes  spline integral
+ 12x12    3  12   3.080      0.0372  0.0266   0.0379        yes  spline integral
+ 12x12    3  12   3.703      0.1328  0.0286   0.1421        yes  spline integral
+      [12x12] max|Simpson-spline| at nodes = 0.0095;  nodes 14, beta in [0.5, 4.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = 0.0164 +- 0.0177
+16x16: beta=5.3093 outside the nodes [0.0, 5.0]
+ 16x16    4  16   2.072      0.0299  0.0219   0.0304        yes  spline integral
+ 16x16    4  16   2.230      0.0296  0.0225   0.0300        yes  spline integral
+ 16x16    4  16   2.422      0.0301  0.0234   0.0306        yes  spline integral
+ 16x16    4  16   2.659      0.0305  0.0244   0.0310        yes  spline integral
+ 16x16    4  16   2.960      0.0241  0.0257   0.0244        yes  spline integral
+ 16x16    4  16   3.358      0.0315  0.0269   0.0320        yes  spline integral
+ 16x16    4  16   2.851      0.0256  0.0252   0.0259        yes  spline integral
+ 16x16    4  16   3.080      0.0248  0.0263   0.0251        yes  spline integral
+ 16x16    4  16   3.703      0.0397  0.0279   0.0405        yes  spline integral
+ 16x16    4  16   4.144      0.0605  0.0284   0.0624        yes  spline integral
+ 16x16    4  16   4.728      0.1129  0.0288   0.1195        yes  spline integral
+ 16x16    4  16   4.274      0.0676  0.0285   0.0699        yes  spline integral
+      [16x16] max|Simpson-spline| at nodes = 0.0058;  nodes 18, beta in [0.5, 5.0]; ln(1+n_S) is at most ~ the value at beta0=1 for the strong-coupling null: L(1.0) = 0.0315 +- 0.0172

@@ -1,0 +1,1 @@
+elapsed=35.21 s; peak_RSS=3227188 KiB; exit=0

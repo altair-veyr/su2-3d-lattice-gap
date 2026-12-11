@@ -13,7 +13,7 @@ Tutto il lavoro è stato prodotto con modelli linguistici sotto la direzione del
 - **Numericamente** la soglia di U in taglia fisica è piatta (ℓ_m ≈ 8) per n = 4, 6, 8 e il peso dei twist a taglia fissa si stabilizza fra n = 4 e 6.
   [N]
 - **Manca** la parte verso il continuo: una stima a senso unico, uniforme nel passo, che a taglia fissa l'energia libera del twist resti piccola (e la
-  parte neutra sotto soglia). Sei strade dimostrative si fermano tutte sullo stesso punto: confrontare l'azione effettiva con quella di Wilson al
+  parte neutra sotto soglia). Dieci strade dimostrative si fermano tutte sullo stesso punto: confrontare l'azione effettiva con quella di Wilson al
   passo successivo con un errore d'area e non di volume (la lacuna nota della decimazione di Tomboulis).
 
 ---
@@ -72,12 +72,15 @@ the twist free energy. N does not follow from U (explicit counterexample), but f
   geometries measured, W ≈ 0.031 (upper estimate 0.041 < 0.0459, with little margin).
 - **Twist weights at fixed physical size stabilise [N].** δ_4(ℓ) ≈ δ_6(ℓ) ≈ δ_8(ℓ): effective κ(4→6) = 0.996, 1.023; κ(6→8) = 0.998, 0.986;
   κ(4→8) = 0.994, 1.009 at ℓ_m = 7, 8 (`center-twist/kappa46/`, `coverage-map/`).
-- **N** is not resolved by the data (errors 4–18× the threshold); a Nambu–Goto string model gives Δ⁰ ≈ 3.6·10⁻⁴ at the U-edge, margin ×11 [S].
+- **N** is not measured directly (errors 4–18× the threshold). With the glueball and torelon energies measured on the full flux queue
+  (torelons match the string model to 0.994), the state-counting model gives Δ⁰ at ℓ_m = 8 of 4.8·10⁻⁴ (n = 4) and 1.8·10⁻⁴ (n = 6), margins ×8 and
+  ×23 (×5 and ×12 with measured twists); the N-edge lies ≥ 0.7 below the U-edge [S]. Caveat: the measured n_S(n/2) exceeds the model by 1.6–4×
+  (decreasing with ℓ_m and n), so the state count is not complete (`coverage-map/`, section 4).
 
-## 5. What is missing, and why the routes we tried stop
+## 5. What is missing, and why the routes we tried stop (ten routes)
 
 The missing piece is a **one-sided ultraviolet statement**: at fixed physical size, as β → ∞, the twist free energy stays small (and the
-neutral part below threshold), with summable losses per doubling F_{k,j+1} − F_{k,j} ≤ ε_j. Every route we tried stops at the same point —
+neutral part below threshold), with summable losses per doubling F_{k,j+1} − F_{k,j} ≤ ε_j. Every route we tried (ten so far) stops at the same point —
 comparing an effective (blocked) action with the Wilson action at the next cutoff with an error of the order of the **area** of the twist, not
 of the **volume**:
 
@@ -96,6 +99,17 @@ of the **volume**:
    is already confinement at the tube scale, and in SU(2) (unlike U(1) Villain) the UV problem moves inside the tube (`tube-lemma/`).
 6. **Exact-RG toy [N, reviewed].** On a Migdal–Kadanoff hierarchical model F_j at fixed physical size converges (ΔF_j ≈ C·16^{−j}): (C) holds
    there, by **contraction** along the RG trajectory, not by monotonicity or a sign (`hierarchical-toy/`).
+7. **One-step stability by interpolation [D, reviewed].** An exact interpolation identity for F_{k,j+1} − F_{k,j}; but the position of the
+   twist is a gauge choice, so every block contributes equally: the sector difference is volume × per-block sensitivity, with no area
+   "collar". The target becomes a Lipschitz bound of F_k in the irrelevant couplings at fixed ℓ (`stability-step/`).
+8. **Contraction programme [D in the toy, reviewed].** Theorem A: the linearised hierarchical RG has one marginal mode and contracts the rest
+   by 8^{−k} (constant K ≤ 65.42, rational arithmetic); the observed 16 = 2 × 8. In 3D the sector difference is global (holonomies, winding
+   polymers); a first Gaussian lemma L1 is proposed (`contraction-programme/`).
+9. **Gradient flow [D, reviewed].** The Wilson flow preserves the twist and, with its Jacobian, conserves Z_k/Z₀ exactly; a stationary
+   configuration expands by ≥ e^{4t/a²}, so there is no global contraction (`gradient-flow/`).
+10. **Compactness [D, reviewed].** (C) follows if every subsequential limit has one size in the list with W < 0.0459 and Δ⁰ < 0.004 (P3); a
+   uniform heat-trace bound gives the compactness and is close to Bałaban's two-sided UV stability (`compactness-argument/`, `trace-bound/`).
+   P3 — the joint smallness in the limit objects — is the common obstacle again.
 
 ## 6. The question
 

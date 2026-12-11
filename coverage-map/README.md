@@ -275,3 +275,90 @@ Claude Sonnet 5.5, 11 Dec 2026. **Not reviewed.** **[N]** numerical, **[S]** est
 **5. Certified values at n = 2 (RCC2, in the ℓ_m scale 32, 28; ℓ = 13.05; 12.0)** [cert, DGEMM hypothesis]: W ∈ [0.025054502; 0.025091897] at β = 0.6129 (ℓ_m = 32) and **W ≤ 0.034867836** at β = 0.6667 (ℓ_m = 28), Δ⁰ ≤ 1.313·10⁻³ at β = 0.6667: **U and N hold together at ℓ_m = 32 and 28 [cert]**; U fails at ℓ_m = 24 (W ≥ 0.0498 [cert]). The certified n = 2 edge therefore lies in (24, 28] in ℓ_m, and my [N] estimate 25.0 (ρ = 2.0, G3 = G4 = 0) lies there; my estimates at ℓ_m = 32 (0.0253 ± 0.0006) and 28 (0.0348 ± 0.0007) are compatible with the certified values (0.02505–0.02509; ≤ 0.034868). **In coverage-map tables the "ℓ" of the certificates is ℓ_m; the corresponding ℓ = 4n/β is 13.05 and 12.0.**
 
 **6. Overall reading [N + S].** U edge in ℓ_m: 25.0 (n = 2, cert. in (24, 28]); 9.5; 8.16; 7.92; 8.24 (n = 3, 4, 6, 8): after n = 3 it stays in 7.9–8.2 with no detectable drift; in nominal ℓ 11.2; 6.4; 6.1; 6.4; 6.9. The plausible asymptotic value is ℓ_m ≈ 8.0–8.3, so **Λ ≈ 8–9 (nominal ℓ ≈ 8.1 in the limit)**, unchanged from Section 1. N (model + measured twists) stays below U by ≥ 0.4–0.8 (combined edge ≈ 7.1–7.5); **N is not decided by the data** (glueballs only at n = 4, 6 on partial slices). Limits: no mode 3 measured (D bracketed between lower and upper bounds); statistical bars only; edges on a bracket of step 1 in ℓ_m; no referee.
+
+---
+
+# SEZIONE 4 (11 dic 2026) — coda dei flussi completa: energie, Lemma N con masse misurate, n_S
+*English version of this section below: [Section 4 (English)](#section-4-11-dec-2026--complete-flux-queue-energies-lemma-n-with-measured-masses-n_s)*
+
+Claude Sonnet 5.5, 11 dic 2026. **Non rivisto.** **[N]** numerico, **[S]** modello/stima. Istantanea `data/SNAPSHOT_FLUX.txt` (11 dic 16:20 UTC, 1152/1152 lavori, `DONE`). Script: `flux_analysis.py` → `out4_flux_analysis.txt` (tutto); `flux-box/analyze_flux.py` (con `--t n`) → `out4_flux_energies_n{4,6}.txt/.csv`; `nS_analyze2.py` (copia di `flux-box/nS_analyze.py`, **unica modifica:** le slice quadrate L×L sono analizzate sia come n×n sia come 2n×2n con n = L/2; l'originale perdeva la slice 2n×2n) → `out4_nS.txt/.csv`. `bash coverage-map/run_all.sh` rigenera tutto.
+
+**0. Esito in breve.** (i) I toreleoni sono riprodotti dal modello di stringa con σ(ℓ_m): E_F/E_modello = 0,994 (media su 53 fit con χ², min 0,83, max 1,05; σ_eff/σ = 1,00–1,03 per ℓ_m ≤ 8). (ii) Il glueball 0⁺⁺ è E_G = (0,92–1,02)·4,72√σ·a vicino a ℓ_m = 7–8 (n = 4: 0,92 a ℓ_m = 8; n = 6: 1,02), più leggero del 15–20 % solo a ℓ_m ≥ 10 a n = 4. (iii) **Lemma N con le masse misurate [S, conteggio del modello]: Δ⁰ = 4,8·10⁻⁴ (n = 4) e 1,8·10⁻⁴ (n = 6) a ℓ_m = 8 con la parte multi-toreleone del modello; 7,8·10⁻⁴ e 3,4·10⁻⁴ con la parte multi misurata dai twist (più conservativa): margine ×5–8 (n = 4) e ×12–23 (n = 6) sulla soglia 0,004. Bordo di N: ℓ_m = 6,7 / 7,2 (n = 4) e 6,8 / 7,15 (n = 6) (modello / twist), sempre ≥ 0,7 sotto il bordo di U (7,9–8,2).** (iv) **N non è «deciso» come disuguaglianza:** Δ⁰ non è misurato direttamente (Δ − T: σ ≳ 0,017), e il test di completezza del conteggio degli stati (§3) **non** è superato: n_S(n/2) misurato supera il modello di 2–4× (§3). Lettura: numericamente plausibile con margine ≥ ×5, non dimostrato.
+
+**1. Energie** (`out4_flux_analysis.txt` §1; unità del reticolo, a√σ = 0,3351 ℓ_m/n; fit con plateau automatico di `analyze_flux.py`; * = massa efficace a 2 punti, solo limite superiore di E₀). Valori vicini al bordo di U (ℓ_m = 8) e a ℓ_m = 7, 9:
+
+| n | slice | ℓ_m | E_G (gf = E_G/(4,72 a√σ)) | E_Fx (r_x = E/E_modello) | E_Fy (r_y) | t·E₁ |
+|---|---|---|---|---|---|---|
+| 4 | 4×4 | 7 | 2,616 (0,945) | 1,261 (1,019) | 1,263 (1,020) | 5,04 |
+| 4 | 4×4 | 8 | 2,918 (0,923) | 1,653 (0,996) | 1,647 (0,992) | 6,59 |
+| 4 | 4×4 | 9 | 3,173* (0,892) | 1,997 (0,934) | 2,040 (0,954) | 7,99 |
+| 4 | 8×4 | 8 | 2,914* (0,922) | 3,505* (0,994) | 1,652 (0,996) | 6,61 |
+| 4 | 8×8 | 8 | 2,898 (0,916) | 3,536* (1,003) | 3,442* (0,976) | 11,59 |
+| 6 | 6×6 | 8 | 2,148 (1,019) | 1,129 (1,020) | 1,125 (1,016) | 6,75 |
+| 6 | 12×6 | 8 | 2,160 (1,024) | 2,404 (1,022) | 1,124 (1,015) | 6,74 |
+| 6 | 12×12 | 8 | 2,140 (1,015) | 2,407 (1,023) | 2,409 (1,025) | 12,84 |
+| 6 | 6×6 | 7 | 1,751 (0,949) | 0,828 (1,003) | 0,829 (1,005) | 4,97 |
+| 6 | 6×6 | 9 | 2,382 (1,004) | (fit fallito) | 1,469 (1,030) | — |
+
+Tutti gli (n, slice, ℓ_m) (n = 4: ℓ_m = 6…11; n = 6: 6…11; 3 slice) sono in `out4_flux_analysis.txt`. **Non estratti:** 0⁺⁺*, 2^± (`analyze_flux.py` dà solo lo stato fondamentale per classe; il modello usa i valori di letteratura 6,83 e 7,8 riscalati con gf); settore di flusso (1,1) (il livello diagonale è quello del modello); n = 8 (nessun lavoro di spettro), n = 2, 3.
+
+**2. Lemma N con masse misurate** (`out4_flux_analysis.txt` §2): Δ⁰ = Σ_S w_S d⁰_S, w = (4, 2, 1), t = n; gf_S(ℓ_m) e sf_S(ℓ_m) misurati slice per slice (fit con χ², interpolazione lineare in ℓ_m), conteggio di stati del modello di `lemma-N/neutral_model.py` [S] (0⁺⁺ e 2^± con impulsi, 0⁺⁺*, coppie di toreleoni, terna x + y + diag). A = glueball misurato + parte multi del modello (con sf misurati); B = glueball misurato + parte multi calcolata dai twist misurati (3 Σ w R², Sezione 2 punto 6, troncata a δ ≥ 0, quindi gonfiata dal rumore di G3, G4).
+
+| n | ℓ_m | Δ⁰ glueball misurato | Δ⁰ A | Δ⁰ B | modello Sezione 1 (gf = 1) |
+|---|---|---|---|---|---|
+| 4 | 7 | 9,8·10⁻⁴ | 2,1·10⁻³ | 6,1·10⁻³ | 2,1·10⁻³ |
+| 4 | 8 | 4,2·10⁻⁴ | **4,8·10⁻⁴** | **7,8·10⁻⁴** | 2,2·10⁻⁴ |
+| 4 | 9 | 1,8·10⁻⁴ | 1,8·10⁻⁴ | 2,2·10⁻⁴ | 4,0·10⁻⁵ |
+| 6 | 7 | 1,05·10⁻³ | 2,4·10⁻³ | 6,3·10⁻³ | 2,1·10⁻³ |
+| 6 | 8 | 1,3·10⁻⁴ | **1,8·10⁻⁴** | **3,4·10⁻⁴** | 2,2·10⁻⁴ |
+| 6 | 9 | 2,7·10⁻⁵ | 2,8·10⁻⁵ | 1,4·10⁻⁴ | 4,0·10⁻⁵ |
+
+**Bordo di N** (Δ⁰ = 0,004): n = 4: **6,69** (A; ±2 errori relativi sui glueball: 6,67–6,72), **7,19** (B); n = 6: **6,80** (A; 6,76–6,84), **7,15** (B). Con anche i fit a 2 punti i bordi A non cambiano. **Margine 0,004/Δ⁰ a ℓ_m = 8:** n = 4: ×8 (A), ×5 (B); n = 6: ×23 (A), ×12 (B). Rispetto alla Sezione 2 (bordo 7,2–7,5 a n = 4, 7,13–7,15 a n = 6, con gf dai pochi punti allora disponibili) i bordi di tipo B sono ≈ uguali e quelli di tipo A più bassi; il glueball a n = 4 vicino al bordo (gf = 0,92) è più pesante di quello assunto allora (0,81–0,83, misurato a ℓ_m = 10–11). Il bordo di U (Sezioni 2–3: 7,9–8,2) resta sopra di ≥ 0,7.
+
+**3. n_S(τ) e Lemma C** (`out4_flux_analysis.txt` §3–4) [N]. n_S(n/2) con T = 2n, errore su ln(1+n_S) ≈ 0,025–0,03: **n_S ≤ 1 (2σ) vale ovunque**; es. n = 4, ℓ_m = 8: 0,248 ± 0,028 (n×n), 0,308 ± 0,028 (2n×n), 0,197 ± 0,027 (2n×2n); n = 6, ℓ_m = 8: 0,221; 0,239; 0,142 (± 0,03); n = 8, ℓ_m = 8: 0,211; 0,178; 0,120 (slice n×n, 2n×n, 2n×2n; con n = 8 coperto solo ℓ_m ≥ 7,7: nodi fino a β = 5). **t·E₁ ≥ 12,2 NON vale** sulle slice n×n e 2n×n per ℓ_m ≤ 10 (t·E₁ = 6,6–6,8 a ℓ_m = 8: mancano un fattore 1,8) ed è soddisfatto solo a ℓ_m ≥ 11 (n = 6: 13,3) e sulle slice 2n×2n per ℓ_m ≳ 9–10; irrilevante per la via del nucleo (i toreleoni entrano in U, non in E₁).
+**Test di completezza degli stati [S vs N]:** il modello con *tutti* i livelli (neutri come in Δ⁰ + toreleoni singoli (1,0), (0,1), (1,1) con impulsi trasversi, + eccitazioni di Nambu–Goto della stringa chiusa) e le masse misurate dà n_S(n/2) **più basso del misurato di un fattore 1,6–4**: n = 6, ℓ_m = 8: 0,147 contro 0,221 (n×n), 0,046 contro 0,142 (2n×2n); n = 4, ℓ_m = 7: 0,142 contro 0,522 (2n×2n); 14 punti, z medio +3,4, rms 4,3 (in unità dell'errore di ln(1+n_S)); l'eccesso scende con ℓ_m e con n (n = 6, ℓ_m = 10: z ≈ 1). Le eccitazioni NG aggiungono solo ≈ 10 %. **Interpretazione prudente [S]:** a τ = n/2 ≈ 2–3 passi di reticolo n_S sente stati ultravioletti (eccitazioni locali di energia di reticolo, con grande molteplicità) che non sono nel modello IR; a t = n sono soppressi da e^{−nE}, ma **non lo ho dimostrato**: il limite generico a⁰(n) ≤ n_S(n/2)² vale 0,05–0,08 (n = 4, 6; ℓ_m = 8), 20–40× sopra 0,002 ed è inutile. Quindi il conteggio del modello non è verificato come completo, ed è il motivo principale per cui N resta «plausibile, margine ×5–23, non deciso».
+
+**4. Cosa resta non misurato.** (a) 0⁺⁺*, 2^±, altri neutri (0⁻⁻, …) e il settore di flusso (1,1) (fit non estratti/ non fatti); (b) Δ⁰ direttamente (Rényi-2 «a incollamento», o Δ(n; β) con σ ≲ 10⁻³, o n_S a τ = n per le slice n×n a n = 4, 6: le tori n×n×n corrispondenti non sono nei dati; per la slice 2n×2n a n = 4 il valore a τ = n è 0,020 ± 0,025 a ℓ_m = 8: σ 10× troppo grande); (c) spettri a n = 8 e a n = 2, 3 (nessun lavoro); (d) fit a 2 punti ('unverified') per E_G a ℓ_m ≥ 9 (n = 4) e a ℓ_m = 11; (e) ℓ_m < 6 e correzioni di tempo finito T = 2n in n_S (e^{−T E₁}, trascurate). **Già colmati rispetto alla Sezione 1:** gli spettri lunghi 4×4×24, 8×4×24 (n = 4) e 6×6×36 (n = 6) ora esistono.
+
+---
+
+# Section 4 (11 Dec 2026) — complete flux queue: energies, Lemma N with measured masses, n_S
+
+Claude Sonnet 5.5, 11 Dec 2026. **Not reviewed.** **[N]** numerical, **[S]** model/estimate. Snapshot `data/SNAPSHOT_FLUX.txt` (11 Dec 16:20 UTC, 1152/1152 jobs, `DONE`). Scripts: `flux_analysis.py` → `out4_flux_analysis.txt` (everything); `flux-box/analyze_flux.py` (with `--t n`) → `out4_flux_energies_n{4,6}.txt/.csv`; `nS_analyze2.py` (copy of `flux-box/nS_analyze.py`, **only change:** square L×L slices are analysed both as n×n and as 2n×2n with n = L/2; the original dropped the 2n×2n slice) → `out4_nS.txt/.csv`. `bash coverage-map/run_all.sh` regenerates everything.
+
+**0. In brief.** (i) The torelons are reproduced by the string model with σ(ℓ_m): E_F/E_model = 0.994 (mean over 53 fits with χ², min 0.83, max 1.05; σ_eff/σ = 1.00–1.03 for ℓ_m ≤ 8). (ii) The 0⁺⁺ glueball is E_G = (0.92–1.02)·4.72√σ·a near ℓ_m = 7–8 (n = 4: 0.92 at ℓ_m = 8; n = 6: 1.02), lighter by 15–20 % only at ℓ_m ≥ 10 for n = 4. (iii) **Lemma N with measured masses [S, model state counting]: Δ⁰ = 4.8·10⁻⁴ (n = 4) and 1.8·10⁻⁴ (n = 6) at ℓ_m = 8 with the model multi-torelon part; 7.8·10⁻⁴ and 3.4·10⁻⁴ with the multi part measured from the twists (more conservative): margin ×5–8 (n = 4) and ×12–23 (n = 6) on the 0.004 threshold. N edge: ℓ_m = 6.7 / 7.2 (n = 4) and 6.8 / 7.15 (n = 6) (model / twists), always ≥ 0.7 below the U edge (7.9–8.2).** (iv) **N is not "decided" as an inequality:** Δ⁰ is not measured directly (Δ − T: σ ≳ 0.017), and the state-counting completeness test (§3) is **not** passed: the measured n_S(n/2) exceeds the model by 2–4× (§3). Reading: numerically plausible with margin ≥ ×5, not proved.
+
+**1. Energies** (`out4_flux_analysis.txt` §1; lattice units, a√σ = 0.3351 ℓ_m/n; automatic-plateau fits of `analyze_flux.py`; * = 2-point effective mass, only an upper limit of E₀). Values near the U edge (ℓ_m = 8) and at ℓ_m = 7, 9:
+
+| n | slice | ℓ_m | E_G (gf = E_G/(4.72 a√σ)) | E_Fx (r_x = E/E_model) | E_Fy (r_y) | t·E₁ |
+|---|---|---|---|---|---|---|
+| 4 | 4×4 | 7 | 2.616 (0.945) | 1.261 (1.019) | 1.263 (1.020) | 5.04 |
+| 4 | 4×4 | 8 | 2.918 (0.923) | 1.653 (0.996) | 1.647 (0.992) | 6.59 |
+| 4 | 4×4 | 9 | 3.173* (0.892) | 1.997 (0.934) | 2.040 (0.954) | 7.99 |
+| 4 | 8×4 | 8 | 2.914* (0.922) | 3.505* (0.994) | 1.652 (0.996) | 6.61 |
+| 4 | 8×8 | 8 | 2.898 (0.916) | 3.536* (1.003) | 3.442* (0.976) | 11.59 |
+| 6 | 6×6 | 8 | 2.148 (1.019) | 1.129 (1.020) | 1.125 (1.016) | 6.75 |
+| 6 | 12×6 | 8 | 2.160 (1.024) | 2.404 (1.022) | 1.124 (1.015) | 6.74 |
+| 6 | 12×12 | 8 | 2.140 (1.015) | 2.407 (1.023) | 2.409 (1.025) | 12.84 |
+| 6 | 6×6 | 7 | 1.751 (0.949) | 0.828 (1.003) | 0.829 (1.005) | 4.97 |
+| 6 | 6×6 | 9 | 2.382 (1.004) | (failed fit) | 1.469 (1.030) | — |
+
+All (n, slice, ℓ_m) (n = 4: ℓ_m = 6…11; n = 6: 6…11; 3 slices) are in `out4_flux_analysis.txt`. **Not extracted:** 0⁺⁺*, 2^± (`analyze_flux.py` returns only the ground state per class; the model uses the literature values 6.83 and 7.8 rescaled with gf); the (1,1) flux sector (the diagonal level is the model's); n = 8 (no spectrum jobs), n = 2, 3.
+
+**2. Lemma N with measured masses** (`out4_flux_analysis.txt` §2): Δ⁰ = Σ_S w_S d⁰_S, w = (4, 2, 1), t = n; gf_S(ℓ_m) and sf_S(ℓ_m) measured slice by slice (fits with χ², linear interpolation in ℓ_m), state counting of the `lemma-N/neutral_model.py` model [S] (0⁺⁺ and 2^± with momenta, 0⁺⁺*, torelon pairs, the x + y + diag triple). A = measured glueball + model multi part (with measured sf); B = measured glueball + multi part computed from the measured twists (3 Σ w R², Section 2 item 6, truncated at δ ≥ 0, hence inflated by the G3, G4 noise).
+
+| n | ℓ_m | Δ⁰ measured glueball | Δ⁰ A | Δ⁰ B | Section 1 model (gf = 1) |
+|---|---|---|---|---|---|
+| 4 | 7 | 9.8·10⁻⁴ | 2.1·10⁻³ | 6.1·10⁻³ | 2.1·10⁻³ |
+| 4 | 8 | 4.2·10⁻⁴ | **4.8·10⁻⁴** | **7.8·10⁻⁴** | 2.2·10⁻⁴ |
+| 4 | 9 | 1.8·10⁻⁴ | 1.8·10⁻⁴ | 2.2·10⁻⁴ | 4.0·10⁻⁵ |
+| 6 | 7 | 1.05·10⁻³ | 2.4·10⁻³ | 6.3·10⁻³ | 2.1·10⁻³ |
+| 6 | 8 | 1.3·10⁻⁴ | **1.8·10⁻⁴** | **3.4·10⁻⁴** | 2.2·10⁻⁴ |
+| 6 | 9 | 2.7·10⁻⁵ | 2.8·10⁻⁵ | 1.4·10⁻⁴ | 4.0·10⁻⁵ |
+
+**N edge** (Δ⁰ = 0.004): n = 4: **6.69** (A; ±2 relative errors on the glueballs: 6.67–6.72), **7.19** (B); n = 6: **6.80** (A; 6.76–6.84), **7.15** (B). Including the 2-point fits too leaves the A edges unchanged. **Margin 0.004/Δ⁰ at ℓ_m = 8:** n = 4: ×8 (A), ×5 (B); n = 6: ×23 (A), ×12 (B). Compared with Section 2 (edge 7.2–7.5 at n = 4, 7.13–7.15 at n = 6, with gf from the few points then available) the B-type edges are ≈ equal and the A-type ones lower; the n = 4 glueball near the edge (gf = 0.92) is heavier than assumed then (0.81–0.83, measured at ℓ_m = 10–11). The U edge (Sections 2–3: 7.9–8.2) stays above by ≥ 0.7.
+
+**3. n_S(τ) and Lemma C** (`out4_flux_analysis.txt` §3–4) [N]. n_S(n/2) with T = 2n, error on ln(1+n_S) ≈ 0.025–0.03: **n_S ≤ 1 (2σ) holds everywhere**; e.g. n = 4, ℓ_m = 8: 0.248 ± 0.028 (n×n), 0.308 ± 0.028 (2n×n), 0.197 ± 0.027 (2n×2n); n = 6, ℓ_m = 8: 0.221; 0.239; 0.142 (± 0.03); n = 8, ℓ_m = 8: 0.211; 0.178; 0.120 (n×n, 2n×n, 2n×2n slices; n = 8 covered only for ℓ_m ≥ 7.7: nodes up to β = 5). **t·E₁ ≥ 12.2 does NOT hold** on the n×n and 2n×n slices for ℓ_m ≤ 10 (t·E₁ = 6.6–6.8 at ℓ_m = 8: a factor 1.8 short) and is satisfied only at ℓ_m ≥ 11 (n = 6: 13.3) and on the 2n×2n slices for ℓ_m ≳ 9–10; irrelevant for the nucleus route (torelons enter U, not E₁).
+**State-completeness test [S vs N]:** the model with *all* levels (neutral as in Δ⁰ + single torelons (1,0), (0,1), (1,1) with transverse momenta + Nambu–Goto excitations of the closed string) and the measured masses gives n_S(n/2) **lower than measured by a factor 1.6–4**: n = 6, ℓ_m = 8: 0.147 vs 0.221 (n×n), 0.046 vs 0.142 (2n×2n); n = 4, ℓ_m = 7: 0.142 vs 0.522 (2n×2n); 14 points, mean z +3.4, rms 4.3 (in units of the error of ln(1+n_S)); the excess falls with ℓ_m and n (n = 6, ℓ_m = 10: z ≈ 1). NG excitations add only ≈ 10 %. **Cautious interpretation [S]:** at τ = n/2 ≈ 2–3 lattice steps n_S feels ultraviolet states (local excitations of lattice-scale energy, with large multiplicity) that are not in the IR model; at t = n they are suppressed by e^{−nE}, but **I have not proved this**: the generic bound a⁰(n) ≤ n_S(n/2)² is 0.05–0.08 (n = 4, 6; ℓ_m = 8), 20–40× above 0.002 and useless. So the model counting is not verified to be complete, and this is the main reason why N stays "plausible, margin ×5–23, not decided".
+
+**4. What remains unmeasured.** (a) 0⁺⁺*, 2^±, other neutrals (0⁻⁻, …) and the (1,1) flux sector (fits not extracted / not done); (b) Δ⁰ directly (Rényi-2 "gluing", or Δ(n; β) with σ ≲ 10⁻³, or n_S at τ = n for the n×n slices at n = 4, 6: the corresponding n×n×n tori are not in the data; for the 2n×2n slice at n = 4 the value at τ = n is 0.020 ± 0.025 at ℓ_m = 8: σ 10× too large); (c) spectra at n = 8 and at n = 2, 3 (no jobs); (d) 2-point ('unverified') fits for E_G at ℓ_m ≥ 9 (n = 4) and at ℓ_m = 11; (e) ℓ_m < 6 and finite-time corrections T = 2n in n_S (e^{−T E₁}, neglected). **Already filled since Section 1:** the long spectra 4×4×24, 8×4×24 (n = 4) and 6×6×36 (n = 6) now exist.

@@ -58,12 +58,20 @@ Read `nucleus-state/README.md` first.
 | `kappa-coarse/` | κ_eff on coarse lattices n = 2, 3 | [N] | `review-kappa-coarse/` |
 | `coarse-cert/` | **certified** twist budget W and neutral part Δ⁰ on the coarsest lattice n = 2 (U and N hold together at two couplings) | [cert] | `review-coarse-cert/`, `review-coarse-cert-2/` |
 | `mk-test/` | a Migdal–Kadanoff decimation step à la Tomboulis; 2×2-slice code used by `coarse-cert/` | [cert]/[N] | — |
-| `coverage-map/` | numerical map of the core: the U-edge is flat at ℓ_m ≈ 8 for n = 4, 6, 8 | [N] | `review-coverage-map/` (section 1) |
+| `coverage-map/` | numerical map of the core: the U-edge is flat at ℓ_m ≈ 8 for n = 4, 6, 8; flux energies and the N model (section 4) | [N]/[S] | `review-coverage-map/` (section 1) |
 | `uv-twist-bound/` | the one-sided UV bound on the twist free energy: direction, literature, routes | [D]/[lit] | `review-uv-twist-bound/` |
 | `constrained-hessian/` | uniform gap of the constrained Gaussian Hessian for one blocking step | [D] | `review-constrained-hessian/` |
 | `tube-lemma/` | localising the twist in a tube: correct, but the UV problem moves inside the tube | [D] | `review-tube-lemma/` |
 | `hierarchical-toy/` | exact Migdal–Kadanoff model: the UV statement holds there by contraction | [D]/[N] | `review-hierarchical-toy/` |
 | `tomboulis/` | the gap in Tomboulis's decimation argument, and a 3D test | [lit] | — |
+| `stability-step/` | one-step stability by interpolation: exact identity, but no area "collar" (equidistribution); Lipschitz reformulation | [D]/[N] | `review-stability-step/` |
+| `contraction-programme/` | Theorem A (contraction 8^{−k} of the linearised hierarchical RG) and a contraction programme for 3D | [D]/[C] | `review-contraction-programme/` |
+| `gradient-flow/` | Wilson flow: preserves the twist and conserves Z_k/Z₀ exactly; no global contraction | [D]/[lit] | `review-gradient-flow/` |
+| `compactness-argument/` | compactness: (C) reduces to a condition P3 on limit points | [D]/[lit] | `review-compactness-argument/` |
+| `trace-bound/` | uniform heat-trace bound, close to Bałaban's UV stability, but without smallness | [D]/[N] | `review-trace-bound/` |
+| `alt-formulations/` | stochastic quantisation and dual (vortex) variables; the tube-lemma proposal | [lit] | not reviewed (see `tube-lemma/`) |
+| `cross-field/` | results from neighbouring fields (interfaces, random currents) with area-order errors | [lit] | not reviewed (see `stability-step/`) |
+| `flux-box/` | Monte Carlo code for torelon/glueball energies and n_S(τ) on anisotropic tori (analysis in `coverage-map/` section 4) | [N] | via `review-coverage-map/` |
 
 ## 4. Formalisation
 

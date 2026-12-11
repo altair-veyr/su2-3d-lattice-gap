@@ -1,0 +1,37 @@
+Passo di stabilita' in un caso esatto e non perturbativo: SU(2) di Wilson in 2D sul toro n x n.
+Blocco b=2 = decimazione esatta (kernel = delta sui link conservati, normalizzato): l'azione effettiva resta a una placchetta,
+   f_eff = sum_m (m+1) c_m(beta')^4 chi_m ,   f_W = exp(beta (cos psi - 1)) ;  taglia fisica fissa in 2D: beta' = 4 beta, n' = 2n.
+Toro di A = n^2 placchette: Z_0 = sum_m chat_m^A, Z_k = sum_m (-1)^m chat_m^A (twist = una placchetta col segno, ovunque).
+Interpolazione: f_s = f_W^(1-s) f_eff^s ;  D = sum_p d(V_p), d = log f_W - log f_eff ;  dF/ds = <D>_{s,k} - <D>_{s,0}.
+Tutto double [N]; quadratura a punto medio sull'angolo di classe.
+
+--- linea a taglia fisica fissa: n_j = 2*2^j, beta_j = 2.0*4^j (A/beta = 2) ---
+  j   n   beta      F_j(W)       F_{j+1}(W)    eps=F_{j+1}-F_j  int_s(dF/ds)   |diff|   eps*beta  rapporto | delta_p(s=0)  delta_p(s=1)  sd(d)   | n*sd(d) [linea]  A*sd(d) [vol.] | Bogoliubov sup   int Var_0(D)
+  0    2     2.0  7.039565547e-02 8.238361967e-02 +1.198796e-02 +1.198796e-02 4.2e-17 +0.02398      nan | +3.9592e-03  +2.1700e-03  1.266e-01 | 2.533e-01        5.065e-01     | +6.4264e-02      4.8428e-02   (controllo F fine: 1.4e-17)
+  1    4     8.0  8.238361967e-02 9.502688175e-02 +1.264326e-02 +1.264290e-02 3.6e-07 +0.10115    0.948 | +9.4417e-04  +6.7603e-04  9.195e-02 | 3.678e-01        1.471e+00     | +1.0748e-01      9.2378e-02   (controllo F fine: 8.3e-17)
+  2    8    32.0  9.502688175e-02 9.845991477e-02 +3.433033e-03 +3.433030e-03 2.9e-09 +0.10986    3.683 | +5.5843e-05  +5.1586e-05  2.034e-02 | 1.627e-01        1.302e+00     | +2.7907e-02      2.4333e-02   (controllo F fine: 5.6e-17)
+  3   16   128.0  9.845991477e-02 9.933186195e-02 +8.719472e-04 +8.719469e-04 2.8e-10 +0.11161    3.937 | +3.4396e-06  +3.3731e-06  4.947e-03 | 7.916e-02        1.267e+00     | +7.0198e-03      6.1392e-03   (controllo F fine: 1.2e-15)
+  4   32   512.0  9.933186195e-02 9.955066460e-02 +2.188026e-04 +2.188026e-04 5.8e-11 +0.11203    3.985 | +2.1420e-07  +2.1316e-07  1.229e-03 | 3.932e-02        1.258e+00     | +1.7575e-03      1.5381e-03   (controllo F fine: 1.7e-15)
+
+--- linea a taglia fisica fissa: n_j = 2*2^j, beta_j = 4.0*4^j (A/beta = 1) ---
+  j   n   beta      F_j(W)       F_{j+1}(W)    eps=F_{j+1}-F_j  int_s(dF/ds)   |diff|   eps*beta  rapporto | delta_p(s=0)  delta_p(s=1)  sd(d)   | n*sd(d) [linea]  A*sd(d) [vol.] | Bogoliubov sup   int Var_0(D)
+  0    2     4.0  3.751770694e-01 4.259875922e-01 +5.081052e-02 +5.081052e-02 9.7e-17 +0.20324      nan | +1.8283e-02  +9.1327e-03  1.563e-01 | 3.126e-01        6.252e-01     | +1.2941e-01      5.6283e-02   (controllo F fine: 1.1e-16)
+  1    4    16.0  4.259875922e-01 4.414009818e-01 +1.541339e-02 +1.541333e-02 6.1e-08 +0.24661    3.297 | +1.0668e-03  +8.7453e-04  4.100e-02 | 1.640e-01        6.560e-01     | +3.9872e-02      2.2804e-02   (controllo F fine: 1.1e-16)
+  2    8    64.0  4.414009818e-01 4.452947691e-01 +3.893787e-03 +3.893786e-03 1.7e-09 +0.24920    3.958 | +6.2340e-05  +5.9395e-05  9.913e-03 | 7.930e-02        6.344e-01     | +1.0037e-02      6.0468e-03   (controllo F fine: 1.3e-15)
+  3   16   256.0  4.452947691e-01 4.462698601e-01 +9.750910e-04 +9.750907e-04 2.7e-10 +0.24962    3.993 | +3.8319e-06  +3.7862e-06  2.459e-03 | 3.934e-02        6.294e-01     | +2.5134e-03      1.5324e-03   (controllo F fine: 2.4e-15)
+
+--- linea a taglia fisica fissa: n_j = 2*2^j, beta_j = 1.0*4^j (A/beta = 4) ---
+  j   n   beta      F_j(W)       F_{j+1}(W)    eps=F_{j+1}-F_j  int_s(dF/ds)   |diff|   eps*beta  rapporto | delta_p(s=0)  delta_p(s=1)  sd(d)   | n*sd(d) [linea]  A*sd(d) [vol.] | Bogoliubov sup   int Var_0(D)
+  0    2     1.0  6.656980189e-03 2.472541796e-03 -4.184438e-03 -4.184438e-03 1.6e-17 -0.00418      nan | -1.4660e-03  -6.9004e-04  1.165e-01 | 2.331e-01        4.661e-01     | +4.9235e-02      5.5099e-02   (controllo F fine: 4.3e-19)
+  1    4     4.0  2.472541796e-03 4.100686198e-03 +1.628144e-03 +1.628144e-03 6.5e-19 +0.00651   -2.570 | +1.1977e-04  +8.7690e-05  1.822e-01 | 7.286e-01        2.914e+00     | +2.9144e-01      2.8953e-01   (controllo F fine: 1.7e-18)
+  2    8    16.0  4.100686198e-03 4.729668677e-03 +6.289825e-04 +6.289802e-04 2.3e-09 +0.01006    2.589 | +1.0302e-05  +9.4102e-06  4.261e-02 | 3.408e-01        2.727e+00     | +9.7689e-02      9.7030e-02   (controllo F fine: 6.1e-18)
+  3   16    64.0  4.729668677e-03 4.899701539e-03 +1.700329e-04 +1.700328e-04 7.2e-11 +0.01088    3.699 | +6.7148e-07  +6.5711e-07  1.000e-02 | 1.600e-01        2.561e+00     | +2.4721e-02      2.4549e-02   (controllo F fine: 6.2e-17)
+  4   32   256.0  4.899701539e-03 4.943007657e-03 +4.330612e-05 +4.330611e-05 1.2e-11 +0.01109    3.926 | +4.2405e-08  +4.2178e-08  2.464e-03 | 7.885e-02        2.523e+00     | +6.1956e-03      6.1522e-03   (controllo F fine: 1.0e-16)
+
+--- linea a taglia fisica fissa: n_j = 3*2^j, beta_j = 3.0*4^j (A/beta = 3) ---
+  j   n   beta      F_j(W)       F_{j+1}(W)    eps=F_{j+1}-F_j  int_s(dF/ds)   |diff|   eps*beta  rapporto | delta_p(s=0)  delta_p(s=1)  sd(d)   | n*sd(d) [linea]  A*sd(d) [vol.] | Bogoliubov sup   int Var_0(D)
+  0    3     3.0  1.229260111e-02 1.837199418e-02 +6.079393e-03 +6.079393e-03 1.8e-17 +0.01824      nan | +8.4065e-04  +5.3930e-04  1.873e-01 | 5.619e-01        1.686e+00     | +1.9345e-01      1.8589e-01   (controllo F fine: 3.5e-18)
+  1    6    12.0  1.837199418e-02 2.119640691e-02 +2.824413e-03 +2.824385e-03 2.8e-08 +0.03389    2.152 | +8.5811e-05  +7.2328e-05  5.843e-02 | 3.506e-01        2.104e+00     | +9.9237e-02      9.6148e-02   (controllo F fine: 2.4e-17)
+  2   12    48.0  2.119640691e-02 2.195956782e-02 +7.631609e-04 +7.631605e-04 4.0e-10 +0.03663    3.701 | +5.4101e-06  +5.1940e-06  1.342e-02 | 1.610e-01        1.932e+00     | +2.5287e-02      2.4508e-02   (controllo F fine: 1.5e-16)
+  3   24   192.0  2.195956782e-02 2.215374681e-02 +1.941790e-04 +1.941789e-04 5.6e-11 +0.03728    3.930 | +3.3882e-07  +3.3543e-07  3.290e-03 | 7.897e-02        1.895e+00     | +6.3449e-03      6.1497e-03   (controllo F fine: 9.4e-17)
+

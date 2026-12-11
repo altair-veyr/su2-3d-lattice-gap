@@ -1,6 +1,6 @@
 #!/bin/bash
 # Reproduces the outputs of coverage-map/ from the data in data/ (laptop, 1 thread, ~1-2 min).  From the project root:  bash coverage-map/run_all.sh
-#  SECTIONS 2-3 (default): map2.py (out3_map.txt), kappa, queue progress (prod + n=8).
+#  SECTIONS 2-4 (default): map2.py (out3_map.txt), kappa, queue progress (prod + n=8), flux analysis (out4_*).
 #  SECTION 1 (10 Dec): set RUN_SECTION1=1 to regenerate its outputs (out_validate_quadrature, out_twist_table, out_window_map, ...) with the CURRENT data/:
 #     the numbers then differ from the README section 1 (written on the 10 Dec snapshot); by default those files are left frozen.
 set -e
@@ -12,7 +12,16 @@ nice -n 10 $PY center-twist/twist_analyze.py $C/data/out_prod > $C/out3_twist_an
 for p in "4 6" "6 8" "4 8"; do set -- $p; nice -n 10 $PY kappa-coarse/kappa_from_mc.py --fine $C/out3_twist_analyze.txt --nfine $2 --coarse $C/out3_twist_analyze.txt --ncoarse $1 --nmc 4000 > $C/out3_kappa_$1_$2.txt; done
 nice -n 10 $PY $C/queue_progress.py data/jobs_prod.txt > $C/out2_queue_progress_prod.txt
 nice -n 10 $PY $C/queue_progress.py data/jobs_n8.txt > $C/out2_queue_progress_n8.txt
+# SECTION 4 (11 Dec, complete flux queue; data/out_flux, SNAPSHOT_FLUX.txt): needs map2_deltas.json from map2.py above
+for n in 4 6; do rm -rf $C/data/out_flux_long_n$n; mkdir -p $C/data/out_flux_long_n$n; done
+for f in $C/data/out_flux/fx_4x4x24_* $C/data/out_flux/fx_8x4x24_* $C/data/out_flux/fx_8x8x24_*; do ln -sf ../out_flux/$(basename $f) $C/data/out_flux_long_n4/$(basename $f); done
+for f in $C/data/out_flux/fx_6x6x36_* $C/data/out_flux/fx_12x6x36_* $C/data/out_flux/fx_12x12x36_*; do ln -sf ../out_flux/$(basename $f) $C/data/out_flux_long_n6/$(basename $f); done
+for n in 4 6; do nice -n 10 $PY flux-box/analyze_flux.py $C/data/out_flux_long_n$n --t $n --csv $C/out4_flux_energies_n$n.csv > $C/out4_flux_energies_n$n.txt; done
+nice -n 10 $PY $C/nS_analyze2.py $C/data/out_flux --n 4,6,8 --beta 2.0719,2.2301,2.4216,2.6585,2.96,3.3579,2.8507,3.0798,3.7032,4.1442,4.7283,4.2744,5.3093 --mc 300 --csv $C/out4_nS.csv > $C/out4_nS.txt
+nice -n 10 $PY $C/flux_analysis.py > $C/out4_flux_analysis.txt
 if [ "${RUN_SECTION1:-0}" = "1" ]; then
+  rm -rf $C/data/out_flux_long; mkdir -p $C/data/out_flux_long   # Section 1 used only the 31 long-torus files then available; now all 144 are linked
+  for f in $C/data/out_flux/fx_*x24_* $C/data/out_flux/fx_*x36_*; do ln -sf ../out_flux/$(basename $f) $C/data/out_flux_long/$(basename $f); done
   nice -n 10 $PY $C/validate_quadrature.py > $C/out_validate_quadrature.txt
   nice -n 10 $PY $C/twist_table.py > $C/out_twist_table.txt
   nice -n 10 $PY $C/queue_progress.py > $C/out_queue_progress.txt

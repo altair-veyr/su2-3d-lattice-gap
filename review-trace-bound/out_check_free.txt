@@ -1,0 +1,16 @@
+Massless model, u=t/2, double precision
+1x1: continuum=0.72010240193749
+  change from cutoff 32 to 64: 0.00e+00
+  N=64: logQ=0.72348139049580, error=3.378988558e-03, order=-
+  N=128: logQ=0.72094467973423, error=8.422777967e-04, order=2.00422
+  N=256: logQ=0.72031281839208, error=2.104164546e-04, order=2.00105
+2x1: continuum=2.60766396513122
+  change from cutoff 32 to 64: 0.00e+00
+  N=64: logQ=2.61449480632839, error=6.830841197e-03, order=-
+  N=128: logQ=2.60936673601799, error=1.702770887e-03, order=2.00418
+  N=256: logQ=2.60808935181675, error=4.253866855e-04, order=2.00104
+2x2: continuum=6.06703306384524
+  change from cutoff 32 to 64: 0.00e+00
+  N=64: logQ=6.08064376628402, error=1.361070244e-02, order=-
+  N=128: logQ=6.07042585395079, error=3.392790106e-03, order=2.00420
+  N=256: logQ=6.06788064887848, error=8.475850332e-04, order=2.00104

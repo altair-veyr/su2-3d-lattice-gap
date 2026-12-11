@@ -1,0 +1,7 @@
+E(|Z|^4-10|Z|^2+15)^2 = 120 (esatto)
+E(3+2v|Z|^2)^4 (v=4/7) = 5002.189504
+M4/||psi|| <= 1385.9440
+M_Delta/||psi|| <= 644.5393
+termine vicino (|a^k u|<=1): M_D/84 + M4/24 <= 65.4208
+termine lontano (|a^k u|>1): 10+42v+75v^2 = 58.4898
+K = 65.4208  (maggiorante, arrotondamento per eccesso)  =>  ||T^k psi|| <= K 8^-k ||psi||
