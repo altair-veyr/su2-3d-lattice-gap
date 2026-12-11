@@ -1,0 +1,8 @@
+out_validate_quadrature.txt identical
+out_twist_table.txt identical
+twist_table.json identical
+out_queue_progress.txt identical
+out_flux_energies.txt identical
+out_flux_energies.csv identical
+out_window_map.txt identical
+out_cost_estimates.txt identical

@@ -1,0 +1,10 @@
+B242_b6667_10000_EP8: beta=0.6667 slice 2x2 m=4 EP=8 n=[169, 142, 142, 164]  Z0 in [1.004144684,1.004164087]
+  delta_mag in [0.005752790, 0.005791235]
+  delta_el in [-0.000017195, 0.000021452]
+  delta_both in [0.005754854, 0.005793299]
+  p0 in [0.997093673140,0.997132218039]   -log p0 in [2.871902e-03, 2.910558e-03]
+Traceback (most recent call last):
+  File "coarse-cert/t4comb3.py", line 10, in <module>
+    S=[json.load(open(f'out/{tag}_e{e}.json')) for e in range(4)]
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'out/A222_b6667_10000_EP10_e0.json'

@@ -1,0 +1,16 @@
+Exact rational twist budget: [0.045904356412, 0.045904356413]
+Exact twist budget with first two caps 0.0037396: [0.045899538394, 0.045899538395]
+Exact necessary cap on 1-p0 on the cube: 6251/1000000 = 0.006251
+Exact SU(2) intervals at x=4.2 (positive Bessel series with tail):
+  A=4: [0.005540455434, 0.005540455435]
+  A=16: [0.001728788247, 0.001728788248]
+  A=64: [0.002974690623, 0.002974690624]
+Independent Haar/DST quadrature (numerical):
+  nodes=512: up/down=152/121, kappa=[0.94359847 0.89962386 0.88387095 0.88777966 1.11683775]
+  nodes=1024: up/down=152/121, kappa=[0.94359847 0.89962386 0.88387095 0.88777966 1.11683775]
+  refinement max discrepancies (step difference, kappa): 2.0017321133991572e-13 8.881784197001252e-16
+Gaussian numerical cut=30 (neutral, flux at ell=30, roots exact/upper): (0.9295803245289702, 0.004433242025608066, 20.72109250895174, 20.73187599588643)
+Gaussian numerical cut=60 (neutral, flux at ell=30, roots exact/upper): (0.9295803245289703, 0.004433242025608066, 20.72109250895174, 20.73187599588643)
+Z2 transfer replay (numerical):
+  K=0.4: delta=0.0016346208, axis spread=7.09e-15
+  K=0.8: delta=0.8572160912, axis spread=0.00e+00

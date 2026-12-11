@@ -1,0 +1,52 @@
+(1) Delta0 in the string model, split by origin (units sqrt(sigma); t = L; weights 4,2,1)  [S]
+  L√σ   ℓ=g²L  Δ0_glue    Δ0_multi   Δ0_total   Δ0(+0++*)  'two-flux' Σw·Σ_e a_e²   share_multi
+  2.00   5.97  3.253e-03  2.562e-02  2.887e-02  2.894e-02  1.479e-02             0.89
+  2.20   6.57  1.368e-03  4.989e-03  6.357e-03  6.375e-03  2.977e-03             0.78
+  2.40   7.16  5.728e-04  8.395e-04  1.412e-03  1.417e-03  5.181e-04             0.59
+  2.50   7.46  3.702e-04  3.256e-04  6.958e-04  6.984e-04  2.043e-04             0.47
+  2.60   7.76  2.390e-04  1.216e-04  3.606e-04  3.620e-04  7.753e-05             0.34
+  2.62   7.82  2.190e-04  9.939e-05  3.184e-04  3.196e-04  6.358e-05             0.31
+  2.65   7.91  1.920e-04  7.325e-05  2.652e-04  2.662e-04  4.707e-05             0.28
+  2.70   8.06  1.542e-04  4.370e-05  1.979e-04  1.986e-04  2.830e-05             0.22
+  2.80   8.36  9.936e-05  1.511e-05  1.145e-04  1.149e-04  9.938e-06             0.13
+  3.00   8.95  4.116e-05  1.609e-06  4.277e-05  4.287e-05  1.088e-06             0.04
+  3.30   9.85  1.091e-05  4.158e-08  1.095e-05  1.096e-05  2.920e-08             0.00
+  3.60  10.74  2.871e-06  7.514e-10  2.871e-06  2.873e-06  5.444e-10             0.00
+  Δ0 (with 0++*) = 0.004 at L√σ = 2.261 (ℓ = 6.75)
+  Δ0 (with 0++*) = 0.001 at L√σ = 2.449 (ℓ = 7.31)
+  per slice at L√σ = 2.6 (with 0++*): 1Lx1L: w·d0 = 1.55e-04, 1Lx2L: w·d0 = 1.27e-04, 2Lx2L: w·d0 = 7.96e-05
+
+(2) 'first neutral >= two fluxes' in the model: E0_1 = min(m0++, 2 E_flux) on the LxL slice  [S]
+  L√σ=2.000: E_flux=1.718, 2E_flux=3.437, m0++=4.72 -> E0_1 >= 2 E_flux: True
+  L√σ=2.400: E_flux=2.171, 2E_flux=4.342, m0++=4.72 -> E0_1 >= 2 E_flux: True
+  L√σ=2.500: E_flux=2.281, 2E_flux=4.562, m0++=4.72 -> E0_1 >= 2 E_flux: True
+  L√σ=2.550: E_flux=2.336, 2E_flux=4.671, m0++=4.72 -> E0_1 >= 2 E_flux: True
+  L√σ=2.572: E_flux=2.360, 2E_flux=4.719, m0++=4.72 -> E0_1 >= 2 E_flux: True
+  L√σ=2.600: E_flux=2.390, 2E_flux=4.780, m0++=4.72 -> E0_1 >= 2 E_flux: False
+  L√σ=2.650: E_flux=2.444, 2E_flux=4.889, m0++=4.72 -> E0_1 >= 2 E_flux: False
+  L√σ=3.000: E_flux=2.820, 2E_flux=5.640, m0++=4.72 -> E0_1 >= 2 E_flux: False
+  L√σ=4.000: E_flux=3.867, 2E_flux=7.734, m0++=4.72 -> E0_1 >= 2 E_flux: False
+  equality 2E_flux = m0++ at L√σ = 2.572; for larger boxes the glueball is the lowest neutral state
+  required neutral scale: glueball masses x f (flux unchanged) such that Δ0 = 0.004  [S]
+   L√σ=2.60: f = 0.756  (m0++ ≥ 3.57√σ, m0++·L ≥ 9.27); margin Δ0(f=1) = 3.62e-04 vs 0.004
+   L√σ=2.65: f = 0.740  (m0++ ≥ 3.49√σ, m0++·L ≥ 9.26); margin Δ0(f=1) = 2.66e-04 vs 0.004
+   L√σ=2.70: f = 0.726  (m0++ ≥ 3.43√σ, m0++·L ≥ 9.25); margin Δ0(f=1) = 1.99e-04 vs 0.004
+   L√σ=3.00: f = 0.652  (m0++ ≥ 3.08√σ, m0++·L ≥ 9.24); margin Δ0(f=1) = 4.29e-05 vs 0.004
+   L√σ=3.30: f = 0.593  (m0++ ≥ 2.80√σ, m0++·L ≥ 9.24); margin Δ0(f=1) = 1.10e-05 vs 0.004
+
+(3) 2D lattice SU(2): u_j(b) = I_{2j+1}(b)/I_1(b); Turán I_2^2 >= I_1 I_3  =>  u_1 <= u_{1/2}^2  [D, K for Turán; N check]
+  max_b u_1/u_(1/2)^2 on b in [0.01,200] = 0.995000 (< 1);  log-concavity in j: max u_(j+1/2)u_(j-1/2)/u_j^2 over j<=5: 0.995008
+  b=   0.5: exponent log u_1 / log u_(1/2) = 2.1916   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b=   2.0: exponent log u_1 / log u_(1/2) = 2.4044   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b=   5.0: exponent log u_1 / log u_(1/2) = 2.6009   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b=  10.0: exponent log u_1 / log u_(1/2) = 2.6525   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b=  20.0: exponent log u_1 / log u_(1/2) = 2.6635   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b=  50.0: exponent log u_1 / log u_(1/2) = 2.6662   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  b= 200.0: exponent log u_1 / log u_(1/2) = 2.6666   (strong coupling -> 2, continuum Casimir ratio 8/3 = 2.6667)
+  consequence [D]: on a 2D torus slice of length L, time t, a0 = sum_{j=1,2,..} u_j^{Lt} <= q^2/(1-q^2), q = u_(1/2)^{Lt} <= flux weight; so d0 <= 2 a0 <= 2q^2/(1-q^2): N follows from U (quadratically) in 2D.
+
+(4) Counterexample to any 'U => N' using only RP, centre Fourier, Schwarz in t: SU(2) x decoupled Gaussian scalar of mass m
+  twists r_k unchanged exactly; Delta0_tot = Delta0_YM + Delta_phi,  Delta_phi = 8 log Z_n - log Z_2n (free lattice scalar) [D];  values [N]:
+  n= 6: mL=1: 6.40e+00, mL=2: 2.63e+00, mL=4: 5.23e-01, mL=6: 1.17e-01, mL=8: 2.92e-02, mL=10: 8.14e-03, mL=12: 2.50e-03
+  n=12: mL=1: 6.25e+00, mL=2: 2.50e+00, mL=4: 4.44e-01, mL=6: 8.11e-02, mL=8: 1.51e-02, mL=10: 2.89e-03, mL=12: 5.74e-04
+  (Delta_phi depends essentially on mL: N fails unless the extra neutral particle has mL ≳ 10; massless limit diverges via the zero mode)

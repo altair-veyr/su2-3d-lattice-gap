@@ -1,0 +1,13 @@
+[D] A <= 0.00200028 suffices; N implies A < 0.002005 (rational checks).
+[D] 2D Delta0 < 0.0012 at weighted U budget 0.0459 (rational check).
+[S] Independent string model at L sqrt(sigma) = 2.6 (double):
+    Delta0 = 0.000360597867796; margin = 11.092689
+    Cutoff 8 -> 16 shift: +2.45e-12
+    With 0++*: 0.000361988706637
+    With a second diagonal mode (illustrative): 0.000360771390623
+    Common glueball mass factor with 0++*: 0.75550844
+[N] Independent Gaussian scalar at bare mL = 6 (oscillator traces):
+    n = 6: Delta_phi = 0.116883087653
+    n = 12: Delta_phi = 0.0810578597666
+[N+S] Reported n=6 total error estimates / N threshold (ell = 9, 8, 7):
+    4.17, 5.58, 17.40

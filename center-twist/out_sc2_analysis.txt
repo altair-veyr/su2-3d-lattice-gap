@@ -1,0 +1,4 @@
+per (beta, torus, mode): F_v = -log(Z_k/Z_0) [Simpson], delta = 1 - Z_k/Z_0, stat errors from blocks; quad = |Simpson - trapezoid|
+ beta     torus     mode nst nλ      F_v        ±stat     quad      delta      ±      c_v    tau   sweeps    K/nst    delta_LO(SC)  u      ratio
+ 0.7500   2x 3x 2  1    3  9  6.98935e-03  1.4e-04  1.3e-04  6.96498e-03  1.4e-04  0.013  0.49  8.64e+06  0.060    6.76657e-03  0.1833  1.0293±0.0212
+ 1.0000   2x 3x 2  1    3  9  2.08868e-02  2.5e-04  1.6e-05  2.06701e-02  2.4e-04  0.037  0.50  8.64e+06  0.176    1.99709e-02  0.2402  1.0350±0.0121

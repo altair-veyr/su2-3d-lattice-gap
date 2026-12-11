@@ -1,0 +1,10 @@
+Rational certificates (upper envelope, exact rational tails, outward grid)
+delta on 2x4x2 at beta=8/25, p'=3: <= 0.0031982334; margin >= 0.0005017666
+delta on 4x4x2 at beta=23/50, p'=2: <= 0.0002561811; margin >= 0.0002138189
+Psi(0.418), 2->3, kappa=1, p'=1: <= 0.85188011; margin >= 0.14811989
+ell_1: <= 89.88627; margin >= 0.11373
+Existing logs [numerical]: Z2 40/40 (19/40 upper p'=1 below 1); MC 32/32 overlap at 3 sigma, 1 central value outside, upper below 1 on {'2': 2} (by n)
+Numerical ratios using LO string scale (statistical endpoint shifts, no bias bound)
+ell_m=6.99957: ell_sigma(2)=7.12515, ell_sigma(6)=11.37258, mixed=1.017942, both converted=0.626521, endpoint shifts [0.625645, 0.627408]
+ell_m=7.99956: ell_sigma(2)=8.03944, ell_sigma(6)=12.07455, mixed=1.004985, both converted=0.665817, endpoint shifts [0.662926, 0.668567]
+ell_m=8.99954: mixed LO extrapolation=1.035427, signal/stat=1.747

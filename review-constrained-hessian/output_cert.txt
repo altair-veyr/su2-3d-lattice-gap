@@ -1,0 +1,31 @@
+S(phi): 25 nonzero Fourier coefficients, range r = 2 blocks; sum ||S_n|| |n|_1^2 = 22.870701
+reconstruction error at a test point: 2.7e-15
+grid 96^3/2 cells, h=0.06545, remainder <= 0.01225; corner min 1.331905, corner max 12.001606  [170s]
+[C] spectrum of S(phi) in [1.319, 12.014] for every real phi  (observed on grids [N]: [4/3, 12])
+[D] spectrum of M(phi) in [2, 12] (intrablock Poincare' and ||d0||^2<=12); range 1 block
+
+Lemma bounds per twisted sector (3 colour components):  |Phi_k - Phi_0| <= 3*(1/2*E_S + E_M)
+ 'Taylor'   : E = 2 D rho^m*/(m*(1-rho)),  rho = 1-c/C          (form stated by the referee)
+ 'Chebyshev': E = 4 D q^m*/(m*(1-q)),      q = (sqrt C - sqrt c)/(sqrt C + sqrt c)
+ S: D=21 V/8, r=2, m*=ceil(L/4), rho<=0.8902, q<=0.5022;  M: D=7 V/8, r=1, m*=L/2, rho=0.8333, q<=0.4202
+ 'Cheb-[D]' : same with the proved constants S in [1.237, 16.0] (q<=0.5649) instead of the certified ones
+    L       Taylor    Chebyshev     Cheb-[D]
+    8    1.650e+04    2.116e+03    3.029e+03
+   16    4.988e+04    2.071e+03    3.783e+03
+   32    1.194e+05    5.248e+02    1.537e+03
+   64    1.836e+05    8.498e+00    6.375e+01
+   96    1.623e+05    7.741e-02    1.487e+00
+  128    1.138e+05    5.572e-04    2.741e-02
+  160    7.011e+04    3.525e-06    4.440e-04
+  192    3.982e+04    2.055e-08    6.628e-06
+  256    1.101e+04    5.988e-13    1.266e-09
+  384    5.995e+02    3.620e-22    3.292e-17
+  512    2.579e+01    1.729e-31    6.760e-25
+  640    9.751e-01    7.257e-41    1.220e-32
+Taylor bound never below 459/140000 for L <= 800
+Taylor bound never below 1e-6 for L <= 800
+smallest even L with Chebyshev bound < 459/140000 (and for all larger L checked up to 800): L = 118
+smallest even L with Cheb-[D] bound < 459/140000 (and for all larger L checked up to 800): L = 146
+smallest even L with Chebyshev bound < 1e-6 (and for all larger L checked up to 800): L = 166
+smallest even L with Cheb-[D] bound < 1e-6 (and for all larger L checked up to 800): L = 206
+elapsed=170.21 s maxRSS=264548 KiB

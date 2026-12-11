@@ -1,0 +1,18 @@
+per (beta, torus, mode): F_v = -log(Z_k/Z_0) [Simpson], delta = 1 - Z_k/Z_0, stat errors from blocks; quad = |Simpson - trapezoid|
+ beta     torus     mode nst nλ      F_v        ±stat     quad      delta      ±      c_v    tau   sweeps    K/nst
+ (2.4216, 4, 8, 4, 1): lambda grid not uniform/symmetric/odd, skipped
+ (2.6585, 4, 8, 4, 1): lambda grid not uniform/symmetric/odd, skipped
+ (2.96, 4, 8, 4, 1): lambda grid not uniform/symmetric/odd, skipped
+ (3.3579, 6, 6, 6, 1): lambda grid not uniform/symmetric/odd, skipped
+ 3.3579   6x12x 6  1   12 17  4.71672e-04  2.7e-04  3.4e-05  4.71561e-04  2.7e-04  1.371  0.56  1.13e+09  6.680
+ (3.7032, 6, 6, 6, 1): lambda grid not uniform/symmetric/odd, skipped
+ 3.7032   6x12x 6  1   12 17  5.74165e-03  2.7e-04  5.2e-05  5.72520e-03  2.7e-04  1.668  0.58  1.37e+09  8.509
+ (4.1442, 6, 6, 6, 1): lambda grid not uniform/symmetric/odd, skipped
+ 4.1442   6x12x 6  1   12 17  2.79157e-02  2.9e-04  1.3e-04  2.75296e-02  2.8e-04  2.051  0.63  1.72e+09  12.234
+ (4.7283, 6, 12, 6, 1): lambda grid not uniform/symmetric/odd, skipped
+
+telescope tori (t = n): D_S = sum_k delta_k, sufficient: D1, D2 <= 0.01497, D3 <= 0.0019 (and Delta0 <= 0.004) => Delta <= 1/20
+  n  beta    ℓ_m     D1 (n^3)           D2 (n,2n,n)        D3 (2n,2n,n)        U = flux upper bound   notes
+  6  3.3579  9.00         --                 --                 --                 --   
+  6  3.7032  8.00         --                 --                 --                 --   
+  6  4.1442  7.00         --                 --                 --                 --   

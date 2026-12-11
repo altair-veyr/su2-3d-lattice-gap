@@ -1,0 +1,33 @@
+Double precision, numerical [N]. Rounding noise of the sums ~1e-12 (fsum).
+
+Table A. Delta_L(chi) per colour component; chi has 1, 2 or 3 antiperiodic directions.
+  Sector sums: single twist m=e_i: 2*D1+D2 ; |m|=2: D1+D2+D3 ; |m|=3: 3*D2.
+  Last column: same difference for the UNCONSTRAINED scalar log det' (no blocking), chi=(0,0,1).
+  'QQ*': exact closed form of the constraint-Jacobian part of D1: -h^2*log((1+(-q)^h)/(1-(-q)^h)), q=3-2*sqrt(2), h=L/2 [D];
+  'rest': D1 - QQ* part (Hessian and Faddeev-Popov determinants).
+  L           D1           D2           D3 |       single        |m|=2        |m|=3 |  unconstr. |         QQ*        rest
+  4  -3.7716e-01  -7.3969e-01  -1.0898e+00 |  -1.4940e+00  -2.2067e+00  -2.2191e+00 |    -1.2784 | -2.3557e-01 -1.4160e-01
+  6  +1.1589e-01  +2.3161e-01  +3.4721e-01 |  +4.6340e-01  +6.9471e-01  +6.9482e-01 |    -2.1390 | +9.0912e-02 +2.4982e-02
+  8  -3.3804e-02  -6.7557e-02  -1.0126e-01 |  -1.3516e-01  -2.0262e-01  -2.0267e-01 |    -2.7274 | -2.7730e-02 -6.0738e-03
+ 10  +8.5079e-03  +1.7016e-02  +2.5523e-02 |  +3.4032e-02  +5.1047e-02  +5.1047e-02 |    -3.1788 | +7.4338e-03 +1.0741e-03
+ 12  -2.0238e-03  -4.0475e-03  -6.0711e-03 |  -8.0952e-03  -1.2142e-02  -1.2143e-02 |    -3.5460 | -1.8366e-03 -1.8720e-04
+ 14  +4.5707e-04  +9.1415e-04  +1.3712e-03 |  +1.8283e-03  +2.7424e-03  +2.7424e-03 |    -3.8558 | +4.2891e-04 +2.8162e-05
+ 16  -9.9770e-05  -1.9954e-04  -2.9931e-04 |  -3.9908e-04  -5.9862e-04  -5.9862e-04 |    -4.1238 | -9.6117e-05 -3.6533e-06
+ 20  -4.3979e-06  -8.7957e-06  -1.3194e-05 |  -1.7591e-05  -2.6387e-05  -2.6387e-05 |    -4.5711 | -4.4210e-06 +2.3092e-08
+ 24  -1.8021e-07  -3.6042e-07  -5.4063e-07 |  -7.2084e-07  -1.0813e-06  -1.0813e-06 |    -4.9364 | -1.8740e-07 +7.1919e-09
+ 28  -7.0140e-09  -1.4028e-08  -2.1042e-08 |  -2.8056e-08  -4.2084e-08  -4.2084e-08 |    -5.2450 | -7.5087e-09 +4.9470e-10
+ 32  -2.6557e-10  -5.2751e-10  -7.8944e-10 |  -1.0587e-09  -1.5825e-09  -1.5825e-09 |    -5.5123 | -2.8871e-10 +2.3135e-11
+
+Threshold of U per mode and torus: 459/140000 = 0.003279
+
+Table B. Decay rate: -log|D1(L2)/D1(L1)|/(L2-L1) per lattice site, and with the volume factor (L/2)^3 removed.
+  L 16->20: rate 0.7804/site ; after removing (L/2)^3: 0.9478/site
+  L 20->24: rate 0.7987/site ; after removing (L/2)^3: 0.9354/site
+  L 24->28: rate 0.8116/site ; after removing (L/2)^3: 0.9272/site
+
+Table C. Abelian torons: max over theta in a 5^3 grid of [0,pi]^3 of |Phi_L(theta)-Phi_L(0)| (one charged component).
+  L= 4: max |dPhi| = 1.0898e+00 at theta/pi = (1.0, 1.0, 1.0)
+  L= 8: max |dPhi| = 1.0126e-01 at theta/pi = (1.0, 1.0, 1.0)
+  L=12: max |dPhi| = 6.0711e-03 at theta/pi = (1.0, 1.0, 1.0)
+  L=16: max |dPhi| = 2.9931e-04 at theta/pi = (1.0, 1.0, 1.0)
+elapsed=1.90 s maxRSS=301388 KiB

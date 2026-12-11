@@ -1,0 +1,9 @@
+kappa_eff(6 -> 8): 3 fine points, 6 coarse points (C = 1)
+ interpolation pw:  l_fine   delta_fine ± err    kappa_eff
+     7.000   2.817e-02 ± 1.1e-03    0.998 -0.004 +0.004
+     8.000   6.783e-03 ± 9.9e-04    0.986 -0.011 +0.012
+     8.999   -9.891e-04 ± 9.4e-04    n/a (delta_fine < 2 sigma or no coarse curve)
+ interpolation sm:  l_fine   delta_fine ± err    kappa_eff
+     7.000   2.817e-02 ± 1.1e-03    0.998 -0.004 +0.004
+     8.000   6.783e-03 ± 9.9e-04    0.986 -0.011 +0.012
+     8.999   -9.891e-04 ± 9.4e-04    n/a (delta_fine < 2 sigma or no coarse curve)

@@ -1,0 +1,61 @@
+RCM — numerical estimates, no interval certification. Statistical errors assume independent block means and nodes.
+validation G2 beta=3.3579: half-Simpson=+4.13e-06, paired sigma=0.000196, Simpson-trap=3.45e-05, half-spline–PCHIP=5.51e-05
+validation G2 beta=3.7032: half-Simpson=-9.1e-05, paired sigma=0.0002, Simpson-trap=5.18e-05, half-spline–PCHIP=9.26e-06
+validation G2 beta=4.1442: half-Simpson=+2.28e-05, paired sigma=0.00021, Simpson-trap=0.000128, half-spline–PCHIP=0.00032
+validation 44 complete groups
+  z / half sigma: mean=-0.094, rms=0.507, max|z|=1.618
+  z / paired sigma: mean=-0.188, rms=1.006, max|z|=3.179
+  full spline-Simpson / Simpson sigma: mean=+0.038, rms=0.258, max|z|=0.798
+halving weights on positive nodes: [0.23231908 0.30461897 0.18044134 0.28262061]
+minimum rigorous lower bound on D from known G1=a and G2=b is D1>=3a, D2>=2b
+n=6 beta=3.3579 G1 half    delta=+0.0000746 stat=0.0003036 quad_proxy=0.0000306
+n=6 beta=3.3579 G1 spline  delta=-0.0002810 stat=0.0003542 quad_proxy=0.0003653
+n=6 beta=3.3579 G2 simpson delta=+0.0004716 stat=0.0002665 quad_proxy=0.0000345
+n=6 beta=3.3579 G2 half    delta=+0.0004757 stat=0.0003349 quad_proxy=0.0000551
+n=6 beta=3.3579 G2 spline  delta=+0.0005164 stat=0.0002782 quad_proxy=0.0000038
+n=6 beta=3.7032 G1 half    delta=+0.0028440 stat=0.0003411 quad_proxy=0.0000730
+n=6 beta=3.7032 G1 spline  delta=+0.0026190 stat=0.0003595 quad_proxy=0.0001122
+n=6 beta=3.7032 G2 simpson delta=+0.0057252 stat=0.0002712 quad_proxy=0.0000515
+n=6 beta=3.7032 G2 half    delta=+0.0056348 stat=0.0003335 quad_proxy=0.0000092
+n=6 beta=3.7032 G2 spline  delta=+0.0057672 stat=0.0002866 quad_proxy=0.0000052
+n=6 beta=4.1442 G1 half    delta=+0.0173666 stat=0.0003517 quad_proxy=0.0002061
+n=6 beta=4.1442 G1 spline  delta=+0.0177219 stat=0.0003406 quad_proxy=0.0001457
+n=6 beta=4.1442 G2 simpson delta=+0.0275296 stat=0.0002842 quad_proxy=0.0001244
+n=6 beta=4.1442 G2 half    delta=+0.0275518 stat=0.0003460 quad_proxy=0.0003112
+n=6 beta=4.1442 G2 spline  delta=+0.0274219 stat=0.0003002 quad_proxy=0.0000059
+central scenario G2 threshold=0.00710878
+n=2 spline : lm=25.7559 [25.6158,25.9138], l=11.3756 [11.3354,11.4209], l(converted)=11.3767, lm(linear)=25.7758, draws with last above threshold=7.2%
+n=2 simpson: lm=25.7768 [25.6290,25.9472], l=11.3816 [11.3392,11.4304], l(converted)=11.3826, lm(linear)=25.7949, draws with last above threshold=10.4%
+n=2 half   : lm=25.7650 [25.5617,26.0134], l=11.3782 [11.3199,11.4495], l(converted)=11.3793, lm(linear)=25.7833, draws with last above threshold=17.4%
+n=3 spline : lm=9.4848 [9.4287,9.5424], l=6.4381 [6.4094,6.4676], l(converted)=6.4406, lm(linear)=9.5804, draws with last above threshold=0.0%
+n=3 simpson: lm=9.4806 [9.4220,9.5429], l=6.4359 [6.4059,6.4678], l(converted)=6.4384, lm(linear)=9.5747, draws with last above threshold=0.0%
+n=3 half   : lm=9.4601 [9.3769,9.5470], l=6.4254 [6.3828,6.4699], l(converted)=6.4279, lm(linear)=9.5509, draws with last above threshold=0.0%
+n=4 spline : lm=8.0292 [7.9800,8.0804], l=6.0366 [6.0065,6.0680], l(converted)=6.0363, lm(linear)=8.0139, draws with last above threshold=72.2%
+n=4 half   : lm=8.0292 [7.9793,8.0816], l=6.0366 [6.0060,6.0687], l(converted)=6.0363, lm(linear)=8.0139, draws with last above threshold=72.2%
+n=6 spline : lm=7.8654 [7.8382,7.8930], l=6.3884 [6.3696,6.4074], l(converted)=6.3898, lm(linear)=7.9376, draws with last above threshold=0.0%
+n=6 simpson: lm=7.8617 [7.8357,7.8876], l=6.3858 [6.3679,6.4036], l(converted)=6.3873, lm(linear)=7.9361, draws with last above threshold=0.0%
+n=6 half   : lm=7.8531 [7.8220,7.8855], l=6.3799 [6.3584,6.4022], l(converted)=6.3814, lm(linear)=7.9323, draws with last above threshold=0.0%
+n=6 rho=[1.54734498 2.20203688], stat_sigma=[0.03422407 0.32144473]
+n=6 G1(spline)+G2(spline) budget envelope: W0=[0.19827002 0.03253103], adverse W=[0.30987628 0.05568351], lower W=[0.16226784 0.0272809 ], lm=7.8091 [7.7692,7.8498], l=6.3495 [6.3220,6.3776]
+n=6 G1(half)+G2(half) budget envelope: W0=[0.19564042 0.03406961], adverse W=[0.30778455 0.05668835], lower W=[0.16037112 0.02836748], lm=7.8290 [7.7904,7.8685], l=6.3633 [6.3367,6.3905]
+n=6 G1(spline)+G2(simpson) budget envelope: W0=[0.19848843 0.0324467 ], adverse W=[0.31054078 0.05542979], lower W=[0.16248625 0.02719657], lm=7.8080 [7.7683,7.8481], l=6.3488 [6.3214,6.3764]
+power shape n=[2 3 4 6] p=1.000: lm_infty=3.1223, weighted squared residual=6.98e+03 (stat-only weights, descriptive)
+power shape n=[2 3 4 6] p=2.000: lm_infty=5.8495, weighted squared residual=4.46e+03 (stat-only weights, descriptive)
+power shape n=[2 3 4 6] p=5.910: lm_infty=7.8190, weighted squared residual=3.9 (stat-only weights, descriptive)
+power shape n=[3 4 6] p=1.000: lm_infty=6.4051, weighted squared residual=119 (stat-only weights, descriptive)
+power shape n=[3 4 6] p=2.000: lm_infty=7.3049, weighted squared residual=78.3 (stat-only weights, descriptive)
+power shape n=[3 4 6] p=7.831: lm_infty=7.8583, weighted squared residual=1.53e-14 (stat-only weights, descriptive)
+string model aggregate W=0.0459 at lm=7.8582; 2.65/0.3351=7.9081
+neutral model roots (exact root solve within model, all glueball masses rescaled):
+  gf=0.809: lm_N=7.3310, Delta0(lm=8)=0.001642
+  gf=0.831: lm_N=7.1989, Delta0(lm=8)=0.001281
+  gf=0.965: lm_N=6.7907, Delta0(lm=8)=0.0003079
+  gf=1.000: lm_N=6.7477, Delta0(lm=8)=0.0002219
+  gf=1.015: lm_N=6.7333, Delta0(lm=8)=0.0001946
+  gf=1.084: lm_N=6.6887, Delta0(lm=8)=0.0001159
+planning costs, ignoring thermalization and scheduling:
+  n=8, lm=7.5: G1+G2=106.6 h-core (1e-3) or 26.7 (2e-3), G3+G4=53.3 (2e-3), full (G1+G2 at 1e-3)=160.0
+  n=8, lm=8: G1+G2=95.4 h-core (1e-3) or 23.8 (2e-3), G3+G4=47.7 (2e-3), full (G1+G2 at 1e-3)=143.1
+  n=8, lm=8.5: G1+G2=85.9 h-core (1e-3) or 21.5 (2e-3), G3+G4=43.0 (2e-3), full (G1+G2 at 1e-3)=128.9
+  n=12, lm=8: G1+G2=984.8 h-core (1e-3) or 246.2 (2e-3), G3+G4=492.4 (2e-3), full (G1+G2 at 1e-3)=1477.2
+linearized sigma(W) if all 4 single defects have sigma=0.002: 0.0174 near zero (independent errors)

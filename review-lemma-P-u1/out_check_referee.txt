@@ -1,0 +1,21 @@
+Exact rational arithmetic with explicit exponential tails.
+Villain U budget at size 20.74 <= 0.045804840
+Wilson U budget at size 22.20, beta*n >= 1 <= 0.045814393
+Wilson U budget at size 21.16, beta*n >= 2 <= 0.045887525
+Wilson U budget at size 20.86, beta*n >= 4 <= 0.045877622
+Wilson U budget at size 20.76, beta*n >= 16 <= 0.045891803
+Villain P C at size >= 2 <= 1.145058043
+Villain P C at size >= 4 <= 1.085680345
+Villain P C at size >= 8 <= 1.017049996
+Villain P C at size >= 14 <= 1.000908566
+Wilson P rho using a rational trial >= 0.4974433437
+Wilson P C at size >= 4, kappa <= 0.4974/n0 <= 1.608355331
+Wilson P C at size >= 8, kappa <= 0.4974/n0 <= 1.075584992
+Wilson P C at size >= 14, kappa <= 0.4974/n0 <= 1.003784668
+Villain P_UV C at size 14, V/(size*beta)^3=1, beta >= 11.1 <= 1.008579560
+Villain P_UV C at size 14, V/(size*beta)^3=4, beta >= 12.1 <= 1.008582164
+Villain P_UV C at size 26, V/(size*beta)^3=1, beta >= 12.4 <= 1.009553270
+Villain P_UV C at size 26, V/(size*beta)^3=4, beta >= 13.4 <= 1.009043754
+Z2 direct cycle sum, n=2, size=8, 1-p0 >= 0.708009691493
+Z2 direct cycle sum, n=2, size=8, 1-p0 <= 0.708009691494
+Z2 Peierls, n=4, size=8, nonzero twist deficit >= 0.998810753

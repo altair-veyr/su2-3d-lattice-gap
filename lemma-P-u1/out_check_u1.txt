@@ -1,0 +1,67 @@
+(A) Lemma U for U(1) 3D, uniform in the lattice spacing. tau = precisions of the two electric fluxes; l = n/beta = g^2 L
+  [D] Villain: 1/p0 <= theta(tau_x) theta(tau_y) for every n, beta.  Budget 8log+4log+2log <= 0.0459 for l >= 20.74
+      l=  8.0: bound on 1-p0: cube 6.943e-02, (n,2n,n) 2.140e-01;  budget 1.683e+00
+      l= 12.0: bound on 1-p0: cube 9.842e-03, (n,2n,n) 9.058e-02;  budget 4.787e-01
+      l= 16.0: bound on 1-p0: cube 1.341e-03, (n,2n,n) 3.534e-02;  budget 1.573e-01
+      l= 20.7: bound on 1-p0: cube 1.280e-04, (n,2n,n) 1.119e-02;  budget 4.628e-02
+      l= 26.0: bound on 1-p0: cube 9.041e-06, (n,2n,n) 2.998e-03;  budget 1.210e-02
+      l= 40.0: bound on 1-p0: cube 8.245e-09, (n,2n,n) 9.079e-05;  budget 3.633e-04
+  [D] Wilson, beta*n >=  1.0: Chernoff bound (complex twist); budget <= 0.0459 for l >= 22.20
+  [D] Wilson, beta*n >=  2.0: Chernoff bound (complex twist); budget <= 0.0459 for l >= 21.16
+  [D] Wilson, beta*n >=  4.0: Chernoff bound (complex twist); budget <= 0.0459 for l >= 20.86
+  [D] Wilson, beta*n >= 16.0: Chernoff bound (complex twist); budget <= 0.0459 for l >= 20.76
+  [D] Wilson/Villain, Jensen (real spread twist): 1 - Z_phi/Z_0 <= phi^2/(2 tau): only a power law (not used)
+
+(B) Lemma P, cube, from ANY coarse lattice n0 (no smallness assumption)
+  [D] Villain, kappa = 1/n0:  C(l1) = sup_{l>=l1} g(1+4q)/((1+g)4q), g = theta(l)^2-1, q = exp(-l/2)
+      l1 =  2: C <= 1.1451
+      l1 =  4: C <= 1.0857
+      l1 =  8: C <= 1.0171
+      l1 = 14: C <= 1.0010
+  [D | Amos] Wilson, beta*n >= b0 on the fine lattice, kappa = rho(b0)/n0, rho = b0*asinh(1/b0) - b0^2(sqrt(1+1/b0^2)-1):
+      b0 =  1.0: rho >= 0.4671;  C(l1=4,8,14) <= 1.7186, 1.0972, 1.0058
+      b0 =  2.0: rho >= 0.4902;  C(l1=4,8,14) <= 1.6323, 1.0802, 1.0042
+      b0 =  4.0: rho >= 0.4974;  C(l1=4,8,14) <= 1.6083, 1.0756, 1.0038
+      b0 = 16.0: rho >= 0.4998;  C(l1=4,8,14) <= 1.6005, 1.0741, 1.0037
+  [N] m_W(b) = -b log(I1/I0): sup on grid = 0.80675 at b = 1.029 (limit 1/2 as b -> inf); Amos bound I1/I0 >= b/(1+sqrt(1+b^2)) holds on grid: True
+      hence Wilson sheet cost n0^2*(-log(I1/I0)) <= 0.8067*n0^2/beta0 on the grid: kappa could be raised from 0.5/n0 to 0.620/n0 [N]
+
+(C) P_UV, Villain, kappa = 1: C = 1/(1-2eps), eps = (1+s)^V - 1 - V s, s = sum_{q!=0} exp(-pi^2 beta0 q^2/6), V = number of cubes
+  [D] l = 14.0, torus n0^3         : C <= 1.01 as soon as beta0 >= 11.1  (n0 >= 155)
+  [D] l = 14.0, torus (2n0,2n0,n0) : C <= 1.01 as soon as beta0 >= 12.1  (n0 >= 169)
+  [D] l = 26.0, torus n0^3         : C <= 1.01 as soon as beta0 >= 12.4  (n0 >= 322)
+  [D] l = 26.0, torus (2n0,2n0,n0) : C <= 1.01 as soon as beta0 >= 13.4  (n0 >= 347)
+
+(D) Exact check on small tori (dual integer heights, transfer matrix, heights truncated at |h| <= H; sum over w_t included)  [N]
+  (D1) Villain 2x2xLt: lower bound exp(-A/(2 beta)) <= R(1,0) <= exp(-tau/2) (Gaussian);  M = R/Gauss = monopole factor
+      Lt=2 beta=0.2: lower 4.5400e-05 <= R = 9.085756e-05 (H=5: 9.085756e-05) <= Gauss 6.7379e-03   M = 0.01348   ok=True
+      Lt=2 beta=0.5: lower 1.8316e-02 <= R = 4.477907e-02 (H=5: 4.477907e-02) <= Gauss 1.3534e-01   M = 0.33088   ok=True
+      Lt=2 beta=1.0: lower 1.3534e-01 <= R = 3.456182e-01 (H=5: 3.456182e-01) <= Gauss 3.6788e-01   M = 0.93949   ok=True
+      Lt=2 beta=2.0: lower 3.6788e-01 <= R = 6.064301e-01 (H=5: 6.064301e-01) <= Gauss 6.0653e-01   M = 0.99983   ok=True
+      Lt=2 beta=3.0: lower 5.1342e-01 <= R = 7.165309e-01 (H=5: 7.165303e-01) <= Gauss 7.1653e-01   M = 1.00000   ok=True
+      Lt=4 beta=0.2: lower 2.0612e-09 <= R = 4.129896e-09 (H=5: 4.129896e-09) <= Gauss 4.5400e-05   M = 0.00009   ok=True
+      Lt=4 beta=0.5: lower 3.3546e-04 <= R = 1.293926e-03 (H=5: 1.293926e-03) <= Gauss 1.8316e-02   M = 0.07065   ok=True
+      Lt=4 beta=1.0: lower 1.8316e-02 <= R = 1.147891e-01 (H=5: 1.147891e-01) <= Gauss 1.3534e-01   M = 0.84818   ok=True
+      Lt=4 beta=2.0: lower 1.3534e-01 <= R = 3.676768e-01 (H=5: 3.676768e-01) <= Gauss 3.6788e-01   M = 0.99945   ok=True
+      Lt=4 beta=3.0: lower 2.6360e-01 <= R = 5.134160e-01 (H=5: 5.134156e-01) <= Gauss 5.1342e-01   M = 1.00000   ok=True
+  (D2) Coulomb-gas check of M = <exp(2 pi i w.D/L)> (dipole moment of the monopole gas), torus 2^3, charges |q| <= 2
+      beta=0.5: M (Coulomb gas) = 0.33087759, M (heights TM) = 0.33087510;  [D] lower bound max(0, 1-2eps) = 0.000000
+      beta=1.0: M (Coulomb gas) = 0.93948779, M (heights TM) = 0.93948779;  [D] lower bound max(0, 1-2eps) = 0.000000
+      beta=2.0: M (Coulomb gas) = 0.99983420, M (heights TM) = 0.99983420;  [D] lower bound max(0, 1-2eps) = 0.638072
+  (D3) Wilson 2x2xLt: flux moment bound  sum_w p_w cosh(w psi) <= exp(beta V (cosh(psi/A)-1)),  and R(1,0) >= (I1/I0)^A
+      Lt=2 beta=0.5: psi=1: 1.0079 <= 1.1339; psi=2: 1.0406 <= 1.6661; psi=4: 1.4228 <= 8.7786; R(1,0) = 7.2518e-03 >= 3.4582e-03; 1-p0 = 2.8572e-02   ok=True
+      Lt=2 beta=1.0: psi=1: 1.1173 <= 1.2857; psi=2: 1.6581 <= 2.7760; psi=4: 15.3687 <= 77.0647; R(1,0) = 1.1271e-01 >= 3.9706e-02; 1-p0 = 3.4732e-01   ok=True
+      Lt=2 beta=2.0: psi=1: 1.5131 <= 1.6530; psi=2: 5.3136 <= 7.7061; psi=4: 525.2012 <= 5938.9650; R(1,0) = 5.2110e-01 >= 2.3706e-01; 1-p0 = 7.9833e-01   ok=True
+      Lt=4 beta=0.5: psi=1: 1.0000 <= 1.0646; psi=2: 1.0002 <= 1.2857; psi=4: 1.0015 <= 2.7760; R(1,0) = 2.7717e-05 >= 1.1959e-05; 1-p0 = 1.1087e-04   ok=True
+      Lt=4 beta=1.0: psi=1: 1.0106 <= 1.1333; psi=2: 1.0543 <= 1.6530; psi=4: 1.5322 <= 7.7061; R(1,0) = 9.7615e-03 >= 1.5766e-03; 1-p0 = 3.8346e-02   ok=True
+      Lt=4 beta=2.0: psi=1: 1.2142 <= 1.2844; psi=2: 2.2089 <= 2.7325; psi=4: 26.8940 <= 59.3844; R(1,0) = 2.6792e-01 >= 5.6198e-02; 1-p0 = 5.8444e-01   ok=True
+  (D4) Size loss from the coarse lattice, Villain: kappa_eff = (Gaussian cost tau/2)/(true cost -log R(1,0)) at coupling beta0 = n0/l0
+      n0 = 2 (cube 2^3; [D] range [1/2, 1]):  beta0=0.1 (l0=20.00): 0.5180;  beta0=0.2 (l0=10.00): 0.5373;  beta0=0.3 (l0= 6.67): 0.5597;  beta0=0.5 (l0= 4.00): 0.6439;  beta0=0.7 (l0= 2.86): 0.7885;  beta0=1.0 (l0= 2.00): 0.9412;  beta0=1.5 (l0= 1.33): 0.9954;  beta0=2.0 (l0= 1.00): 0.9997;  beta0=3.0 (l0= 0.67): 1.0000
+      n0 = 3 (cube 3^3, H = 1: valid only for small beta0; [D] range [1/3, 1]):  beta0=0.15 (l0=20.00): R=2.807e-13, kappa_eff=0.3460;  beta0=0.20 (l0=15.00): R=5.080e-10, kappa_eff=0.3505;  beta0=0.30 (l0=10.00): R=9.395e-07, kappa_eff=0.3603   (56 s)
+  (D5) Lemma P ratio, Villain: fine = continuum limit at fixed l (Gaussian, p0 = 1/theta(l)^2), coarse = 2^3 at size kappa*l (exact, |w| <= 3)
+      kappa = 0.50: delta_fine(l)/delta_coarse(kappa l) at l = (3.0, 6.0, 10.0, 14.0, 20.0, 26.0): 6.915e-01  4.314e-01  4.640e-01  4.943e-01  4.997e-01  5.000e-01
+      kappa = 0.60: delta_fine(l)/delta_coarse(kappa l) at l = (3.0, 6.0, 10.0, 14.0, 20.0, 26.0): 7.438e-01  7.204e-01  1.302e+00  2.018e+00  3.694e+00  6.732e+00
+      kappa = 0.75: delta_fine(l)/delta_coarse(kappa l) at l = (3.0, 6.0, 10.0, 14.0, 20.0, 26.0): 8.611e-01  1.800e+00  5.939e+00  1.651e+01  7.420e+01  3.326e+02
+      kappa = 1.00: delta_fine(l)/delta_coarse(kappa l) at l = (3.0, 6.0, 10.0, 14.0, 20.0, 26.0): 1.310e+00  8.525e+00  7.270e+01  5.468e+02  1.101e+04  2.212e+05
+
+total time 123 s

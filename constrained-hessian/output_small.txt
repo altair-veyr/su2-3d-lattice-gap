@@ -1,0 +1,57 @@
+Double precision (numerical [N]). One adjoint colour component with Z2 holonomy character chi.
+Phi = log of Gaussian fluctuation factor (up to sector-independent constants).
+Bloch sanity at phi=[ 0.3  1.1 -2. ]: |Q B|max=4.4e-16; Gm eig range [1.000000,7.910673]; det(QQ*)/det(Gm)=64.0000000000 (expected 4^3=64)
+
+=== torus 4^3 -> 2^3 ; V=64, expected rank per component 2(V-V')=112 ===
+chi=(0, 0, 0) harmonic=3 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[2.00000,12.00000] M=[2.00000,12.00000] axial=[0.22453,10.98584]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.00000 (proved >= 2); K on ker Q in [2.00000,12.00000] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=+0.000000000000e+00  dense-axial=+0.000000000000e+00  Bloch=+0.000000000000e+00
+chi=(0, 0, 1) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[2.58579,11.41421] M=[2.58579,11.41421] axial=[0.24676,10.55790]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.58579 (proved >= 2); K on ker Q in [2.58579,11.41421] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.771645733659e-01  dense-axial=-3.771645733659e-01  Bloch=-3.771645733660e-01
+chi=(0, 1, 0) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[2.58579,11.41421] M=[2.58579,11.41421] axial=[0.23732,10.49676]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.58579 (proved >= 2); K on ker Q in [2.58579,11.41421] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.771645733659e-01  dense-axial=-3.771645733659e-01  Bloch=-3.771645733660e-01
+chi=(0, 1, 1) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[3.17157,10.82843] M=[3.17157,10.82843] axial=[0.27007,10.03850]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 3.17157 (proved >= 2); K on ker Q in [3.17157,10.82843] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-7.396909321902e-01  dense-axial=-7.396909321902e-01  Bloch=-7.396909321902e-01
+chi=(1, 0, 0) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[2.58579,11.41421] M=[2.58579,11.41421] axial=[0.23731,10.44953]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.58579 (proved >= 2); K on ker Q in [2.58579,11.41421] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.771645733659e-01  dense-axial=-3.771645733660e-01  Bloch=-3.771645733660e-01
+chi=(1, 0, 1) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[3.17157,10.82843] M=[3.17157,10.82843] axial=[0.26427,10.00059]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 3.17157 (proved >= 2); K on ker Q in [3.17157,10.82843] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-7.396909321902e-01  dense-axial=-7.396909321902e-01  Bloch=-7.396909321902e-01
+chi=(1, 1, 0) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[3.17157,10.82843] M=[3.17157,10.82843] axial=[0.25044,9.96009]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 3.17157 (proved >= 2); K on ker Q in [3.17157,10.82843] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-7.396909321902e-01  dense-axial=-7.396909321901e-01  Bloch=-7.396909321903e-01
+chi=(1, 1, 1) harmonic=0 rankQ=24 gauge-zero=56 rank=112 dimAx=112 | spec H'=[3.80510,10.23826] M=[3.59595,10.22168] axial=[0.28548,9.47154]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 3.80510 (proved >= 2); K on ker Q in [3.59595,10.23826] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-1.089813846647e+00  dense-axial=-1.089813846647e+00  Bloch=-1.089813846647e+00
+[0.1s]
+
+=== torus 8^3 -> 4^3 ; V=512, expected rank per component 2(V-V')=896 ===
+chi=(0, 0, 0) harmonic=3 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.00000,12.00000] M=[2.00000,12.00000] axial=[0.22453,10.98584]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.00000 (proved >= 2); K on ker Q in [2.00000,12.00000] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=+0.000000000000e+00  dense-axial=+0.000000000000e+00  Bloch=+0.000000000000e+00
+chi=(0, 0, 1) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.15224,11.84776] M=[2.15224,11.84776] axial=[0.23085,10.86852]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.15224 (proved >= 2); K on ker Q in [2.15224,11.84776] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.380350966233e-02  dense-axial=-3.380350966245e-02  Bloch=-3.380350966154e-02
+chi=(0, 1, 0) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.15224,11.84776] M=[2.15224,11.84776] axial=[0.22842,10.85376]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.15224 (proved >= 2); K on ker Q in [2.15224,11.84776] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.380350966211e-02  dense-axial=-3.380350966256e-02  Bloch=-3.380350966165e-02
+chi=(0, 1, 1) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.30448,11.69552] M=[2.30448,11.69552] axial=[0.23442,10.73630]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.30448 (proved >= 2); K on ker Q in [2.30448,11.69552] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-6.755654928270e-02  dense-axial=-6.755654928281e-02  Bloch=-6.755654928179e-02
+chi=(1, 0, 0) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.15224,11.84776] M=[2.15224,11.84776] axial=[0.22799,10.84271]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.15224 (proved >= 2); K on ker Q in [2.15224,11.84776] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-3.380350966188e-02  dense-axial=-3.380350966233e-02  Bloch=-3.380350966120e-02
+chi=(1, 0, 1) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.30448,11.69552] M=[2.30448,11.69552] axial=[0.23462,10.72374]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.30448 (proved >= 2); K on ker Q in [2.30448,11.69552] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-6.755654928236e-02  dense-axial=-6.755654928281e-02  Bloch=-6.755654928156e-02
+chi=(1, 1, 0) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.30448,11.69552] M=[2.30448,11.69552] axial=[0.23193,10.71122]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.30448 (proved >= 2); K on ker Q in [2.30448,11.69552] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-6.755654928213e-02  dense-axial=-6.755654928304e-02  Bloch=-6.755654928156e-02
+chi=(1, 1, 1) harmonic=0 rankQ=192 gauge-zero=448 rank=896 dimAx=896 | spec H'=[2.59042,11.54325] M=[2.58381,11.54270] axial=[0.23838,10.59307]
+      Weitzenbock |d*d+dd*-Lap|max=0.0e+00; Hodge Laplacian on ker Q >= 2.59042 (proved >= 2); K on ker Q in [2.58381,11.54325] (proved >= 8*sqrt(3)-12 = 1.85641)
+      dPhi(chi)-dPhi(0): dense-Landau=-1.012602907045e-01  dense-axial=-1.012602907048e-01  Bloch=-1.012602907047e-01
+[15.1s]

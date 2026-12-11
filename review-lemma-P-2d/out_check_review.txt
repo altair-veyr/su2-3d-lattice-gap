@@ -1,0 +1,23 @@
+[D] F1 on [1,16]: 1752 covering intervals. Global 1.69912 < sup m <= 1.6992.
+[D] F2 on [1.6,1.8]: 7 covering intervals, m >= 1.60. b*ell_lo at b=1.8 > 1.5009.
+[D] F3: four derivative lower bounds: 0.302, 0.127, 0.041, 0.013
+[D] 0.88276 < kappa_* < 0.88282, and 0.89 exceeds kappa_*.
+[D] kappa=3/4, x1=1, rounded C upper bounds at A0=1,4,16: 1.537 1.394 1.383
+[D] kappa=3/4, x1=2, rounded C upper bounds at A0=1,4,16: 1.252 1.122 1.109
+[D] kappa=3/4, x1=3, rounded C upper bounds at A0=1,4,16: 1.163 1.048 1.036
+[D] kappa=3/4, x1=4, rounded C upper bounds at A0=1,4,16: 1.120 1.021 1.012
+[D] kappa=3/4, x1=6, rounded C upper bounds at A0=1,4,16: 1.078 1.006 1.002
+[D] kappa=22/25, x1=1, rounded C upper bounds at A0=1,4,16: 1.461 1.314 1.303
+[D] kappa=22/25, x1=2, rounded C upper bounds at A0=1,4,16: 1.214 1.086 1.074
+[D] kappa=22/25, x1=3, rounded C upper bounds at A0=1,4,16: 1.138 1.031 1.020
+[D] kappa=22/25, x1=4, rounded C upper bounds at A0=1,4,16: 1.102 1.013 1.006
+[D] kappa=22/25, x1=6, rounded C upper bounds at A0=1,4,16: 1.067 1.004 1.001
+[N] m grid peak 1.699123557 at b=2.73750, kappa estimate 0.88280808
+[N] kappa=1, c0 grid peak 0.08672560 at b=1.99310
+[N] kappa=0.89, b_coarse=2.74, A0=32: continuum ratio 1.173924
+[N] kappa=0.89, b_coarse=2.74, A0=128: continuum ratio 1.89915
+[N] kappa=0.89, b_coarse=2.74, A0=512: continuum ratio 13.0088
+[N] kappa=0.89, b_coarse=2.74, A0=2048: continuum ratio 28638.43
+[N] kappa=0.75: 98496 ratios, max=0.996895029 (A0=1, A/A0=inf, x=0.003), max log-ratio change (128 vs 192 terms)=1.60e-10
+[N] kappa=0.88: 98496 ratios, max=0.998564907 (A0=1, A/A0=inf, x=0.003), max log-ratio change (128 vs 192 terms)=7.18e-12
+ALL CHECKS PASSED

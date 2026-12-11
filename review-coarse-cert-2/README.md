@@ -1,0 +1,35 @@
+# RCC2 · Referee GPT delle sezioni 3–4
+
+**Verdetto — corretto con correzioni.** [Certificato con ipotesi, rivisto da GPT] A $n=2$ valgono entrambe le disuguaglianze puntuali $W\le0,0459$ e $\Delta^0\le0,004$ ai primi due β. I valori 32, 28, 24 sono etichette calibrate $\ell_m$, con $\ell=8/\beta\simeq13{,}05,\ 12{,}00,\ 10{,}87$ nella scala del lemma. A β = 0,7359 il bilancio U fallisce e N resta indecisa. Uniformità, Lemma P e confronto neutro fine/grosso restano aperti. [Sezioni 3–4](../coarse-cert/README.md#sezione-3-10-dic-2026-terzo-compito--bilancio-dei-twist-w-per-n--2-pezzi-certificati-e-pezzi-mancanti) · [Enunciati ed errata](../nucleus-twist/README.md#1-lenunciato-minimo) · [Scale](../coverage-map/README.md#L28)
+
+| β | W ricombinato [certificato con ipotesi] | Δ⁰ maggiorante [certificato con ipotesi] |
+|---|---|---|
+| 0,6129 | [0,025054502; 0,025091897] | 6,64·10⁻⁴ dagli archivi |
+| 0,6667 | [0,034781390; 0,034867836] | 1,631·10⁻³ dagli archivi, 1,313·10⁻³ col cubo ricalcolato |
+| 0,7359 | [0,051041266; 0,051281120] | 5,109·10⁻³ dagli archivi |
+
+**Bilancio [dimostrato].** I tori 2×2×2, 2×4×2, 4×4×2 pesano 8/4/2. Si mediano $Z_0,Z_1,Z_2,Z_3$ rispetto all’ultimo asse, incluso il twist doppio. Affettando lungo $y$ sul cubo e sul 2×4×2, il modo 1 è magnetico e il 2 è elettrico (pile 4/2 sul 2×4×2). Sul 4×4×2 si affetta lungo $x$, con fetta $y,t=4×2$, e i ruoli si scambiano. Il segno elettrico è $(-1)^{e\gg1}$. Ponendo $X=S_0+S_1$, $Y=S_2+S_3$ e usando gli apici per la fetta con una faccia ribaltata, $p_0=(X+X')/[2(X+Y)]$. Sui due tori a base quadrata lo scambio $x↔y$ dà $Z_1=Z_2$, dunque $X'+Y'=X-Y$. Gli intervalli calcolati per i due modi si sovrappongono e hanno estremi distinti. [Convenzioni](../center-twist/README.md#L27) · [Combinatore](../coarse-cert/t4comb3.py) · [Audit](audit.txt)
+
+**Tracce [dimostrato].** Per $\Delta^0$ i pesi sono 4/2/1. Le coppie $(\widehat Z(2),\widehat Z(4))$ sono rispettivamente $S_0(A222),S_0(B242)$, $S_0(F42m2),S_0(C442)$ e $(X+X')/2$ da C442, minorante P da E44. Il Rényi-2 dà $d^0\ge0$. Per C442 la norma alla quarta è $(\sup w_N)^{32}$. Per F42 il blocco P×P è valutato a intervalli, Parseval con $W_N^2$ limita $2PQ$ (≤ 7,626·10⁻¹⁰ a β = 0,6129) e Cauchy–Schwarz limita QQ con $\|W_N\|^2\operatorname{Tr}D_Q^2$. `fix_tail.py` prolunga l’enumerazione pari e il combinatore aggiunge Chernoff. [Lemma N](../lemma-N/README.md#L29) · [Blocchi](../coarse-cert/t4m2.py) · [Coda](../coarse-cert/fix_tail.py)
+
+**Correzioni e ipotesi.** Il vecchio difetto è corretto da $\gamma_n b^2+2br+r^2$ in razionali. Restano binary64, `sqrt`/`fsum`, DGEMM con errore componente per componente $\gamma_n|B_0||B_0|$ senza Strassen, formule di `amplitudes.py` e coda Chernoff con $r_j\le r_1^j$ e molteplicità ≤ $\prod_l(j_l+1)$. In C442 usare gli η archiviati, tutti ≤ 3,238·10⁻⁶, al posto di 10⁻⁷. Gli estremi grezzi di W a 0,6129 richiedono [0,024915; 0,025635] a sei decimali. Il valore archiviato di Δ⁰ a 0,6667 richiede 1,631·10⁻³. La tabella usa i logaritmi racchiusi razionalmente e la dipendenza del rapporto. [Referee RCC](../review-coarse-cert/README.md) · [Perturbazione](../coarse-cert/t4gen.py) · [Ampiezze](../seed-reimpl/amplitudes.py)
+
+Il ricalcolo Hilbert–Schmidt del cubo, con la stessa libreria di ampiezze, racchiude $S_0$ a β = 0,6129 in [1,001425456531; 1,001425485153] e δ₁ = δ₂ in [0,002092759194; 0,002092762864] [certificato con ipotesi]. I blocchi grandi provengono dagli archivi. [Riproduzione](reproduce.sh) · [Cubo 0,6129](cube_b6129.txt) · [Cubo 0,6667](cube_b6667.txt)
+
+## English version
+
+**Verdict — correct with corrections.** [Certified with hypotheses, reviewed by GPT] At $n=2$, both pointwise inequalities $W\le0.0459$ and $\Delta^0\le0.004$ hold at the first two β values. The labels 32, 28, 24 use the calibrated scale $\ell_m$, with $\ell=8/\beta\simeq13.05,12.00,10.87$ on the lemma’s scale. At β = 0.7359 the U budget fails and N remains undecided. Uniformity, Lemma P, and the fine/coarse neutral comparison remain open. [Sections 3–4](../coarse-cert/README.md#section-3-english--twist-balance-w-for-n--2-certified-pieces-and-missing-pieces) · [Statements and errata](../nucleus-twist/README.md#1-the-minimal-statement) · [Scales](../coverage-map/README.md#L28)
+
+| β | Recombined W [certified with hypotheses] | Δ⁰ upper bound [certified with hypotheses] |
+|---|---|---|
+| 0.6129 | [0.025054502, 0.025091897] | 6.64·10⁻⁴ from archives |
+| 0.6667 | [0.034781390, 0.034867836] | 1.631·10⁻³ from archives, 1.313·10⁻³ with recomputed cube |
+| 0.7359 | [0.051041266, 0.051281120] | 5.109·10⁻³ from archives |
+
+**Twist balance [proved].** The tori 2×2×2, 2×4×2, 4×4×2 carry weights 8/4/2. The average over $Z_0,Z_1,Z_2,Z_3$ relative to the last axis includes the double twist. Slicing along $y$ on the cube and 2×4×2, mode 1 is magnetic and mode 2 is electric (stacks of 4/2 on 2×4×2). Slicing 4×4×2 along $x$ gives a $y,t=4×2$ slice and swaps the roles. The electric sign is $(-1)^{e\gg1}$. With $X=S_0+S_1$, $Y=S_2+S_3$ and primes for a slice with one flipped face, $p_0=(X+X')/[2(X+Y)]$. On the two square-base tori, exchanging $x↔y$ gives $Z_1=Z_2$, so $X'+Y'=X-Y$. The computed intervals for the two modes overlap and have distinct endpoints. [Conventions](../center-twist/README.md#L27) · [Combiner](../coarse-cert/t4comb3.py) · [Audit](audit.txt)
+
+**Traces [proved].** The weights for $\Delta^0$ are 4/2/1. The pairs $(\widehat Z(2),\widehat Z(4))$ are $S_0(A222),S_0(B242)$, $S_0(F42m2),S_0(C442)$, and $(X+X')/2$ from C442 with the P-block lower bound from E44. Rényi-2 gives $d^0\ge0$. For C442 the fourth power of the norm is $(\sup w_N)^{32}$. For F42 the P×P block is evaluated with intervals, Parseval with $W_N^2$ bounds $2PQ$ (≤ 7.626·10⁻¹⁰ at β = 0.6129), and Cauchy–Schwarz bounds QQ by $\|W_N\|^2\operatorname{Tr}D_Q^2$. `fix_tail.py` extends the even-energy enumeration and the combiner adds Chernoff. [Lemma N](../lemma-N/README.md#L29) · [Blocks](../coarse-cert/t4m2.py) · [Tail](../coarse-cert/fix_tail.py)
+
+**Corrections and hypotheses.** The previous defect is fixed by the rational expression $\gamma_n b^2+2br+r^2$. The hypotheses cover binary64, `sqrt`/`fsum`, the componentwise DGEMM error $\gamma_n|B_0||B_0|$ without Strassen, the `amplitudes.py` formulae, and the Chernoff tail using $r_j\le r_1^j$ and multiplicity ≤ $\prod_l(j_l+1)$. For C442 use the archived η values, all ≤ 3.238·10⁻⁶, in place of 10⁻⁷. The raw W endpoints at 0.6129 require [0.024915, 0.025635] at six decimal places. The archived Δ⁰ at 0.6667 requires 1.631·10⁻³. The table uses rational logarithm enclosures and the dependence in the ratio. [RCC referee](../review-coarse-cert/README.md) · [Perturbation](../coarse-cert/t4gen.py) · [Amplitudes](../seed-reimpl/amplitudes.py)
+
+The Hilbert–Schmidt recomputation of the cube uses the same amplitude library. At β = 0.6129 it encloses $S_0$ in [1.001425456531, 1.001425485153] and δ₁ = δ₂ in [0.002092759194, 0.002092762864] [certified with hypotheses]. The large blocks come from the archives. [Reproduction](reproduce.sh) · [Cube 0.6129](cube_b6129.txt) · [Cube 0.6667](cube_b6667.txt)

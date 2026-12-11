@@ -1,0 +1,31 @@
+Certified coarse side u_{2^3}(alpha c^U(beta)) [cert]:
+  beta= 3/2 alpha=    1 EP=8 E1=8 EL=24: u in [0.002298079, 0.002298079]   (slice22_coarse_1.5.json)
+  beta= 3/2 alpha=  1/3 EP=8 E1=8 EL=24: u in [0.000027806, 0.000027806]   (slice22_coarse_1.5_a1_3.json)
+  beta=   2 alpha=    1 EP=8 E1=8 EL=24: u in [0.014791082, 0.014791465]   (slice22_coarse_2.json)
+  beta=   3 alpha=    1 EP=8 E1=8 EL=24: u in [0.092773646, 0.318155367]   (slice22_coarse_3.json)
+  beta=   3 alpha=    1 EP=8 E1=12 EL=32: u in [0.119541110, 0.121152579]   (slice22_coarse_3_E12.json)
+  beta= 5/2 alpha=    1 EP=8 E1=8 EL=24: u in [0.051179750, 0.051569765]   (slice22_coarse_5_2.json)
+  beta= 7/4 alpha=    1 EP=8 E1=8 EL=24: u in [0.006493629, 0.006493637]   (slice22_coarse_7_4.json)
+  beta= 7/4 alpha=  1/2 EP=8 E1=8 EL=24: u in [0.000385438, 0.000385438]   (slice22_coarse_7_4_a1_2.json)
+Certified Wilson 2^3 (feasibility illustration) [cert]:
+  beta= 3/2: u in [0.035436972, 0.035867693]
+  beta=   2: u in [0.072090922, 0.413477813]
+  beta=   3: u in [0.000000300, 0.999999329]
+Certified fine side u^W_{4^3}(beta) <= Q0^4/mu0^4 [cert]:
+  beta= 3/2: u <= 1.860260e-05
+  beta= 7/4: u <= 2.209626e-04
+Monte Carlo (thermodynamic integration) [N]:
+  coarse L=    2 beta=3.0: lnR = -0.27549 +- 0.00164, u = 0.12040 +- 0.00062  (nodes 24, 300000 sweeps/node)
+  wilson L=2x2x4 beta=3.0: lnR = -1.46791 +- 0.00157, u = 0.38480 +- 0.00018  (nodes 16, 1000000 sweeps/node)
+  wilson L=    4 beta=3.0: lnR = -0.01942 +- 0.00108, u = 0.00961 +- 0.00053  (nodes 16, 2000000 sweeps/node)
+  coarse L=    2 beta=4.0: lnR = -0.83464 +- 0.00348, u = 0.28299 +- 0.00075  (nodes 16, 200000 sweeps/node)
+  coarse L=    2 beta=5.0: lnR = -1.39145 +- 0.00494, u = 0.37564 +- 0.00061  (nodes 16, 200000 sweeps/node)
+  coarse L=    2 beta=6.0: lnR = -1.83267 +- 0.00633, u = 0.42001 +- 0.00051  (nodes 16, 200000 sweeps/node)
+  wilson L=    4 beta=4.0: lnR = -0.29843 +- 0.00224, u = 0.12901 +- 0.00083  (nodes 16, 800000 sweeps/node)
+  wilson L=    4 beta=2.0: lnR = -0.00018 +- 0.00149, u = 0.00009 +- 0.00075  (nodes 16, 500000 sweeps/node)
+  wilson L=    4 beta=2.5: lnR = 0.00015 +- 0.00155, u = -0.00008 +- 0.00078  (nodes 16, 800000 sweeps/node)
+  wilson L=    4 beta=5.0: lnR = -0.79160 +- 0.00376, u = 0.27344 +- 0.00085  (nodes 16, 400000 sweeps/node)
+  wilson L=    4 beta=6.0: lnR = -1.22965 +- 0.00470, u = 0.35380 +- 0.00069  (nodes 16, 400000 sweeps/node)
+  coarse L=    2 beta=6.0: lnR = -1.83518 +- 0.00650, u = 0.42021 +- 0.00052  (nodes 32, 100000 sweeps/node)
+  wilson L=    4 beta=5.0: lnR = -0.78103 +- 0.00394, u = 0.27103 +- 0.00090  (nodes 32, 200000 sweeps/node)
+  defect D = 4 log Z_224 - log Z_444 at beta=3.0: 3.2673 +- 0.0265

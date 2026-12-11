@@ -18,3 +18,5 @@ Prepared 9 Dec 2026 from the private repository at commit shown in `SOURCE_COMMI
 - [x] The name of the computing workstation was replaced by "workstation" everywhere (35 files; one file renamed to
       `su2-tail/L4/upstream-workstation.sha256`); the paper PDF was rebuilt; the old referee build `review-paper-final/paper.pdf` was removed.
       Manifests in this public copy regenerated accordingly.
+
+- [x] 11 Dec 2026: added the studies on the core of the continuum problem (`nucleus-state/` and 30 folders with their referee reports). Privacy pass on the added files: local paths and the workstation name redacted in 28 files (job lists and scripts now use project-relative paths), 56 links to non-public folders or third-party manuscripts turned into plain text, compiled binaries and raw Monte Carlo data omitted. These files therefore differ from the private copies.

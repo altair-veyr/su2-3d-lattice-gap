@@ -1,0 +1,39 @@
+Independent count of odd closed plaquette sets (sizes 1–4): [0, 0, 0, 4]
+Conditional on the interval-library and componentwise DGEMM hypotheses.
+b0.2_EP6 (EL=14): delta [0.000049583, 0.000049759]; published covers re-enclosure; cancellation 5/8
+  normalized Z0 [1.000025827143, 1.000025914612]; Zk [0.999976155080, 0.999976242545]
+  8r1^4 [0.000049668326, 0.000049668327] inside; below RLP3 bound 0.0031982334
+b0.3_EP6 (EL=14): delta [0.000247870, 0.000250994]; published covers re-enclosure; cancellation 3/8
+  normalized Z0 [1.000135897841, 1.000137460011]; Zk [0.999886432038, 0.999887993896]
+  8r1^4 [0.000249370421, 0.000249370422] inside; below RLP3 bound 0.0031982334
+b6129_10000_EP8 (EL=14): delta [0.004150407, 0.004174459]; published covers re-enclosure; cancellation 4/8
+  normalized Z0 [1.002850536591, 1.002862642049]; Zk [0.998676233407, 0.998688298538]
+  MC centre outside; distance <= 0.315 sigma; quad 9.0e-06
+b6667_10000_EP8 (EL=14): delta [0.005745318, 0.005798698]; published covers re-enclosure; cancellation 5/8
+  normalized Z0 [1.004144683910, 1.004171624608]; Zk [0.998348736923, 0.998375553146]
+  MC centre inside; distance <= 0.000 sigma; quad 1.4e-05
+b7359_10000_EP8 (EL=14): delta [0.008387427, 0.008524567]; published covers re-enclosure; cancellation 4/8
+  normalized Z0 [1.006465803060, 1.006535347427]; Zk [0.997955070120, 0.998024143634]
+  MC centre inside; distance <= 0.000 sigma; quad 7.9e-07
+b8287_10000_EP8 (EL=14): delta [0.013128625, 0.013559611]; published covers re-enclosure; cancellation 1/8
+  normalized Z0 [1.011125857121, 1.011346421420]; Zk [0.997632958023, 0.997851164567]
+  MC centre inside; distance <= 0.000 sigma; quad 1.2e-06
+b9614_10000_EP8 (EL=14): delta [0.022565999, 0.024394091]; published covers re-enclosure; cancellation 3/8
+  normalized Z0 [1.022209857004, 1.023164841570]; Zk [0.998205666278, 0.999142669490]
+  MC centre inside; distance <= 0.000 sigma; quad 4.3e-05
+b1.1709_EP10 (EL=16): delta [0.048582211, 0.049718265]; published covers re-enclosure; cancellation 7/8
+  normalized Z0 [1.056838564726, 1.057466912965]; Zk [1.004891493639, 1.005495010184]
+  MC centre inside; distance <= 0.000 sigma; quad 1.3e-04
+b1.3315_EP10 (EL=16): delta [0.076270921, 0.081349060]; published covers re-enclosure; cancellation 2/8
+  normalized Z0 [1.106540442465, 1.109569504463]; Zk [1.019307068818, 1.022143583538]
+  MC centre inside; distance <= 0.000 sigma; quad 9.9e-05
+b1.4360_EP10 (EL=16): delta [0.097007535, 0.109973206]; published covers re-enclosure; cancellation 5/8
+  normalized Z0 [1.155312787339, 1.163605572685]; Zk [1.035640137805, 1.043238741662]
+  MC centre inside; distance <= 0.000 sigma; quad 2.5e-04
+b1.5644_EP10 (EL=16): delta [0.119966283, 0.159706239]; published covers re-enclosure; cancellation 6/8
+  normalized Z0 [1.240335602026, 1.268883986770]; Zk [1.066235298074, 1.091537149969]
+  MC centre inside; distance <= 0.000 sigma; quad 1.7e-03
+Fresh run:
+b7359_10000_EP8 (EL=14): delta [0.008387427, 0.008524567]; published covers re-enclosure; cancellation 4/8
+  normalized Z0 [1.006465803060, 1.006535347427]; Zk [0.997955070120, 0.998024143634]
+  MC centre inside; distance <= 0.000 sigma; quad 7.9e-07

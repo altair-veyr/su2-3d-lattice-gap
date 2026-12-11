@@ -1,0 +1,8 @@
+Exact integer/rational checks; torus 3^3
+labels=(0, 0, 0): negative plaquettes=[]; signed action=0
+labels=(1, 2, 0): negative plaquettes=[((2, 2, 0), (0, 1)), ((2, 2, 1), (0, 1)), ((2, 2, 2), (0, 1))]; signed action=0
+labels=(1, 1, 2): negative plaquettes=[((0, 2, 2), (1, 2)), ((1, 2, 2), (1, 2)), ((2, 0, 2), (0, 2)), ((2, 1, 2), (0, 2)), ((2, 2, 2), (0, 2)), ((2, 2, 2), (1, 2))]; signed action=0
+Tr A^m, m=0..3: plain=[81, 0, 486, 486]; twisted=[81, 0, 486, 54]
+mode threshold = 459/140000
+positive commuting transfer example: q(1)=9/35, q(2)=81/245
+purity prefactor=5; corrected bound is saturated

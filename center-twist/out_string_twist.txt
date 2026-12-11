@@ -1,0 +1,43 @@
+(1) Decomposition Delta = Delta0 + flux part (model, units sqrt(sigma)); 'check' = fixed-box/string_model.delta
+  L√σ   ℓ=g²L   Delta      check      Delta0     flux part  flux share  upper bound Delta0+14-weighted 2log(1+R(t))
+  2.00   5.97  7.654e-01  7.654e-01  3.253e-03  7.622e-01  0.9957      7.762e-01
+  2.20   6.57  3.434e-01  3.434e-01  1.367e-03  3.421e-01  0.9960      3.454e-01
+  2.30   6.86  2.231e-01  2.231e-01  8.854e-04  2.222e-01  0.9960      2.239e-01
+  2.40   7.16  1.421e-01  1.421e-01  5.728e-04  1.415e-01  0.9960      1.424e-01
+  2.50   7.46  8.879e-02  8.879e-02  3.702e-04  8.842e-02  0.9958      8.892e-02
+  2.60   7.76  5.445e-02  5.445e-02  2.390e-04  5.421e-02  0.9956      5.449e-02
+  2.62   7.82  4.926e-02  4.926e-02  2.190e-04  4.904e-02  0.9956      4.930e-02
+  2.70   8.06  3.276e-02  3.276e-02  1.542e-04  3.260e-02  0.9953      3.277e-02
+  2.80   8.36  1.934e-02  1.934e-02  9.936e-05  1.924e-02  0.9949      1.935e-02
+  3.00   8.95  6.368e-03  6.368e-03  4.116e-05  6.327e-03  0.9935      6.368e-03
+  3.30   9.85  1.041e-03  1.041e-03  1.091e-05  1.030e-03  0.9895      1.041e-03
+  L√σ=2.6, two-string e=0 states excluded: Delta0 = 2.390e-04, Delta = 5.4445e-02
+  L√σ=2.6, two-string e=0 states included: Delta0 = 3.190e-04, Delta = 5.4525e-02
+
+(2) Twist numbers per telescope torus at L√σ = 2.6 (≈ model threshold 2.62): delta_k = 1 - Z_k/Z_0 (twist in the (i,t) planes)
+  slice  w  torus(t)        delta_(1,0)  delta_(0,1)  delta_(1,1)  D_S       R_S(t)     R_S(2t)    d0_S       d_S       w*d_S
+  LxL    4  (1L,1L,L)      4.768e-03    4.768e-03    9.127e-03    1.866e-02  4.688e-03  8.099e-06  2.004e-05  9.366e-03  3.746e-02
+  Lx2L   2  (1L,2L,L)      8.384e-03    5.916e-06    8.389e-03    1.678e-02  4.212e-03  5.834e-06  3.983e-05  8.441e-03  1.688e-02
+  2Lx2L  1  (2L,2L,L)      1.046e-05    1.046e-05    2.090e-05    4.183e-05  1.046e-05  1.276e-11  7.918e-05  1.001e-04  1.001e-04
+  total Delta = 5.4445e-02; vortex free energies F_v = -log r_k ≈ delta_k at this size
+
+(3) What (A) needs, in twist language [D for the implications; model values = estimate]
+  Delta0 <= 0.001: sufficient D_S = sum_k delta_k <= 0.01398 on the three tori (n^3, (n,2n,n), (2n,2n,n)); with delta_(1,1) <= delta_(1,0)+delta_(0,1): single twists delta <= 0.00349
+  Delta0 <= 0.005: sufficient D_S = sum_k delta_k <= 0.01284 on the three tori (n^3, (n,2n,n), (2n,2n,n)); with delta_(1,1) <= delta_(1,0)+delta_(0,1): single twists delta <= 0.00321
+  Delta0 <= 0.01: sufficient D_S = sum_k delta_k <= 0.01141 on the three tori (n^3, (n,2n,n), (2n,2n,n)); with delta_(1,1) <= delta_(1,0)+delta_(0,1): single twists delta <= 0.00285
+  model D_S at L√σ=2.6: LxL: 0.0187, Lx2L: 0.0168, 2Lx2L: 0.0000;  model Delta0 = 2.39e-04
+  converse (Delta <= 1/20 ⇒ ...): d_S <= 1/(20 w_S) ⇒ every delta_k(S) <= B(d_S):  LxL: B=0.01250, Lx2L: B=0.02500, 2Lx2L: B=0.05002
+    and Delta0 <= Delta + sum_S w_S [-log(1 - e^{d_S} R_S^2)], R_S <= 3B/(4-3B):  Delta0 <= 0.05271
+
+(4) Robustness at L√σ = 2.6: Delta as the flux energies (sigma_eff) or the neutral gap (glueball masses) are scaled down
+  sigma_eff/sigma = 1.00: Delta(2.6) = 0.0544, threshold Delta = 1/20 at L√σ = 2.618
+  sigma_eff/sigma = 0.95: Delta(2.6) = 0.0732, threshold Delta = 1/20 at L√σ = 2.680
+  sigma_eff/sigma = 0.90: Delta(2.6) = 0.0985, threshold Delta = 1/20 at L√σ = 2.747
+  sigma_eff/sigma = 0.85: Delta(2.6) = 0.1326, threshold Delta = 1/20 at L√σ = 2.821
+  sigma_eff/sigma = 0.80: Delta(2.6) = 0.1785, threshold Delta = 1/20 at L√σ = 2.902
+  glueball masses x 1.0 (m0++ = 4.72√σ): Delta0(2.6) = 2.39e-04, Delta = 0.0544
+  glueball masses x 0.8 (m0++ = 3.78√σ): Delta0(2.6) = 2.30e-03, Delta = 0.0565
+  glueball masses x 0.7 (m0++ = 3.30√σ): Delta0(2.6) = 7.08e-03, Delta = 0.0613
+  glueball masses x 0.6 (m0++ = 2.83√σ): Delta0(2.6) = 2.17e-02, Delta = 0.0759
+  glueball masses x 0.5 (m0++ = 2.36√σ): Delta0(2.6) = 6.69e-02, Delta = 0.1209
+  glueball masses x 0.4 (m0++ = 1.89√σ): Delta0(2.6) = 2.09e-01, Delta = 0.2623

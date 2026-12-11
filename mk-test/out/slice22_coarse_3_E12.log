@@ -1,0 +1,6 @@
+weight coarse beta=3 alpha=1 (B=6, power 3) N=10 rate c1 in [0.443716708, 0.443716709] eta<= 5.411e-08 sup|W_N|<= 318.309 n0=2 EP=8 E1=12 EL=32
+ sector 0: 169 states  S2 in [1.446942761808, 1.448692105514]  block 1.446943388168  PQ 1.71e-03  Q1 1.37e-05  Q2 2.20e-05 (alpha 6.76e-05, Chernoff z=3.42 1.4e-10)  [72s]
+ sector 1: 142 states  S2 in [0.170584738459, 0.172508120383]  block 0.170584812303  PQ 1.88e-03  Q1 1.98e-05  Q2 2.32e-05 (alpha 1.08e-04, Chernoff z=3.42 1.4e-10)  [158s]
+ sector 2: 142 states  S2 in [0.170584738459, 0.172508120383]  block 0.170584812303  PQ 1.88e-03  Q1 1.98e-05  Q2 2.32e-05 (alpha 1.08e-04, Chernoff z=3.42 1.4e-10)  [274s]
+ sector 3: 164 states  S2 in [0.049527838578, 0.050474417538]  block 0.049527860019  PQ 9.12e-04  Q1 1.28e-05  Q2 2.20e-05 (alpha 6.49e-05, Chernoff z=3.42 1.4e-10)  [358s]
+u_2^3(coarse, beta=3) in [0.119541110, 0.121152579]   (358s)

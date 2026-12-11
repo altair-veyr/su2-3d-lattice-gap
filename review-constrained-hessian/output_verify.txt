@@ -1,0 +1,20 @@
+proved
+  L=144: bound >= 0.0034891305
+  L=146: bound <= 0.0020253337
+  L=148: bound <= 0.0021097120
+conditional on S spectrum
+  L=116: bound >= 0.0036026840
+  L=118: bound <= 0.0018523926
+  L=120: bound <= 0.0019481875
+numerical [N], max pairwise spread of printed sector differences
+  4^3 Landau / axial: 1.0000e-13
+  4^3 Landau / Bloch: 1.0000e-13
+  4^3 axial / Bloch: 2.0000e-13
+  8^3 Landau / axial: 9.1000e-13
+  8^3 Landau / Bloch: 9.1000e-13
+  8^3 axial / Bloch: 1.4800e-12
+numerical [N], paired summation cross-check and stable exact Jacobian
+  L=8: max sector=2.02669648e-01, sum-method spread per colour=3.91e-14, D1-Jac=-6.074e-03
+  L=16: max sector=5.98619144e-04, sum-method spread per colour=2.11e-13, D1-Jac=-3.653e-06
+  L=32: max sector=1.57873359e-09, sum-method spread per colour=2.37e-12, D1-Jac=+2.550e-11
+elapsed=1.14 s maxRSS=302596 KiB

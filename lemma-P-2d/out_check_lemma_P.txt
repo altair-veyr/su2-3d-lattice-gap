@@ -1,0 +1,58 @@
+(1) Lemma 1: G[nu+1/2, nu+3/2] <= R_nu <= G[nu+1/2, sqrt((nu+1/2)(nu+3/2))] <= G[nu+1/2, nu+1/2] = exp(-asinh((nu+1/2)/b))   [N]
+    nu = 0..60, b in [1e-3, 1e3] (1201 points): min relative gaps (R-lo)/R = 5.13e-13, (SS-R)/R = 3.75e-10, (up-SS)/R = 2.50e-07  (all must be >= -1e-13; the gaps tend to 0 as b -> 0)
+    algebraic identity for the Riccati defect (finite differences vs closed form): max relative mismatch 8.0e-08
+
+(2) Facts on m(b) = b*ell(b), ell = -log(I2/I1)   [cert with hypotheses: exact rational series, float log]
+    F1: grid b = i/512 on [1, 15.5]: max of upper enclosures = 1.699123539 at b = 2.7383 (max enclosure width 3.3e-11);
+        + Lipschitz slack 1.5/1024 -> sup over [1,15.5] <= 1.700588;  (0,1]: m <= log 5 = 1.6094;  [15.5,inf): m <= 1.5 + 3.125/15.5 = 1.70161
+        => sup_b m(b) <= Mbar = 1.7017 (rounded up);  kappa = 0.88 needs Mbar <= 1.5/0.88 = 1.70455: True
+    F2: m >= 1.5 on [1.6, inf):  grid b = i/1024 on [1.6, 1.8]: min lower enclosure 1.620555 - slack 0.00073 >= 1.5: True;  b >= 1.8: m >= m_lo(b) >= 1.5 because m_lo(1.8) = 1.500914 >= 1.5 and y -> phi(y) - 1.5 y is positive then changes sign once
+        check: 3.75/s - 2.25 - 5.625y/(s+1) changes sign exactly once on (0,5]: True (at y = 0.3424)
+    F3: m' >= ell_lo(1.0) - 4/(1.5+sqrt(0.0^2+6.25)) = 0.3028 > 0 on (0.0, 1.0]
+    F3: m' >= ell_lo(1.3) - 4/(1.5+sqrt(1.0^2+6.25)) = 0.1271 > 0 on (1.0, 1.3]
+    F3: m' >= ell_lo(1.5) - 4/(1.5+sqrt(1.3^2+6.25)) = 0.0417 > 0 on (1.3, 1.5]
+    F3: m' >= ell_lo(1.6) - 4/(1.5+sqrt(1.5^2+6.25)) = 0.0134 > 0 on (1.5, 1.6]
+        => m is increasing on (0, 1.6]
+
+(3) Leading term: u_1(A/x)^A <= u_1(A0/(kappa x))^A0 for all A >= A0 >= 1, x > 0   [N on a grid; D in the README]
+    kappa = 0.75: max over grid of log[u_1^A(fine)/u_1^A0(coarse)] = -3.708e-03  (must be <= 0)
+    kappa = 0.88: max over grid of log[u_1^A(fine)/u_1^A0(coarse)] = -1.742e-03  (must be <= 0)
+    kappa = 0.8828: max over grid of log[u_1^A(fine)/u_1^A0(coarse)] = -1.407e-04  (must be <= 0)
+
+(4) Constant C(x1, kappa) = (1+T)(Zc bound), uniform in A >= A0 >= 1 (worst case A0 = 1), rounded up; also for A0 >= 4 and A0 >= 16
+    kappa = 0.75, x >= 1: C = 1.537 (any A0), 1.394 (A0 >= 4), 1.383 (A0 >= 16)
+    kappa = 0.75, x >= 2: C = 1.252 (any A0), 1.122 (A0 >= 4), 1.109 (A0 >= 16)
+    kappa = 0.75, x >= 3: C = 1.163 (any A0), 1.048 (A0 >= 4), 1.036 (A0 >= 16)
+    kappa = 0.75, x >= 4: C = 1.120 (any A0), 1.021 (A0 >= 4), 1.012 (A0 >= 16)
+    kappa = 0.75, x >= 6: C = 1.078 (any A0), 1.006 (A0 >= 4), 1.002 (A0 >= 16)
+    kappa = 0.88, x >= 1: C = 1.461 (any A0), 1.314 (A0 >= 4), 1.303 (A0 >= 16)
+    kappa = 0.88, x >= 2: C = 1.214 (any A0), 1.086 (A0 >= 4), 1.074 (A0 >= 16)
+    kappa = 0.88, x >= 3: C = 1.138 (any A0), 1.031 (A0 >= 4), 1.020 (A0 >= 16)
+    kappa = 0.88, x >= 4: C = 1.102 (any A0), 1.013 (A0 >= 4), 1.006 (A0 >= 16)
+    kappa = 0.88, x >= 6: C = 1.067 (any A0), 1.004 (A0 >= 4), 1.001 (A0 >= 16)
+
+(5) Theorem: delta(A, A/x) <= C * delta(A0, A0/(kappa x)) for A >= A0, x >= x1   [N on a grid]
+    reported: max over the grid of delta_fine/delta_coarse(kappa x)  (empirical best C), for x >= x1 and for all x in [0.01, 500]
+    kappa = 0.75, A0 =   1: sup ratio = 0.9941 (all x), 0.8233 (x>=1), 0.7825 (x>=2), 0.7655 (x>=4);  within the proved C: True
+    kappa = 0.75, A0 =   2: sup ratio = 0.9940 (all x), 0.8422 (x>=1), 0.6122 (x>=2), 0.5760 (x>=4);  within the proved C: True
+    kappa = 0.75, A0 =   4: sup ratio = 0.9940 (all x), 0.8147 (x>=1), 0.6278 (x>=2), 0.3520 (x>=4);  within the proved C: True
+    kappa = 0.75, A0 =  16: sup ratio = 0.9940 (all x), 0.7704 (x>=1), 0.5240 (x>=2), 0.3226 (x>=4);  within the proved C: True
+    kappa = 0.75, A0 =  64: sup ratio = 0.9940 (all x), 0.7596 (x>=1), 0.4808 (x>=2), 0.2268 (x>=4);  within the proved C: True
+    kappa = 0.88, A0 =   1: sup ratio = 0.9973 (all x), 0.9143 (x>=1), 0.8953 (x>=2), 0.8874 (x>=4);  within the proved C: True
+    kappa = 0.88, A0 =   2: sup ratio = 0.9976 (all x), 0.9918 (x>=1), 0.8000 (x>=2), 0.7813 (x>=4);  within the proved C: True
+    kappa = 0.88, A0 =   4: sup ratio = 0.9972 (all x), 0.9931 (x>=1), 0.9595 (x>=2), 0.6244 (x>=4);  within the proved C: True
+    kappa = 0.88, A0 =  16: sup ratio = 0.9972 (all x), 0.9672 (x>=1), 0.9672 (x>=2), 0.9672 (x>=4);  within the proved C: True
+    kappa = 0.88, A0 =  64: sup ratio = 0.9972 (all x), 0.8767 (x>=1), 0.8765 (x>=2), 0.8765 (x>=4);  within the proved C: True
+
+(6) Sharpness: kappa* = 1.5 / sup m.  With kappa > kappa* the ratio delta_cont(x)/delta_A0(kappa x) is unbounded as A0 grows (x = A0/(kappa b*))
+    sup m = 1.699124 at b* = 2.7375 [N];  kappa* = 0.88281;  continuum value m(inf) = 1.5;  m(b) = 1.5 + 0.75/b + O(1/b^2)
+    kappa = 0.88: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 9.688e-01,  A0=64: 8.809e-01,  A0=256: 6.023e-01,  A0=1024: 1.316e-01
+    kappa = 0.8828: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 9.999e-01,  A0=64: 9.996e-01,  A0=256: 9.985e-01,  A0=1024: 9.942e-01
+    kappa = 0.89: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 1.084e+00,  A0=64: 1.379e+00,  A0=256: 3.611e+00,  A0=1024: 1.700e+02
+    kappa = 0.9: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 1.209e+00,  A0=64: 2.136e+00,  A0=256: 2.081e+01,  A0=1024: 1.874e+05
+    kappa = 0.95: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 2.018e+00,  A0=64: 1.660e+01,  A0=256: 7.599e+04,  A0=1024: 3.335e+19
+    kappa = 1.0: delta_cont(x)/delta_A0(kappa x) at x = A0/(kappa b*):  A0=16: 3.202e+00,  A0=64: 1.051e+02,  A0=256: 1.222e+08,  A0=1024: 2.230e+32
+
+(7) Variant kappa = 1 [N]: the continuum leading term exceeds the coarse one by at most exp(c0*A0), c0 = sup_b (m(b)-1.5)/b = 0.08673 at b = 1.9931  (P with kappa = 1 needs C ~ exp(c0*A0): A0 = 16 -> 4.01, A0 = 64 -> 257.4)
+
+ALL CHECKS PASSED

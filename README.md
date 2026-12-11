@@ -25,6 +25,17 @@ Two documents and everything needed to check them:
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
 
+## Update, 11 December 2026: the core of the continuum problem
+`nucleus-state/README.md` is a two-page status note (English, with an Italian summary). In short: the gap uniform in the lattice spacing
+reduces to one statement (C) — for every large β a periodic box of bounded physical size where the centre-twist budget W ≤ 0.0459 and the
+neutral part Δ⁰ ≤ 0.004 (Lemmas U and N). On the coarsest lattice (n = 2) both are **certified** at two couplings (`coarse-cert/`);
+numerically the U-edge is flat at ℓ_m ≈ 8 for n = 4, 6, 8 and the twist weights at fixed physical size are stable (κ ≈ 1;
+`coverage-map/`, `center-twist/kappa46/`). The missing step is a one-sided ultraviolet bound; six routes we tried and where they stop are
+in the note (`nucleus-twist/`, `lemma-N/`, `lemma-P-2d/`, `lemma-P-u1/`, `lemma-P-3d/`, `scale-question/`, `uv-twist-bound/`,
+`constrained-hessian/`, `tube-lemma/`, `hierarchical-toy/`, `tomboulis/`, `kappa-coarse/`, `mk-test/`). Each study has a GPT model referee
+in the matching `review-*` folder, except sections 2–3 of `coverage-map/` (numerical re-analyses). Raw Monte Carlo data are not included
+(size); the analysis outputs are. Links to folders that are not public were turned into plain text.
+
 ## AI assistance and review (important)
 The proofs, code, computations and reviews were produced with language models from three families (Anthropic Claude, OpenAI GPT,
 DeepSeek), directed by the author. **All referee work so far has been done by
@@ -58,6 +69,10 @@ cited instead.
 ---
 
 ## Sintesi in italiano
+**Aggiornamento dell'11 dicembre 2026:** la nota `nucleus-state/README.md` riassume lo stato del nucleo verso il continuo: il gap uniforme
+nel passo si riduce a un solo enunciato (C) sulle funzioni di partizione con twist del centro in una scatola di taglia fisica limitata; il lato
+del reticolo grosso è certificato (n = 2), l'evidenza numerica è forte (n = 4, 6, 8), manca una stima ultravioletta a senso unico.
+
 Cartella pronta per un eventuale repository pubblico, **non ancora pubblicata**: articolo (gap e unicità certificati su β ∈ [1,50; 1,80]),
 nota sullo scaling (riduzione della fascia a una scatola di grandezza fisica fissa, priorità dello schema a Sussman–Alpöge) e tutto ciò che
 serve a ricontrollarli. Tutti i referee finora sono modelli linguistici; nessun esperto umano ha ancora controllato le dimostrazioni.
