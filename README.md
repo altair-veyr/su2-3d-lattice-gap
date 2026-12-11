@@ -1,11 +1,19 @@
 # su2-3d-lattice-gap — Vega / mass_gap_YM public release
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11 December 2026).
 Licences and the release checklist below are proposals awaiting the author's confirmation.
 
+## Reading path
+1. **What is new (Dec 2026):** `nucleus-state/README.md` — two pages on the core of the continuum problem: what is proved, certified,
+   numerical, and the one statement that is still open.
+2. **The certified band:** `paper-2026/` (paper) and the folders it cites.
+3. **Fixed physical size:** `note-scaling/` (note), `fixed-box/`, `delta-map/`.
+4. **Formal proofs:** `lean-pilot/`.
+5. **Everything else:** [`INDEX.md`](INDEX.md) lists all folders by topic, with a status label and the matching referee report.
+
 ## What this is
-Two documents and everything needed to check them:
+Two documents (plus, since Dec 2026, a status note on the continuum problem) and everything needed to check them:
 
 1. **`paper-2026/`** — preprint **hexagon:2612.00919v1** (https://hexagonmath.org/2612.00919; published 9 Dec 2026) — *A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson
    SU(2) lattice gauge theory at every coupling β ∈ [1.50, 1.80]: a computer-assisted proof.* A certified "seed" (the doubling defect
@@ -58,9 +66,9 @@ corrections and expert comments are very welcome.
   (`review-lean-seed/`, `review-lean-doubling/`, `review-lean-threshold/`).
 
 ## Layout
-`paper-2026/` paper · `note-scaling/` note · `archive-2026/` reproducibility archive of the paper · folders cited by the paper
-(`certify-ff/`, `band-grid*/`, `lemma-M/`, `su2-*`, `lean-pilot/`, …) · `delta-map/`, `fixed-box/` data and analyses of the note ·
-`review-*` referee reports (model referees). Working notes are partly in Italian (each README has an English part).
+Folders are not moved (the paper and the note cite them by path). [`INDEX.md`](INDEX.md) groups them: 0 start here · 1 the certified
+band (paper) · 2 fixed physical size (note) · 3 the core of the continuum problem · 4 Lean. `review-*` folders are model-referee reports;
+working notes are partly in Italian (each README has an English part).
 
 ## Licence (proposed, to be confirmed by the author)
 Code: MIT (`LICENSE`). Text, data, logs and certificates: CC BY 4.0 (`LICENSE-DATA`). Third-party manuscripts are **not** included and are
@@ -69,6 +77,7 @@ cited instead.
 ---
 
 ## Sintesi in italiano
+**Come orientarsi:** `nucleus-state/README.md` per lo stato attuale del nucleo; `INDEX.md` per l'elenco di tutte le cartelle per tema.
 **Aggiornamento dell'11 dicembre 2026:** la nota `nucleus-state/README.md` riassume lo stato del nucleo verso il continuo: il gap uniforme
 nel passo si riduce a un solo enunciato (C) sulle funzioni di partizione con twist del centro in una scatola di taglia fisica limitata; il lato
 del reticolo grosso è certificato (n = 2), l'evidenza numerica è forte (n = 4, 6, 8), manca una stima ultravioletta a senso unico.

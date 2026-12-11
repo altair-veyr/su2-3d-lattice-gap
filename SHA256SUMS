@@ -1357,6 +1357,7 @@ c2f8ec30c8c34f1b45797f7bb8415850fe076f9ebc23269c3fbb197f00f9a285  ./hierarchical
 76e8f77ea88bf506bf3a67de3eba413ed59ce685101d7492439bea40223310d0  ./hierarchical-toy/run_checks.py
 1d8211c43ff08174cb9828f14c3818fef683e2cefcc0cb5afa3137cd9ab68d29  ./hierarchical-toy/run_irrelevant.py
 ead0c46c4e749eb5a79ee4ac3c60c0560afae151089af52cbd8243429b2d3bf9  ./hierarchical-toy/run_line.py
+f28ff819f729dbb8821feabe05aa37c394825a05f5561d1b5814277a88378af9  ./INDEX.md
 2a0acf8dd47007e19b730838003c5c7b94ade134ae6d1dff45488a273bb1dc2b  ./insertion-proof/check_code.log
 efeea945911675cb8c648791cee5927f49bb617a4728787dc890ed263dba5e11  ./insertion-proof/check_code.py
 4f78eae849518f2dd817f49ce37801614ad52fc33db9d4b86323e9766d437e54  ./insertion-proof/check_exact.log
@@ -1711,7 +1712,7 @@ bc554e5db8b69a80368a58b55a79b1954e4bbb6b1f0f918e5d7311bbceaff5e8  ./paper-2026/R
 0c157de4e43da37aa94efece67d98c15525a0783c17512e2ec4511e098bee653  ./paper-ff/paper.pdf
 2c235056be91dc8ebdb8d3e8647fc76f749d7b686096363b969c3293f32269de  ./paper-ff/paper.tex
 4482d44934a13bbfa3ca1859f7b90e096169c19971c4dd7c56058597a126db61  ./paper-ff/README.md
-03558062d7f91e9694bdb51f69576d6fa2b046116f8ef4d220d09100e3bd0b5b  ./README.md
+868666d7ad68577cc28019445c63e100edba08a4d3907f06a8d03b567d5cdfc4  ./README.md
 30926668e68c16f3cfc219fcf155d749dcbbfa2d12dfddc9d54b1b2454450a84  ./RELEASE-CHECKLIST.md
 785ec559cf0f1af82880fa076b0051db7a6098c570b19fa1e4d45b69edbcc920  ./review-band-grid-2-full/README.md
 7e7bebe6dfac23138b7056dd6ecf617977cf780bcc02821cc037d45f06310f1a  ./review-band-grid-2-full/rebuild_all.out

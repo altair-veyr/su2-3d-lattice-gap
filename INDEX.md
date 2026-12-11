@@ -1,0 +1,83 @@
+# Index of the repository
+
+All folders stay where they are (the paper and the note cite them by path); this page groups them by topic. Each line gives the folder,
+what it contains, its status label and the folder of its referee report. Labels: **[D]** proved, **[cert]** computer-certified under stated
+hypotheses, **[N]** numerical, **[lit]** literature reading, **[Lean]** formal proof. All referees so far are language models; no human
+expert has checked the material. Many working notes are in Italian first, with an English part in the same file.
+
+*Sintesi in italiano in fondo.*
+
+## 0. Start here
+
+| Folder / file | Content | Status | Review |
+|---|---|---|---|
+| `README.md` | overview, what is claimed and what is not, how to reproduce | — | — |
+| `nucleus-state/` | **status note (Dec 2026)**: the gap uniform in the lattice spacing reduced to one statement; what is certified, numerical, open | summary | per study, below |
+| `paper-2026/` | **paper** (hexagon:2612.00919): gap and uniqueness for 3D SU(2) on β ∈ [1.50, 1.80] | [D] given [cert] | `review-paper-astra/`, `review-paper-final/`, `review-opus/` |
+| `note-scaling/` | **note** (hexagon:2612.01028): the doubling defect at fixed physical size | [D] reduction, [N] maps | `review-note-scaling/`, `review-note-scaling-2/` |
+| `RELEASE-CHECKLIST.md`, `SOURCE_COMMIT`, `SHA256SUMS` | release record, privacy pass, checksums | — | — |
+
+## 1. The certified band β ∈ [1.50, 1.80] (paper)
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `archive-2026/` | reproducibility archive of the paper, manifests, environment | — | — |
+| `certify-ff/` | strict FF seed at n = 2 | [cert] | `review-cff4/` |
+| `band-grid/`, `band-grid-2/` | continuous band for hypothesis H1 (cells on [1.50, 1.80]) | [cert] | `review-band-grid-2/`, `review-band-grid-2-full/`, `review-cfb/`, `review-e10/` |
+| `seed-reimpl/` | independent re-implementation of the FF seed at β = 1.5 (2×2 slice library) | [cert] | `review-opus/` |
+| `insertion-proof/` | proof of the 2D insertion formula used by `seed-reimpl/` | [D] | `review-insertion/` |
+| `lemma-M/` | β-monotonicity of the twist ratios (Lemma M) | [D]/[cert] | `review-lemma-M/` |
+| `su2-traces/`, `su2-final/`, `su2-tail/`, `su2-magnetic/` | SU(2) transfer-matrix traces, the L = 4 seed, the 3³ tail, the cubic magnetic moment | [cert] | `review-twist/`, `review-day2/` |
+| `lemma-u1/` | U(1) Wilson seed at β = 0.5 (control case) | [cert] | — |
+| `paper-ff/` | earlier draft: doubling criteria and the cost of electric flux | [D] | `review-fluxfree/`, `review-gpt-ff/` |
+| — | Lemma V and the main theorem | [D] | `review-lemmaV/`, `review-lemmaV-gpt/` |
+| `sa-3d/` | interface between our seed and the Sussman–Alpöge construction (their manuscripts are not republished) | reading | `review-sa-bh/`, `review-sa-bh-gpt/` (their Theorem BH: area law on the band) |
+| `architecture/`, `complete-theory/` | three-floor architecture and interfaces; towards a complete theory | plan | — |
+| `lit-2026/`, `biblio-2026/` | literature survey and novelty check | [lit] | — |
+
+## 2. Fixed physical size (note)
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `fixed-box/` | the middle band as one statement in a box of fixed physical size (Proposition R) | [D] | `review-fixed-box/` |
+| `delta-map/` | Monte Carlo map of the doubling defect Δ(n;β) | [N] | (in the note's reviews) |
+
+## 3. The core of the continuum problem (Dec 2026)
+
+Read `nucleus-state/README.md` first.
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `nucleus-twist/` | reduction of (A) to Lemmas U (twist sectors) and N (neutral part); what exists in the literature | [D] | `review-nucleus/` |
+| `center-twist/` | (A) as "the box does not feel the centre twists": measurement code for δ = 1 − Z_k/Z₀, κ(4→6) in `kappa46/` | [N] | (via `review-kappa-coarse/`, `review-coverage-map/`) |
+| `lemma-N/` | the neutral part Δ⁰: spectral form, N does not follow from U, string model | [D]/[S] | `review-lemma-N/` |
+| `scale-question/` | which physical scale; calibrating on the twist budget makes Lemma P tautological; the residual statement (C) | [D] | `review-scale-question/` |
+| `lemma-P-2d/` | Lemma P in SU(2) 2D (κ = 3/4) | [D] | `review-lemma-P-2d/` |
+| `lemma-P-u1/` | Lemma P in U(1) 3D (κ ∝ 1/n₀) and the ℤ₂ counterexample | [D] | `review-lemma-P-u1/` |
+| `lemma-P-3d/` | Lemma P in SU(2) 3D at strong coupling; Theorems L and U | [D] | `review-lemma-P-3d/` |
+| `kappa-coarse/` | κ_eff on coarse lattices n = 2, 3 | [N] | `review-kappa-coarse/` |
+| `coarse-cert/` | **certified** twist budget W and neutral part Δ⁰ on the coarsest lattice n = 2 (U and N hold together at two couplings) | [cert] | `review-coarse-cert/`, `review-coarse-cert-2/` |
+| `mk-test/` | a Migdal–Kadanoff decimation step à la Tomboulis; 2×2-slice code used by `coarse-cert/` | [cert]/[N] | — |
+| `coverage-map/` | numerical map of the core: the U-edge is flat at ℓ_m ≈ 8 for n = 4, 6, 8 | [N] | `review-coverage-map/` (section 1) |
+| `uv-twist-bound/` | the one-sided UV bound on the twist free energy: direction, literature, routes | [D]/[lit] | `review-uv-twist-bound/` |
+| `constrained-hessian/` | uniform gap of the constrained Gaussian Hessian for one blocking step | [D] | `review-constrained-hessian/` |
+| `tube-lemma/` | localising the twist in a tube: correct, but the UV problem moves inside the tube | [D] | `review-tube-lemma/` |
+| `hierarchical-toy/` | exact Migdal–Kadanoff model: the UV statement holds there by contraction | [D]/[N] | `review-hierarchical-toy/` |
+| `tomboulis/` | the gap in Tomboulis's decimation argument, and a 3D test | [lit] | — |
+
+## 4. Formalisation
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `lean-pilot/` | Lean 4 + Mathlib: seed + doubling ⇒ gap for finite transfer matrices; tight map; seed threshold 0.0554 (no `sorry`) | [Lean] | `review-lean-seed/`, `review-lean-doubling/`, `review-lean-threshold/` |
+
+---
+
+## Sintesi in italiano
+
+Le cartelle restano dove sono, perché l'articolo e la nota le citano con il loro percorso; questa pagina le raggruppa per tema.
+**0** da dove cominciare (README, nota sullo stato del nucleo, articolo, nota sulla taglia fissa); **1** la fascia certificata
+β ∈ [1,50; 1,80] (articolo e certificati); **2** la taglia fisica fissa (nota); **3** il nucleo verso il continuo (dicembre 2026: riduzione
+ai Lemmi U e N, certificati sul reticolo grosso, mappa numerica, strade dimostrative e dove si fermano); **4** la formalizzazione in Lean.
+Per ogni cartella: contenuto, etichetta (dimostrato, certificato, numerico, letteratura, Lean) e cartella del referee. Tutti i referee
+finora sono modelli linguistici.
