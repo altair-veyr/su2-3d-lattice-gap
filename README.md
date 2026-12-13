@@ -33,6 +33,14 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
 
+## Update, 13 December 2026: the lattice gap for every β ∈ (0, 1.80]
+`full-band/` closes the gap between strong coupling and the certified band of the paper: every β ∈ (0, 1.80] now has a certified seed
+(18 cells at n₀ = 2 on (0, 0.70], 40 cells at n₀ = 4 on [0.50, 1.50], the paper's 33 cells on [1.50, 1.80]). By the doubling lemma and the
+results of the paper this gives, for SU(2) Wilson in 3D, a transfer-matrix gap uniform in the volume (m_M > 0.0765 for every square slice
+M ≥ 4; > 0.3144 on [0.50, 1.425]), a unique periodic infinite-volume limit and a unique OS vacuum, for every β ∈ (0, 1.80] — *certified with
+stated hypotheses*. Two GPT model referees: `review-full-band/` and `review-seed-reimpl/` (the base 2×2-slice code, reviewed here for the
+first time; both "correct with corrections"). No human expert has checked it yet.
+
 ## Update, 11 December 2026: the core of the continuum problem
 `nucleus-state/README.md` is a two-page status note (English, with an Italian summary). In short: the gap uniform in the lattice spacing
 reduces to one statement (C) — for every large β a periodic box of bounded physical size where the centre-twist budget W ≤ 0.0459 and the
@@ -77,6 +85,7 @@ cited instead.
 ---
 
 ## Sintesi in italiano
+**Aggiornamento del 13 dicembre 2026:** `full-band/` estende il gap reticolare (gap uniforme nel volume, limite periodico e vuoto unici) a **ogni β ∈ (0; 1,80]**, certificato con ipotesi e rivisto da due referee-modello.
 **Come orientarsi:** `nucleus-state/README.md` per lo stato attuale del nucleo; `INDEX.md` per l'elenco di tutte le cartelle per tema.
 **Aggiornamento dell'11 dicembre 2026:** la nota `nucleus-state/README.md` riassume lo stato del nucleo verso il continuo: il gap uniforme
 nel passo si riduce a un solo enunciato (C) sulle funzioni di partizione con twist del centro in una scatola di taglia fisica limitata; il lato

@@ -28,6 +28,7 @@ expert has checked the material. Many working notes are in Italian first, with a
 | `insertion-proof/` | proof of the 2D insertion formula used by `seed-reimpl/` | [D] | `review-insertion/` |
 | `lemma-M/` | β-monotonicity of the twist ratios (Lemma M) | [D]/[cert] | `review-lemma-M/` |
 | `su2-traces/`, `su2-final/`, `su2-tail/`, `su2-magnetic/` | SU(2) transfer-matrix traces, the L = 4 seed, the 3³ tail, the cubic magnetic moment | [cert] | `review-twist/`, `review-day2/` |
+| `full-band/` | **gap and unique periodic limit for EVERY β ∈ (0, 1.80]** (Theorem FB): certified seeds at n₀ = 2 on (0, 0.70] and n₀ = 4 on [0.50, 1.50], plus the paper's band | [cert] | `review-full-band/`, `review-seed-reimpl/` (also covers `seed-reimpl/`) |
 | `lemma-u1/` | U(1) Wilson seed at β = 0.5 (control case) | [cert] | — |
 | `paper-ff/` | earlier draft: doubling criteria and the cost of electric flux | [D] | `review-fluxfree/`, `review-gpt-ff/` |
 | — | Lemma V and the main theorem | [D] | `review-lemmaV/`, `review-lemmaV-gpt/` |
