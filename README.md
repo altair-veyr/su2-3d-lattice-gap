@@ -33,6 +33,10 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
 
+## Update, 14 December 2026: version 2 published; clean repository
+
+Version 2 of the paper is published as **hexagon:2612.00919v2** (gap and area law for every 0 ≤ β ≤ 1.80). The stable, reviewed and reproducible material behind it (certificates, code, Lean files, referee reports, one-command check) is collected in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law ; cite that one for the results. This repository remains the full working archive (including closed routes and the continuum programme as of 11–13 December).
+
 ## Update, 13 December 2026: the lattice gap for every β ∈ (0, 1.80]
 `full-band/` closes the gap between strong coupling and the certified band of the paper: every β ∈ (0, 1.80] now has a certified seed
 (18 cells at n₀ = 2 on (0, 0.70], 40 cells at n₀ = 4 on [0.50, 1.50], the paper's 33 cells on [1.50, 1.80]). By the doubling lemma and the
