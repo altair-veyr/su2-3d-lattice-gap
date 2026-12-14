@@ -2,7 +2,7 @@
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11 December 2026).
-Licences and the release checklist below are proposals awaiting the author's confirmation.
+Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
 1. **What is new (Dec 2026):** `nucleus-state/README.md` — two pages on the core of the continuum problem: what is proved, certified,
@@ -82,7 +82,7 @@ Folders are not moved (the paper and the note cite them by path). [`INDEX.md`](I
 band (paper) · 2 fixed physical size (note) · 3 the core of the continuum problem · 4 Lean. `review-*` folders are model-referee reports;
 working notes are partly in Italian (each README has an English part).
 
-## Licence (proposed, to be confirmed by the author)
+## Licence
 Code: MIT (`LICENSE`). Text, data, logs and certificates: CC BY 4.0 (`LICENSE-DATA`). Third-party manuscripts are **not** included and are
 cited instead.
 

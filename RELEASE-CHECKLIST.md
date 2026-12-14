@@ -1,6 +1,6 @@
 # Release checklist (to be decided by the author; nothing has been done)
 
-- [ ] Confirm licences (`LICENSE` MIT for code, `LICENSE-DATA` CC BY 4.0) and remove the "PROPOSED" lines.
+- [x] Confirm licences (`LICENSE` MIT for code, `LICENSE-DATA` CC BY 4.0) and remove the "PROPOSED" lines (14 Dec 2026).
 - [x] Quotation length check (9 Dec 2026): verbatim word-run comparison against the Sussman–Alpöge manuscripts (script kept in the private
       repository, `archive-2026/quote_overlap.py`): longest shared run 16 words (definitions/formulas, attributed); `complete-theory/`: none;
       paper ≤ 14 words; note ≤ 10 words. No long quotations; the earlier alarm was a false positive of a quote-mark scan.
