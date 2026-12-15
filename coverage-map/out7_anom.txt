@@ -1,0 +1,21 @@
+done markers: 99 of 99
+
+(1) delta at beta = 2.2301 (l_m = 10.00), n = 4; stat error from blocks (all chains pooled); quad = |Simpson - trapezoid| (33 nodes)
+geometry                             delta     ±stat      quad  z=d/s |  17-node subgrid delta        ±  diff/s17 | min blocks
+G2 (4x8x4 mode 1, control)        0.000702  0.000232  0.000135   3.03 |               0.000132 0.000418     -1.36 | 35
+G4 (8x8x4 mode 1)                -0.000016  0.000222  0.000061  -0.07 |               0.000334 0.000395      0.89 | 35
+G3 (4x8x4 mode 2)                -0.000350  0.000220  0.000022  -1.59 |              -0.000369 0.000401     -0.05 | 35
+   (err used below = sqrt(stat^2 + quad^2); the 17-node subgrid differs from the 33-node value by 0.05-1.4 of ITS OWN (larger) sigma: the 17-node subgrid is a subset of the data, not independent; quadrature uncertainty is carried by quad)
+
+(2) significance of G3, G4 against 'delta = 0' (model <~ 1e-5) and 95 % upper limits (delta >= 0 [D]: flat prior truncated at 0)
+   G3: delta = -0.000350 ± 0.000221  z = -1.58 (two-sided p = 0.113);  95 % upper limit (truncated) = 0.000261
+   G4: delta = -0.000016 ± 0.000230  z = -0.07 (two-sided p = 0.945);  95 % upper limit (truncated) = 0.000441
+   G2: delta = +0.000702 ± 0.000268  z = +2.62 (two-sided p = 0.009);  95 % upper limit (truncated) = 0.001143
+   95 % upper limit G3/G2 <= 0.37 (G2 central) or <= 1.58 (G2 lowered by 2 sigma)
+   95 % upper limit G4/G2 <= 0.63 (G2 central) or <= 2.67 (G2 lowered by 2 sigma)
+
+(3) sign scatter of the earlier measurements at l_m = 8 (sigma ~ 2e-3; from out7_map.txt §1) pooled with the new ones: z = delta/err
+   earlier z (n = 4, 6, 8, 12; G3/G4): G3@n4: -0.66, G4@n4: -0.53, G3@n6: +1.00, G4@n6: -1.75, G3@n8: +1.42, G4@n8: +1.63, G3@n12: +0.44
+   chi2 (delta = 0) earlier = 9.6 on 7 dof  (p = 0.21);  weighted mean = +0.00025 ± 0.00073
+   new (n = 4, l_m = 10): z = -1.58, -0.07; chi2 = 2.5 on 2 dof (p = 0.28)
+   all 9: chi2 = 12.1 on 9 dof (p = 0.21)  [different (n, l_m): pooled as a null test only]

@@ -4,7 +4,7 @@
 # (3) when that one writes DONE, resume the paused flux dispatcher (SIGCONT to its pid, only if it is still our bkg_queue.sh on jobs_all.txt).
 # Launch:  setsid nohup ./chain_n8.sh > chain_n8.log 2>&1 < /dev/null &
 cd "$(dirname "$0")" || exit 1
-ROOT=.; OUT=$ROOT/center-twist/out_prod; FLUXPID=249928
+ROOT=<project root>/; OUT=$ROOT/center-twist/out_prod; FLUXPID=249928
 log() { echo "$(date '+%F %T') $*"; }
 log "waiting for $OUT/DONE (current twist queue)"
 while [ ! -e "$OUT/DONE" ]; do sleep 300; done

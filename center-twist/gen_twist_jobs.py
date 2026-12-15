@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Job file (backgrounds/bkg_queue.sh format  NAME|script args,  OUT -> OUTDIR) for the centre-twist measurement + budget. [stima]
 Usage:
-  gen_twist_jobs.py JOBFILE [--set prod|pilot|sc] [--root .] [--n 4,6,8] [--lm 6,7,8,9,10,11] [--near 7,8,9]
+  gen_twist_jobs.py JOBFILE [--set prod|pilot|sc] [--root <project root>/] [--n 4,6,8] [--lm 6,7,8,9,10,11] [--near 7,8,9]
                     [--sig 1e-3] [--sig-near 3e-4] [--sig-aux 2e-3] [--nlam 17] [--kc 0.75] [--csite 1e-6] [--budget 900] [--doubles]
 prod: for every n and ℓ_m, beta from flux-box/gen_flux_jobs.py (ℓ_m = L m/1.586, a m = 6.3/β (1 + 0.9/β)), tori with time = third axis, t = n:
       G1 = n,n,n mode 1 | G2 = n,2n,n mode 1 (flux along the short side, stack 2n) | G3 = n,2n,n mode 2 (stack n) | G4 = 2n,2n,n mode 1 (stack 2n)
@@ -14,7 +14,7 @@ pilot / sc: the local runs of README "Misura" (pilot: n = 4 at ℓ_m = 7, 8, 9 a
 Paths: the script path in the job lines is ROOT/center-twist/run_twist.py (ROOT = workstation project root by default)."""
 import argparse, math
 import numpy as np
-ap = argparse.ArgumentParser(); ap.add_argument("jobfile"); ap.add_argument("--set", default="prod"); ap.add_argument("--root", default=".")
+ap = argparse.ArgumentParser(); ap.add_argument("jobfile"); ap.add_argument("--set", default="prod"); ap.add_argument("--root", default="<project root>/")
 ap.add_argument("--n", default="4,6,8"); ap.add_argument("--lm", default="6,7,8,9,10,11"); ap.add_argument("--near", default="7,8,9")
 ap.add_argument("--sig", type=float, default=1e-3); ap.add_argument("--sig-near", type=float, default=3e-4); ap.add_argument("--nlam", type=int, default=17)
 ap.add_argument("--kc", type=float, default=0.75, help="K/n_stack = kc*beta^2 (pilot, improved estimator)"); ap.add_argument("--csite", type=float, default=1.0e-6)

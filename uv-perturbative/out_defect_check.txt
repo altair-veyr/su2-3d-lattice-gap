@@ -1,0 +1,50 @@
+(a) osare-astra-6: n, beta, t, l_m, e±se, L±sL
+   4 2.6585 1.5046 8.000  e=+0.0334±0.1163  L=+0.1797±0.0276
+   4 2.4216 1.6518 8.999  e=-0.0102±0.1106  L=+0.0904±0.0262
+   4 2.2301 1.7936 10.000  e=-0.0049±0.1062  L=+0.0466±0.0252
+   4 2.0719 1.9306 10.999  e=+0.0180±0.1033  L=+0.0188±0.0245
+   4 2.5000 1.6000 8.643  e=+0.0011±0.1123  L=+0.1143±0.0266
+   4 2.0000 2.0000 11.519  e=+0.0272±0.1019  L=+0.0081±0.0241
+   4 1.6000 2.5000 15.516  e=+0.0542±0.0939  L=-0.0185±0.0221
+   6 3.7032 1.6202 8.000  e=-0.0031±0.1238  L=+0.1328±0.0285
+   6 3.3579 1.7868 9.000  e=+0.0025±0.1204  L=+0.0735±0.0277
+   6 3.0798 1.9482 9.999  e=+0.0077±0.1172  L=+0.0372±0.0267
+   6 2.8507 2.1047 10.999  e=+0.0193±0.1136  L=+0.0261±0.0260
+   6 3.7500 1.6000 7.880  e=+0.0036±0.1242  L=+0.1445±0.0286
+   6 3.0000 2.0000 10.327  e=+0.0114±0.1158  L=+0.0330±0.0265
+   6 2.4000 2.5000 13.654  e=+0.0236±0.1075  L=+0.0059±0.0241
+
+   fixed nominal t, n = 4 -> 6: observed increment vs predicted (n = 4 curve read at t_eff of the n = 6 point)
+   t=1.6: L: observed +0.0302±0.0391 | kappa=0.633383: t_eff(6)=1.925 outside n=4 range | kappa=0.9: t_eff(6)=2.105 outside n=4 range
+   t=1.6: e: observed +0.0025±0.1674 | kappa=0.633383: t_eff(6)=1.925 outside n=4 range | kappa=0.9: t_eff(6)=2.105 outside n=4 range
+   t=2.0: L: observed +0.0249±0.0358 | kappa=0.633383: pred +0.0355±0.0330 | kappa=0.9: pred +0.0559±0.0303
+   t=2.0: e: observed -0.0157±0.1543 | kappa=0.633383: pred -0.0295±0.1395 | kappa=0.9: pred -0.0341±0.1281
+   t=2.5: L: observed +0.0244±0.0327 | kappa=0.633383: pred +0.0163±0.0280 | kappa=0.9: pred +0.0219±0.0300
+   t=2.5: e: observed -0.0306±0.1427 | kappa=0.633383: pred -0.0166±0.1185 | kappa=0.9: pred -0.0223±0.1271
+   (L errors ~0.026, e errors ~0.11: at this precision the data cannot test an increment of a few 10^-2.)
+
+(b) periodic Delta = D_2(n, beta) (8 log Z_n - log Z_2n), sorted by nominal t
+   n= 2 beta=2 t=1.0000  Delta=+2.6009±0.0158  (rupture)
+   n= 3 beta=3 t=1.0000  Delta=+2.1164±0.0344  (rupture)
+   n= 4 beta=4 t=1.0000  Delta=+2.6311±0.0672  (rupture)
+   n= 5 beta=5 t=1.0000  Delta=+3.2745±0.1196  (rupture)
+   n= 6 beta=5 t=1.2000  Delta=+1.1706±0.1039  (flux)
+   n= 5 beta=4 t=1.2500  Delta=+0.7700±0.0568  (flux)
+   n= 4 beta=3 t=1.3333  Delta=+0.2439±0.0374  (flux)
+   n= 7 beta=5 t=1.4000  Delta=+0.1590±0.1093  (flux)
+   n= 3 beta=2 t=1.5000  Delta=+0.1012±0.0240  (rupture)
+   n= 6 beta=4 t=1.5000  Delta=+0.3331±0.1048  (rupture)
+   n= 6 beta=4 t=1.5000  Delta=-0.0034±0.0761  (flux)
+   n= 8 beta=5 t=1.6000  Delta=+0.0450±0.1285  (flux)
+   n= 4 beta=2 t=2.0000  Delta=+0.0434±0.0320  (rupture)
+   n= 6 beta=3 t=2.0000  Delta=+0.0660±0.0741  (rupture)
+   n= 8 beta=4 t=2.0000  Delta=-0.0659±0.1409  (rupture)
+   n= 8 beta=4 t=2.0000  Delta=+0.0431±0.1058  (flux)
+   n=10 beta=5 t=2.0000  Delta=+0.5155±0.2403  (rupture)
+
+   fit ln Delta = quadratic in n/(beta-kappa), n >= 3, Delta > 3 sigma (8 points): kappa = 0.480 [0.450,0.515], chi2_min = 12.46/4; chi2(kappa=0) = 172.69; chi2(kappa_1) = 30.49
+   t = 1 sequence n = 3, 4, 5 (beta = n): increments +0.51±0.08, +0.64±0.14 (positive, as predicted);
+     n=3: fitted (kappa_1) Delta = 2.030
+     n=4: fitted (kappa_1) Delta = 2.795
+     n=5: fitted (kappa_1) Delta = 3.332
+     continuum Delta_inf(t=1) from the kappa_1 fit: 6.08  (extrapolation, [S])

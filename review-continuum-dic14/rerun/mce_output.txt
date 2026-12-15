@@ -1,0 +1,20 @@
+[cert] complex radius 1/41; log-ratio disk radius 1/125
+[cert] N=2: 6 surfaces; [beta^4] delta = 3/128
+[cert] N=2: brute subset parity cross-check for degrees four and six
+[cert] N=2: 8 and 64 cube weights cancel by density; [beta^6] delta = -1/256
+[cert] 0 < beta <= 1/5000: delta'/beta^3 in [3/64, 9/64]
+[cert] N=4: 60 surfaces; [beta^16] delta = 15/1073741824
+[cert] 0 < beta <= 1/10000000000000000000: delta'/beta^15 in [15/134217728, 45/134217728]
+[N] beta; e12-e2 and e12-e4 (central values and block-error estimates, both in 1e-6)
+0.5; +399 +/- 111; -71 +/- 54
+1.0; +3482 +/- 114; -7 +/- 55
+1.5; +11500 +/- 121; -13 +/- 53
+2.0; +25481 +/- 144; +35 +/- 64
+2.5; +35519 +/- 121; +73 +/- 57
+3.0; +34082 +/- 101; +556 +/- 54
+3.5; +28079 +/- 88; +1670 +/- 47
+4.0; +22515 +/- 70; +2492 +/- 39
+5.0; +15474 +/- 54; +2357 +/- 31
+6.5; +10412 +/- 40; +1594 +/- 22
+9.0; +6680 +/- 29; +1002 +/- 14
+14.0; +3838 +/- 19; +528 +/- 9

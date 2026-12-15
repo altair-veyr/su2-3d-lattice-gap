@@ -1,0 +1,20 @@
+Exact rational comparisons and downward-rounded sufficient budgets
+delta: linear threshold 125/2802 = 0.0446109921 (display only)
+  sufficient with 0.1401: 0.04461; tight-map series at 0.04556 > target
+X (L=13): linear threshold 36000/1025999 = 0.0350877535 (display only)
+  sufficient with 0.1401: 0.03508; tight-map series at 0.0365 > target
+tight-map delta threshold lies in [45283, 45284] * 10^-6
+
+Numerical sensitivity, Delta0=0.0008 (model), two propagated standard errors
+   N   ell_m   W+Delta0    ratio(delta)    ratio(X, 13)
+   4  10.999   0.036076        0.80868         1.02816
+   4  10.000   0.022488        0.50409         0.64091
+   4   8.999   0.024848        0.55698         0.70816
+   6  10.999   0.019972        0.44768         0.56919
+   6   9.999   0.027837        0.62399         0.79335
+   6   9.000   0.031711        0.71083         0.90376
+   8   8.999   0.039649        0.88878         1.13000
+
+Ising 2D (double, finite-volume formula unchanged, pressure quadrature refined)
+max refined = 0.3333333333 at (K,N,q) = (1.0, 8, 2)
+max ratio shift vs. original = 0

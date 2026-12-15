@@ -1,0 +1,127 @@
+====================================================================================================
+(A) kappa from the n-dependence of delta_G at fixed size (coverage-map/map7_deltas.json) [N]
+====================================================================================================
+G2 n>=4 [4, 6, 8, 12] pts=10 M1       : kappa =  0.638 [ 0.630, 0.645]  chi2/dof =   69.56/6   chi2(kappa=0) =   5741.2   chi2(kappa_1=0.633) =    69.8
+G2 n>=4 [4, 6, 8, 12] pts=10 M2       : kappa =  0.985 [ 0.968, 1.003]  chi2/dof =   43.20/6   chi2(kappa=0) =   5741.2   chi2(kappa_1=0.633) =   516.0
+G2 n>=4 [4, 6, 8, 12] pts=10 M1+c/n^2 : kappa =  0.425 [ 0.393, 0.458]  chi2/dof =   31.01/5   chi2(kappa=0) =    126.3   chi2(kappa_1=0.633) =    66.7
+G2 n>=3 [3, 4, 6, 8, 12] pts=19 M1       : kappa =  0.355 [ 0.350, 0.360]  chi2/dof = 3133.75/15   chi2(kappa=0) =   6032.5   chi2(kappa_1=0.633) =  4097.2
+G2 n>=3 [3, 4, 6, 8, 12] pts=19 M2       : kappa =  0.525 [ 0.513, 0.540]  chi2/dof = 2869.18/15   chi2(kappa=0) =   6032.5   chi2(kappa_1=0.633) =  2919.1
+G2 n>=3 [3, 4, 6, 8, 12] pts=19 M1+c/n^2 : kappa =  0.088 [ 0.073, 0.100]  chi2/dof = 2634.08/14   chi2(kappa=0) =   2667.2   chi2(kappa_1=0.633) =  3927.0
+G1 n>=4 [4, 6, 8] pts= 8 M1       : kappa =  0.655 [ 0.645, 0.665]  chi2/dof =   61.13/4   chi2(kappa=0) =   3095.8   chi2(kappa_1=0.633) =    64.5
+G1 n>=4 [4, 6, 8] pts= 8 M2       : kappa =  1.023 [ 0.998, 1.048]  chi2/dof =   42.26/4   chi2(kappa=0) =   3095.8   chi2(kappa_1=0.633) =   321.4
+G1 n>=4 [4, 6, 8] pts= 8 M1+c/n^2 : kappa =  0.313 [ 0.263, 0.363]  chi2/dof =   23.20/3   chi2(kappa=0) =     48.5   chi2(kappa_1=0.633) =    56.9
+G1 n>=3 [4, 6, 8] pts= 8 M1       : kappa =  0.655 [ 0.645, 0.665]  chi2/dof =   61.13/4   chi2(kappa=0) =   3095.8   chi2(kappa_1=0.633) =    64.5
+G1 n>=3 [4, 6, 8] pts= 8 M2       : kappa =  1.023 [ 0.998, 1.048]  chi2/dof =   42.26/4   chi2(kappa=0) =   3095.8   chi2(kappa_1=0.633) =   321.4
+G1 n>=3 [4, 6, 8] pts= 8 M1+c/n^2 : kappa =  0.313 [ 0.263, 0.363]  chi2/dof =   23.20/3   chi2(kappa=0) =     48.5   chi2(kappa_1=0.633) =    56.9
+Reading: kappa = 0 (no O(a) shift, i.e. 'flat at fixed nominal t') is excluded by a huge chi^2;
+the fitted shift sits between the one-loop 0.633 and the l_m calibration (0.9/beta in M2 form).
+
+====================================================================================================
+(B) direct near-equal-t refinement pairs (no fit) [N]
+====================================================================================================
+ n  2 (beta 1.3315, t 1.5021): 0.07979±0.00092   ->   n  4 (beta 2.6585, t 1.5046): 0.00749±0.00025   increment -0.07229±0.00095
+ n  4 (beta 2.6585, t 1.5046): 0.00749±0.00025   ->   n  8 (beta 5.3093, t 1.5068): 0.02817±0.00109   increment +0.02067±0.00111
+ n  3 (beta 2.1215, t 1.4141): 0.02078±0.00052   ->   n  6 (beta 4.1442, t 1.4478): 0.02753±0.00031   increment +0.00674±0.00061
+ n  4 (beta 2.4216, t 1.6518): 0.00174±0.00024   ->   n  8 (beta 4.7283, t 1.6919): 0.00678±0.00100   increment +0.00504±0.00103
+ n  6 (beta 3.3579, t 1.7868): 0.00047±0.00027   ->   n 12 (beta 6.7525, t 1.7771): 0.00724±0.00107   increment +0.00677±0.00111
+ (t mismatch within a pair is <= 2.5%; n = 2 is at beta < 1.6, outside any weak-coupling regime)
+
+====================================================================================================
+(C) one-loop prediction vs data for fixed-t doubling increments, and ray sums [N/S]
+====================================================================================================
+-- one-loop kappa_1: kappa = 0.633, chi2 = 69.8 for 10 points; ln Phi(x) = 5.280 -5.059 x -0.073 x^2
+   ray t = 1.5046: seed n0 = 4, beta0 = 2.6585, l_m(seed) = 8.00
+     j=0: n   4 ->   8, beta   2.659: delta 0.00674 -> 0.02800, eps_j = +0.02125, beta_j*eps_j = 0.0565
+     j=1: n   8 ->  16, beta   5.317: delta 0.02800 -> 0.04968, eps_j = +0.02169, beta_j*eps_j = 0.1153
+     j=2: n  16 ->  32, beta  10.634: delta 0.04968 -> 0.06442, eps_j = +0.01474, beta_j*eps_j = 0.1568
+     j=3: n  32 ->  64, beta  21.268: delta 0.06442 -> 0.07292, eps_j = +0.00850, beta_j*eps_j = 0.1807
+     j=4: n  64 -> 128, beta  42.536: delta 0.07292 -> 0.07747, eps_j = +0.00455, beta_j*eps_j = 0.1935
+     continuum delta_inf(t) = Phi(t) = 0.08223;  total drift Sigma eps = 0.07549;  ratio delta_inf/delta_seed = 12.20
+   ray t = 1.6202: seed n0 = 6, beta0 = 3.7032, l_m(seed) = 8.00
+     j=0: n   6 ->  12, beta   3.703: delta 0.00753 -> 0.01996, eps_j = +0.01243, beta_j*eps_j = 0.0460
+     j=1: n  12 ->  24, beta   7.406: delta 0.01996 -> 0.03040, eps_j = +0.01044, beta_j*eps_j = 0.0773
+     j=2: n  24 ->  48, beta  14.813: delta 0.03040 -> 0.03698, eps_j = +0.00659, beta_j*eps_j = 0.0976
+     j=3: n  48 ->  96, beta  29.626: delta 0.03698 -> 0.04066, eps_j = +0.00368, beta_j*eps_j = 0.1090
+     j=4: n  96 -> 192, beta  59.252: delta 0.04066 -> 0.04260, eps_j = +0.00194, beta_j*eps_j = 0.1150
+     continuum delta_inf(t) = Phi(t) = 0.04462;  total drift Sigma eps = 0.03708;  ratio delta_inf/delta_seed = 5.92
+   ray t = 1.7771: seed n0 = 12, beta0 = 6.7526, l_m(seed) = 8.00
+     j=0: n  12 ->  24, beta   6.753: delta 0.00727 -> 0.01217, eps_j = +0.00490, beta_j*eps_j = 0.0331
+     j=1: n  24 ->  48, beta  13.505: delta 0.01217 -> 0.01546, eps_j = +0.00328, beta_j*eps_j = 0.0443
+     j=2: n  48 ->  96, beta  27.010: delta 0.01546 -> 0.01734, eps_j = +0.00188, beta_j*eps_j = 0.0509
+     j=3: n  96 -> 192, beta  54.021: delta 0.01734 -> 0.01835, eps_j = +0.00101, beta_j*eps_j = 0.0544
+     j=4: n 192 -> 384, beta 108.041: delta 0.01835 -> 0.01887, eps_j = +0.00052, beta_j*eps_j = 0.0562
+     continuum delta_inf(t) = Phi(t) = 0.01940;  total drift Sigma eps = 0.01213;  ratio delta_inf/delta_seed = 2.67
+   ray t = 2.0: seed n0 = 4, beta0 = 2.0000, l_m(seed) = 11.52
+     j=0: n   4 ->   8, beta   2.000: delta 0.00004 -> 0.00078, eps_j = +0.00074, beta_j*eps_j = 0.0015
+     j=1: n   8 ->  16, beta   4.000: delta 0.00078 -> 0.00235, eps_j = +0.00157, beta_j*eps_j = 0.0063
+     j=2: n  16 ->  32, beta   8.000: delta 0.00235 -> 0.00380, eps_j = +0.00145, beta_j*eps_j = 0.0116
+     j=3: n  32 ->  64, beta  16.000: delta 0.00380 -> 0.00476, eps_j = +0.00096, beta_j*eps_j = 0.0154
+     j=4: n  64 -> 128, beta  32.000: delta 0.00476 -> 0.00530, eps_j = +0.00055, beta_j*eps_j = 0.0176
+     continuum delta_inf(t) = Phi(t) = 0.00590;  total drift Sigma eps = 0.00586;  ratio delta_inf/delta_seed = 152.19
+-- fit M1 (n>=4): kappa = 0.638, chi2 = 69.6 for 10 points; ln Phi(x) = 5.322 -5.112 x -0.052 x^2
+   ray t = 1.5046: seed n0 = 4, beta0 = 2.6585, l_m(seed) = 8.00
+     j=0: n   4 ->   8, beta   2.659: delta 0.00673 -> 0.02815, eps_j = +0.02142, beta_j*eps_j = 0.0569
+     j=1: n   8 ->  16, beta   5.317: delta 0.02815 -> 0.05008, eps_j = +0.02194, beta_j*eps_j = 0.1166
+     j=2: n  16 ->  32, beta  10.634: delta 0.05008 -> 0.06502, eps_j = +0.01494, beta_j*eps_j = 0.1588
+     j=3: n  32 ->  64, beta  21.268: delta 0.06502 -> 0.07364, eps_j = +0.00862, beta_j*eps_j = 0.1833
+     j=4: n  64 -> 128, beta  42.536: delta 0.07364 -> 0.07825, eps_j = +0.00462, beta_j*eps_j = 0.1963
+     continuum delta_inf(t) = Phi(t) = 0.08308;  total drift Sigma eps = 0.07635;  ratio delta_inf/delta_seed = 12.34
+   ray t = 1.6202: seed n0 = 6, beta0 = 3.7032, l_m(seed) = 8.00
+     j=0: n   6 ->  12, beta   3.703: delta 0.00757 -> 0.02014, eps_j = +0.01257, beta_j*eps_j = 0.0465
+     j=1: n  12 ->  24, beta   7.406: delta 0.02014 -> 0.03072, eps_j = +0.01058, beta_j*eps_j = 0.0783
+     j=2: n  24 ->  48, beta  14.813: delta 0.03072 -> 0.03740, eps_j = +0.00668, beta_j*eps_j = 0.0990
+     j=3: n  48 ->  96, beta  29.626: delta 0.03740 -> 0.04114, eps_j = +0.00373, beta_j*eps_j = 0.1106
+     j=4: n  96 -> 192, beta  59.252: delta 0.04114 -> 0.04311, eps_j = +0.00197, beta_j*eps_j = 0.1168
+     continuum delta_inf(t) = Phi(t) = 0.04515;  total drift Sigma eps = 0.03758;  ratio delta_inf/delta_seed = 5.96
+   ray t = 1.7771: seed n0 = 12, beta0 = 6.7526, l_m(seed) = 8.00
+     j=0: n  12 ->  24, beta   6.753: delta 0.00736 -> 0.01234, eps_j = +0.00498, beta_j*eps_j = 0.0336
+     j=1: n  24 ->  48, beta  13.505: delta 0.01234 -> 0.01568, eps_j = +0.00334, beta_j*eps_j = 0.0450
+     j=2: n  48 ->  96, beta  27.010: delta 0.01568 -> 0.01759, eps_j = +0.00191, beta_j*eps_j = 0.0517
+     j=3: n  96 -> 192, beta  54.021: delta 0.01759 -> 0.01862, eps_j = +0.00102, beta_j*eps_j = 0.0553
+     j=4: n 192 -> 384, beta 108.041: delta 0.01862 -> 0.01915, eps_j = +0.00053, beta_j*eps_j = 0.0572
+     continuum delta_inf(t) = Phi(t) = 0.01969;  total drift Sigma eps = 0.01232;  ratio delta_inf/delta_seed = 2.67
+   ray t = 2.0: seed n0 = 4, beta0 = 2.0000, l_m(seed) = 11.52
+     j=0: n   4 ->   8, beta   2.000: delta 0.00004 -> 0.00080, eps_j = +0.00076, beta_j*eps_j = 0.0015
+     j=1: n   8 ->  16, beta   4.000: delta 0.00080 -> 0.00239, eps_j = +0.00160, beta_j*eps_j = 0.0064
+     j=2: n  16 ->  32, beta   8.000: delta 0.00239 -> 0.00387, eps_j = +0.00148, beta_j*eps_j = 0.0118
+     j=3: n  32 ->  64, beta  16.000: delta 0.00387 -> 0.00485, eps_j = +0.00098, beta_j*eps_j = 0.0157
+     j=4: n  64 -> 128, beta  32.000: delta 0.00485 -> 0.00542, eps_j = +0.00056, beta_j*eps_j = 0.0179
+     continuum delta_inf(t) = Phi(t) = 0.00603;  total drift Sigma eps = 0.00599;  ratio delta_inf/delta_seed = 152.29
+
+Linearised one-loop constant: eps_j = C(t) g_j^2, g_j^2 = 4/beta_j, C(t) = (kappa/8) t |Phi'(t)|.
+   t = 1.50: Phi = 0.08425, t|d ln Phi/dt| =   7.92, C(t) = 0.05283, Sigma_j>=0 eps_j ~ 2 C g_0^2 at n0 = 4: 0.15848
+   t = 1.75: Phi = 0.02240, t|d ln Phi/dt| =   9.30, C(t) = 0.01650, Sigma_j>=0 eps_j ~ 2 C g_0^2 at n0 = 4: 0.05776
+   t = 2.00: Phi = 0.00590, t|d ln Phi/dt| =  10.71, C(t) = 0.00500, Sigma_j>=0 eps_j ~ 2 C g_0^2 at n0 = 4: 0.02002
+   t = 2.25: Phi = 0.00154, t|d ln Phi/dt| =  12.13, C(t) = 0.00148, Sigma_j>=0 eps_j ~ 2 C g_0^2 at n0 = 4: 0.00666
+Note: for convex decreasing Phi the linearisation at the continuum end point OVERESTIMATES the drift:
+      Sigma_j eps_j = Phi(t) - Phi(t_eff,0) <= kappa t |Phi'(t)|/(beta0 - kappa)  (conservative margin formula).
+
+====================================================================================================
+(D) required seed position: rays whose continuum size l_m^inf = 3.972 t is fixed [S]
+====================================================================================================
+ l_m^inf | n0 | beta0 on the ray | nominal l_m of the seed (0.9/beta) | seed size with one-loop: 3.972 n0/(beta0-0.633)
+   8.0   |  4 |  1.9860 |  11.63 |  11.75
+   8.0   |  6 |  2.9790 |  10.42 |  10.16
+   8.0   |  8 |  3.9720 |   9.81 |   9.52
+   8.0   | 12 |  5.9580 |   9.21 |   8.95
+   9.0   |  4 |  1.7653 |  13.59 |  14.04
+   9.0   |  6 |  2.6480 |  12.06 |  11.83
+   9.0   |  8 |  3.5307 |  11.29 |  10.97
+   9.0   | 12 |  5.2960 |  10.53 |  10.22
+ => to land at l_m^inf = 8 in the continuum along a fixed-t ray, the seed must be certified at a
+    nominal l_m of 9.2 (n0 = 12) ... 11.6 (n0 = 4): this is the margin that Sigma_j eps_j costs.
+
+====================================================================================================
+(E) one-loop improved rays beta_j = N_j/t + kappa_1 (t_eff fixed): residual drift under the other fits [S]
+====================================================================================================
+ improved ray t_eff = 1.975 (one-loop continuum size), seed n0 = 4, beta0 = 2.6587
+   M2        (kappa_fit 0.985): delta(seed) = 0.00681, delta(j=11) = 0.01073, ratio = 1.577, max one-step increment = +0.00115
+   M1+c/n^2  (kappa_fit 0.425): delta(seed) = 0.00697, delta(j=11) = 0.00327, ratio = 0.469, max one-step increment = -0.00000
+ improved ray t_eff = 1.925 (one-loop continuum size), seed n0 = 6, beta0 = 3.7503
+   M2        (kappa_fit 0.985): delta(seed) = 0.00848, delta(j=11) = 0.01393, ratio = 1.643, max one-step increment = +0.00153
+   M1+c/n^2  (kappa_fit 0.425): delta(seed) = 0.00822, delta(j=11) = 0.00457, ratio = 0.555, max one-step increment = -0.00000
+ improved ray t_eff = 1.9119 (one-loop continuum size), seed n0 = 12, beta0 = 6.9099
+   M2        (kappa_fit 0.985): delta(seed) = 0.01024, delta(j=11) = 0.01492, ratio = 1.457, max one-step increment = +0.00162
+   M1+c/n^2  (kappa_fit 0.425): delta(seed) = 0.00709, delta(j=11) = 0.00498, ratio = 0.702, max one-step increment = -0.00000
+ => with the one-loop shift built into the ray, the residual drift is the model-dependent O(1/beta^2, 1/n^2)
+    part; compare with the factor 12 (n0 = 4) of the unimproved ray in (C).

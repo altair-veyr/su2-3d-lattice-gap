@@ -1,0 +1,58 @@
+== 1. Four-point Lagrange interpolation, nodes -1,0,1,2, x in [0,1] ==
+OK   L_-1 + L_2 = -x(1-x)/2
+OK   L_0 + L_1 = 1 + x(1-x)/2
+OK   L_-1 = -x(1-x)(2-x)/6
+OK   L_2  = -x(1-x)(1+x)/6
+OK   omega = (x+1)x(x-1)(x-2) = u(2+u), u=x(1-x)
+OK   max omega on [0,1] = (1/4)(2+1/4) = 9/16
+OK   remainder coefficient (9/16)/4! = 3/128
+OK   sum of positive weights <= 9/8 (so 5/4 in OSA4 is valid but loose)
+
+== 2. Thresholds of the main theorem ==
+OK   theta = 12.9*0.05 = 0.645
+B          = 0.0231445220867775 (exact 9257808834711/400000000000000 )
+5B/4 + R   = 0.04299315260847188
+9B/8 + R   = 0.040100087347624686
+OK   5B/4 + 3*0.6/128 < 0.0430 (OSA4 claim)
+   margin to 0.0430 = 6.847391528125e-06
+OK   9B/8 + 3*0.6/128 < 0.0402 (sharpened)
+   admissible sup h^4*Delta^(4) for 0.0449 (flux theorem) : with 5/4 -> 0.6813588220385334 ; with 9/8 -> 0.8047962731680134
+   admissible sup h^4*Delta^(4) for 1/20 (gap criterion) : with 5/4 -> 0.8989588220385333 ; with 9/8 -> 1.0223962731680134
+
+== 2b. Seed margin: largest seed e <= x0 for which the conclusion still closes ==
+OK   cumulant bound 3/5, weight 5/4, target 0.0449: seeds e <= 0.0508 suffice
+OK   cumulant bound 3/5, weight 5/4, target 1/20: seeds e <= 0.0527 suffice
+OK   cumulant bound 3/5, weight 9/8, target 0.0449: seeds e <= 0.0521 suffice
+OK   cumulant bound 3/5, weight 9/8, target 1/20: seeds e <= 0.0541 suffice
+OK   cumulant bound 0, weight 5/4, target 0.0449: seeds e <= 0.0558 suffice
+OK   cumulant bound 0, weight 5/4, target 1/20: seeds e <= 0.0573 suffice
+OK   cumulant bound 0, weight 9/8, target 0.0449: seeds e <= 0.0572 suffice
+OK   cumulant bound 0, weight 9/8, target 1/20: seeds e <= 0.0588 suffice
+OK   (n/(4l))^3 <= 1.01 needs max l / min l <= 1.0033 (1.0033^3 < 1.01)
+
+== 3. Variant with seeds e <= 0.069 (size 16 l) ==
+OK   12.9*0.069 = 0.8901
+OK   0.8901^16 < 0.645^4
+OK   variant: 5B/4 + 3*0.6/128 < 0.0430 still
+OK   0.01655*0.8901^16 < 1/160
+
+== 4. Section 3, partial converse ==
+OK   e^{5/2} > 12.18 (Taylor partial sum, rational)
+OK   2*0.30*e^{-5/2} < 0.0493 < 0.05  (OSA4 says < 0.060: true but the 0.05 version applies)
+OK   three levels 1/13: exp(e) = 7396/7141
+OK   three levels satisfy sum x <= 0.30 and l E = 2 log 13 >= 5 (13^2 > e^5)
+OK   neutral doublet at l*eps=0: (1+y)^2/(1+y^2) = 2
+
+== 5. Section 2 (2D) side conditions ==
+OK   discriminant 16 - 48 a^2 < 0 at a = 3/2 (so the Riccati subsolution step holds for all b)
+OK   ...and already for every a >= 0.58
+
+== 6. log cosh spike: 4th derivative of log cosh(k y) at 0 is -2 k^4 ==
+OK   coefficient of y^4 in log cosh y is -1/12
+OK   so d^4/dy^4 log cosh(ky) at 0 = 24*(-1/12) k^4 = -2k^4
+
+== 7. Gaussian bench ==
+OK   (log b)'''' = -6/b^4 => F'''' = 3d/b^4
+OK   8*3d_n - 3d_2n = -21k (beta^4 Delta'''' of a Gaussian with k zero modes)
+
+ALL OK

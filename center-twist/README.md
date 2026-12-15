@@ -34,8 +34,8 @@ elettrici e ∈ ℤ₂²: P_e = ¼Σ_k(−1)^{e·k}Ω^k, **Ẑ[e] = Tr(P_eT^t) =
 **R_S := (1−p₀)/p₀ = D_S/(4−D_S) = Σ_{e≠0}e^{−F_e}**, F_e = −log(Ẑ[e]/Ẑ[0]) energie libere di flusso elettrico.
 Telescopio: Δ = Σ_S w_S d_S, S ∈ {n×n, n×2n, 2n×2n}, w = 4, 2, 1, t = n, d_S = 2 log Z_S(t) − log Z_S(2t) (`study-monotonicity/` §Q2).
 
-**Teorema 1.** d_S = d⁰_S + 2 log(1+R_S(t)) − log(1+R_S(2t)), d⁰_S := 2 log Ẑ_S0 (`t`, non pubblico) − log Ẑ_S0 (`2t`, non pubblico) ≥ 0.
-*Dim.* Z = Ẑ[0](1+R); d⁰ ≥ 0 da Tr(A²) ≤ (Tr A)² con A = P₀T^t ≥ 0. ∎ Quindi **Δ = Δ⁰ + Σ_S w_S[2 log(1+R_S(t)) − log(1+R_S(2t))]**.
+**Teorema 1.** d_S = d⁰_S + 2 log(1+R_S(t)) − log(1+R_S(2t)), d⁰_S := 2 log Ẑ_S0 − log Ẑ_S0 ≥ 0.
+*Dim.* Z = Ẑ0; d⁰ ≥ 0 da Tr(A²) ≤ (Tr A)² con A = P₀T^t ≥ 0. ∎ Quindi **Δ = Δ⁰ + Σ_S w_S[2 log(1+R_S(t)) − log(1+R_S(2t))]**.
 **Corollario 2 (twist ⇒ Δ).** Δ ≤ Δ⁰ + 2Σ_S w_S log(4/(4 − D_S(t))).
 **Corollario 3 (Δ ⇒ twist), per d_S ≤ ln 2 e con Z_k > 0.** δ_k(S) ≤ B(d_S), B(x) = 1 − √(2e^{−x} − 1) (come `vortex-bounds/` §2, qui per ogni k su ogni fetta).
 *Dim.* e^{−d} = Z(2t)/Z(t)² ≤ Σ_e p_e² ≤ (1 − δ_k/2)² + (δ_k/2)², e δ_k/2 < ½ perché Z_k > 0. ∎
@@ -83,7 +83,7 @@ tori di lato L√σ ≈ 2,6–2,7, più un gap neutro grossolano (≈ 75–80 % 
   [C]; (ii) decimazioni covarianti per il centro fino a un toro grossolano di taglia fissa in regime di sviluppo convergente: è la
   sincronizzazione di Tomboulis, in volume finito (finitamente molti passi K ≈ log₂β) ma ancora aperta [C].
 
-## 5. Misura (codice pronto, pilota fatto; produzione da lanciare sul workstation) [N per il pilota, stima per i costi]
+## 5. Misura (codice pronto, pilota fatto; produzione da lanciare sulla workstation) [N per il pilota, stima per i costi]
 **Metodo.** `hb3d_twist.c` = `delta-map/hb3d.c` (stesso RNG, heat bath, overrelaxation, convenzione U·staple) su tori Lx×Ly×Lt (tempo = terzo asse),
 con peso exp(β Σ_p c_p ½trU_p), c_p = λ sulla pila (modo 1: piano (x,t), L_y placchette; modo 2: (y,t), L_x; modo 3: entrambe), 1 altrove.
 **F_v = −log(Z_k/Z₀) = β∫_{−1}^{1}⟨S_pila⟩_λ dλ**, Simpson su 17 nodi uniformi (la parte dispari si cancella esattamente coi nodi simmetrici).
@@ -106,20 +106,20 @@ di Simpson, 1,0 µs/sito-sweep (0,48 ×2 per 24 lavori). σ(δ) = 3·10⁻⁴ su
 su G3, G4. Con il tetto di 900 ore-core entrano **n = 4, 6, ℓ_m = 6–11: 816 lavori, ≈ 820 ore-core, ≈ 34 h con 24 lavori** (lavoro più lungo
 ≈ 17 h); n = 8 a ℓ_m = 7–9 con σ = 10⁻³ è un'estensione separata da ≈ 450 ore-core. Precisione attesa sul maggiorante del flusso
 U ≈ 8δ(G1) + 2δ(G2): σ(U) ≈ 2,5·10⁻³ vicino alla soglia (soglia U ≤ 0,046 con Δ⁰ ≤ 0,004).
-**Comandi (workstation, dalla radice `.`):**
+**Comandi (workstation, dalla radice `<project root>/`):**
 ```
 # portatile -> workstation (una volta)
-rsync -av center-twist/{hb3d_twist.c,run_twist.py,gen_twist_jobs.py,twist_analyze.py} workstation:center-twist/
-# sul workstation: compilare UNA volta (run_twist.py compilerebbe da sé, ma 24 lavori in parallelo farebbero a gara)
-cd . && gcc -O3 -march=native -o center-twist/hb3d_twist center-twist/hb3d_twist.c -lm
+rsync -av <project root>/center-twist/{hb3d_twist.c,run_twist.py,gen_twist_jobs.py,twist_analyze.py} workstation:<project root>/center-twist/
+# sulla workstation: compilare UNA volta (run_twist.py compilerebbe da sé, ma 24 lavori in parallelo farebbero a gara)
+cd <project root>/ && gcc -O3 -march=native -o center-twist/hb3d_twist center-twist/hb3d_twist.c -lm
 .venv/bin/python center-twist/gen_twist_jobs.py center-twist/jobs_prod.txt            # n = 4, 6 (≈ 820 ore-core)
 .venv/bin/python center-twist/gen_twist_jobs.py center-twist/jobs_n8.txt --n 8 --lm 7,8,9 --budget 500   # facoltativo (≈ 450)
-mkdir -p center-twist/out_prod && cd backgrounds && \
-  SUMMARY_CMD=".venv/bin/python center-twist/twist_analyze.py OUT" \
-  nohup ./bkg_queue.sh center-twist/jobs_prod.txt center-twist/out_prod \
-  > center-twist/out_prod/dispatcher.log 2>&1 &
+mkdir -p <project root>/center-twist/out_prod && cd backgrounds && \
+  SUMMARY_CMD="<project root>/.venv/bin/python <project root>/center-twist/twist_analyze.py OUT" \
+  nohup ./bkg_queue.sh <project root>/center-twist/jobs_prod.txt <project root>/center-twist/out_prod \
+  > <project root>/center-twist/out_prod/dispatcher.log 2>&1 &
 # stato: cat center-twist/out_prod/STATUS.txt ; analisi in corso: .venv/bin/python center-twist/twist_analyze.py center-twist/out_prod
-# ritorno: rsync -av workstation:center-twist/out_prod/ center-twist/out_prod/
+# ritorno: rsync -av workstation:<project root>/center-twist/out_prod/ <project root>/center-twist/out_prod/
 ```
 Riproduzione locale: `gen_twist_jobs.py center-twist/jobs_sc.txt --set sc --root $PWD` (e `--set pilot`), poi ogni riga `NAME|cmd` con
 OUT → cartella di uscita (4 processi, ≈ 2–3 min ciascuno); `twist_analyze.py center-twist/out_sc --sc`, `… out_pilot2`.
@@ -172,8 +172,8 @@ P_e = ¼Σ_k(−1)^{e·k}Ω^k, **Ẑ[e] = Tr(P_eT^t) = ¼Σ_k(−1)^{e·k}Z_k �
 **R_S := (1−p₀)/p₀ = D_S/(4−D_S) = Σ_{e≠0}e^{−F_e}**, F_e = −log(Ẑ[e]/Ẑ[0]) electric-flux free energies.
 Telescope: Δ = Σ_S w_S d_S, S ∈ {n×n, n×2n, 2n×2n}, w = 4, 2, 1, t = n, d_S = 2 log Z_S(t) − log Z_S(2t) (`study-monotonicity/` §Q2).
 
-**Theorem 1.** d_S = d⁰_S + 2 log(1+R_S(t)) − log(1+R_S(2t)), d⁰_S := 2 log Ẑ_S0 (`t`, non pubblico) − log Ẑ_S0 (`2t`, non pubblico) ≥ 0.
-*Proof.* Z = Ẑ[0](1+R); d⁰ ≥ 0 from Tr(A²) ≤ (Tr A)² with A = P₀T^t ≥ 0. ∎ Hence **Δ = Δ⁰ + Σ_S w_S[2 log(1+R_S(t)) − log(1+R_S(2t))]**.
+**Theorem 1.** d_S = d⁰_S + 2 log(1+R_S(t)) − log(1+R_S(2t)), d⁰_S := 2 log Ẑ_S0 − log Ẑ_S0 ≥ 0.
+*Proof.* Z = Ẑ0; d⁰ ≥ 0 from Tr(A²) ≤ (Tr A)² with A = P₀T^t ≥ 0. ∎ Hence **Δ = Δ⁰ + Σ_S w_S[2 log(1+R_S(t)) − log(1+R_S(2t))]**.
 **Corollary 2 (twists ⇒ Δ).** Δ ≤ Δ⁰ + 2Σ_S w_S log(4/(4 − D_S(t))).
 **Corollary 3 (Δ ⇒ twists), for d_S ≤ ln 2 and with Z_k > 0.** δ_k(S) ≤ B(d_S), B(x) = 1 − √(2e^{−x} − 1) (as in `vortex-bounds/` §2, here for every k on every slice).
 *Proof.* e^{−d} = Z(2t)/Z(t)² ≤ Σ_e p_e² ≤ (1 − δ_k/2)² + (δ_k/2)², and δ_k/2 < ½ since Z_k > 0. ∎

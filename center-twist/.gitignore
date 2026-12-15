@@ -1,0 +1,8 @@
+out_sc/
+out_sc2/
+out_pilot/
+out_pilot2/
+out_prod/
+hb3d_twist
+*.ckpt
+out_anom/

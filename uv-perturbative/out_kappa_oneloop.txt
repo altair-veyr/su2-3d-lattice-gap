@@ -1,0 +1,41 @@
+=== (1) Moore hep-lat/9709053 Eq. (25), one-loop O(a) coupling shift ===
+SU(2)+fundamental Higgs: (Z_g^-1 - 1)/(g^2 a/4) = 0.6674   (paper Eq. (80): 0.6674)
+SU(3)+adjoint Higgs:     (Z_g^-1 - 1)/(g^2 a/4) = 1.3299   (paper Eq. (88): 1.3299)
+SU(5)+adjoint Higgs:     (Z_g^-1 - 1)/(g^2 a/4) = 2.4535   (paper Eq. (94): 2.454)
+pure SU(2): beta_L = 4/(g^2 a) + kappa_1,  kappa_1 = 0.633383
+pure SU(3): beta_L = 6/(g^2 a) + kappa_1,  kappa_1 = 1.841777
+pure SU(4): beta_L = 8/(g^2 a) + kappa_1,  kappa_1 = 3.533530
+=> SU(2): a g^2 = 4/(beta - 0.6334) + O(beta^-3);  t_eff = n/(beta - kappa_1)
+
+=== (2) empirical 1/beta coefficients (asymptotic reading) and mean field ===
+glueball fit  a m = 6.3/beta (1 + 0.9/beta)       -> kappa_glue  = 0.900
+string fit    a sqrt(s) = 1.341/b_I (1-0.314/b_I),  b_I = beta - 1 + O(1/beta) -> kappa_str = 0.686
+mean field    beta_I = beta <u_p>, 1-<u_p> = (N^2-1)/(d beta) = 1/beta (3D SU(2)) -> kappa_MF = 1.000
+Only the one-loop kappa_1 is a derived number; the fitted ones absorb O(1/beta^2) and O(a^2).
+
+=== (3) exact 2D SU(2) check: increments under refinement at fixed physical area ===
+ tau = A/beta (small box), steps A -> 4A, beta -> 4 beta; eps = e(4A;4b) - e(A;b)
+ pred1 = (3/4) kappa tau|e'|/beta (linear, kappa = 1/2);  ratio eps/pred1 ;  ratio with mean-field kappa = 3/2
+ tau = 0.25:  e_inf = 0.572468
+   A=     8 beta=    32.000  e-e_inf=-7.227e-03  e-e_inf(shifted)=+6.298e-04  eps=+5.312e-03  eps/pred1=0.9084  eps/pred_MF=0.3028
+   A=    32 beta=   128.000  e-e_inf=-1.915e-03  e-e_inf(shifted)=+3.762e-05  eps=+1.430e-03  eps/pred1=0.9783  eps/pred_MF=0.3261
+   A=   128 beta=   512.000  e-e_inf=-4.852e-04  e-e_inf(shifted)=+2.324e-06  eps=+3.635e-04  eps/pred1=0.9946  eps/pred_MF=0.3315
+   A=   512 beta=  2048.000  e-e_inf=-1.217e-04  e-e_inf(shifted)=+1.448e-07  eps=+9.124e-05  eps/pred1=0.9987  eps/pred_MF=0.3329
+   A=  2048 beta=  8192.000  e-e_inf=-3.045e-05  e-e_inf(shifted)=+9.044e-09  eps=+2.283e-05  eps/pred1=0.9997  eps/pred_MF=0.3332
+   A=  8192 beta= 32768.000  e-e_inf=-7.613e-06  e-e_inf(shifted)=+5.644e-10  eps=+5.710e-06  eps/pred1=0.9999  eps/pred_MF=0.3333
+ tau = 0.5:  e_inf = 0.240073
+   A=     8 beta=    16.000  e-e_inf=-1.232e-02  e-e_inf(shifted)=+1.198e-03  eps=+9.019e-03  eps/pred1=0.8948  eps/pred_MF=0.2983
+   A=    32 beta=    64.000  e-e_inf=-3.297e-03  e-e_inf(shifted)=+6.767e-05  eps=+2.461e-03  eps/pred1=0.9766  eps/pred_MF=0.3255
+   A=   128 beta=   256.000  e-e_inf=-8.361e-04  e-e_inf(shifted)=+4.125e-06  eps=+6.263e-04  eps/pred1=0.9943  eps/pred_MF=0.3314
+   A=   512 beta=  1024.000  e-e_inf=-2.097e-04  e-e_inf(shifted)=+2.562e-07  eps=+1.573e-04  eps/pred1=0.9986  eps/pred_MF=0.3329
+   A=  2048 beta=  4096.000  e-e_inf=-5.248e-05  e-e_inf(shifted)=+1.599e-08  eps=+3.936e-05  eps/pred1=0.9996  eps/pred_MF=0.3332
+   A=  8192 beta= 16384.000  e-e_inf=-1.312e-05  e-e_inf(shifted)=+9.993e-10  eps=+9.842e-06  eps/pred1=0.9999  eps/pred_MF=0.3333
+ tau = 1.0:  e_inf = 0.035977
+   A=     8 beta=     8.000  e-e_inf=-6.885e-03  e-e_inf(shifted)=+1.420e-03  eps=+4.787e-03  eps/pred1=0.7225  eps/pred_MF=0.2408
+   A=    32 beta=    32.000  e-e_inf=-2.098e-03  e-e_inf(shifted)=+7.809e-05  eps=+1.553e-03  eps/pred1=0.9374  eps/pred_MF=0.3125
+   A=   128 beta=   128.000  e-e_inf=-5.454e-04  e-e_inf(shifted)=+4.733e-06  eps=+4.078e-04  eps/pred1=0.9847  eps/pred_MF=0.3282
+   A=   512 beta=   512.000  e-e_inf=-1.376e-04  e-e_inf(shifted)=+2.935e-07  eps=+1.031e-04  eps/pred1=0.9962  eps/pred_MF=0.3321
+   A=  2048 beta=  2048.000  e-e_inf=-3.448e-05  e-e_inf(shifted)=+1.831e-08  eps=+2.586e-05  eps/pred1=0.9991  eps/pred_MF=0.3330
+   A=  8192 beta=  8192.000  e-e_inf=-8.626e-06  e-e_inf(shifted)=+1.144e-09  eps=+6.469e-06  eps/pred1=0.9998  eps/pred_MF=0.3333
+ => in 2D the refinement increments are positive, ~1/beta, and the shift beta -> beta - 1/2 removes
+    the 1/beta term (residual ~1/beta^2); mean field (kappa = 3/2) overestimates by 3x.

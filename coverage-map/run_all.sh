@@ -12,6 +12,8 @@ nice -n 10 $PY center-twist/twist_analyze.py $C/data/out_prod > $C/out3_twist_an
 for p in "4 6" "6 8" "4 8"; do set -- $p; nice -n 10 $PY kappa-coarse/kappa_from_mc.py --fine $C/out3_twist_analyze.txt --nfine $2 --coarse $C/out3_twist_analyze.txt --ncoarse $1 --nmc 4000 > $C/out3_kappa_$1_$2.txt; done
 nice -n 10 $PY $C/queue_progress.py data/jobs_prod.txt > $C/out2_queue_progress_prod.txt
 nice -n 10 $PY $C/queue_progress.py data/jobs_n8.txt > $C/out2_queue_progress_n8.txt
+# SECTION 5 (12 Dec 08:41 UTC snapshot: n = 12 and double twist): map5.py -> out5_map.txt (out3_map.txt is regenerated on the same data and now also contains n = 12 rows)
+nice -n 10 $PY $C/map5.py > $C/out5_map.txt
 # SECTION 4 (11 Dec, complete flux queue; data/out_flux, SNAPSHOT_FLUX.txt): needs map2_deltas.json from map2.py above
 for n in 4 6; do rm -rf $C/data/out_flux_long_n$n; mkdir -p $C/data/out_flux_long_n$n; done
 for f in $C/data/out_flux/fx_4x4x24_* $C/data/out_flux/fx_8x4x24_* $C/data/out_flux/fx_8x8x24_*; do ln -sf ../out_flux/$(basename $f) $C/data/out_flux_long_n4/$(basename $f); done
@@ -19,6 +21,8 @@ for f in $C/data/out_flux/fx_6x6x36_* $C/data/out_flux/fx_12x6x36_* $C/data/out_
 for n in 4 6; do nice -n 10 $PY flux-box/analyze_flux.py $C/data/out_flux_long_n$n --t $n --csv $C/out4_flux_energies_n$n.csv > $C/out4_flux_energies_n$n.txt; done
 nice -n 10 $PY $C/nS_analyze2.py $C/data/out_flux --n 4,6,8 --beta 2.0719,2.2301,2.4216,2.6585,2.96,3.3579,2.8507,3.0798,3.7032,4.1442,4.7283,4.2744,5.3093 --mc 300 --csv $C/out4_nS.csv > $C/out4_nS.txt
 nice -n 10 $PY $C/flux_analysis.py > $C/out4_flux_analysis.txt
+# SECTION 6 (12 Dec): Astra criterion check (needs out4_flux_energies_n*.txt, out4_nS.csv, map5_deltas.json from the steps above)
+nice -n 10 $PY $C/astra_check.py > $C/out6_astra.txt
 if [ "${RUN_SECTION1:-0}" = "1" ]; then
   rm -rf $C/data/out_flux_long; mkdir -p $C/data/out_flux_long   # Section 1 used only the 31 long-torus files then available; now all 144 are linked
   for f in $C/data/out_flux/fx_*x24_* $C/data/out_flux/fx_*x36_*; do ln -sf ../out_flux/$(basename $f) $C/data/out_flux_long/$(basename $f); done
@@ -30,5 +34,5 @@ if [ "${RUN_SECTION1:-0}" = "1" ]; then
   nice -n 10 $PY $C/cost_estimates.py > $C/out_cost_estimates.txt
 fi
 # refresh the data (read-only on the workstation):
-#   rsync -a --exclude ckpt --exclude logs workstation:center-twist/out_prod/ $C/data/out_prod/ ; date -u > $C/data/SNAPSHOT_TIME.txt
-#   scp workstation:center-twist/jobs_n8.txt $C/data/
+#   rsync -a --exclude ckpt --exclude logs workstation:<project root>/center-twist/out_prod/ $C/data/out_prod/ ; date -u > $C/data/SNAPSHOT_TIME.txt
+#   scp workstation:<project root>/center-twist/jobs_n8.txt $C/data/

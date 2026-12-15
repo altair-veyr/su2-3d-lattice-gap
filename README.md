@@ -2,7 +2,7 @@
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; this release v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11 December 2026).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14 and 15 December 2026).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
@@ -33,6 +33,34 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 - **Numerical / estimates**: the map of Δ, the scaling at fixed physical size, the flux-tube reading. These are *not* proofs.
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
+
+## Update, 15 December 2026: continuum programme, seeds at fixed physical size, β = 2 node, new spectral criterion
+This update adds the exploratory work of 12–15 December, each folder with its status label and (where it exists) its model-referee folder.
+It is a **working archive**: several items are *not reviewed*, and nothing here is a mass gap in the continuum or in 4D. The stable,
+reviewed results (Theorems FB and AL for 0 < β ≤ 1.80) remain in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law ; cite that one for them.
+- **Seeds at fixed physical size** (`seed-certified/`, `seed-certified-t22/`, `tail-t25/`, `seed-3x3/`, `cells-to-2/`; reviews `review-seed-certified/`,
+  `review-seed-certified-t22/`, `review-tail-t25/`, `review-seed-3x3/`). [cert with hypotheses] first certified seeds along fixed rays N/β = t;
+  a 3×3-slice code (β = 1.81: e(3) ≤ 0.050654). **β = 2 node:** e(3; 2) ≤ 0.055111 and e(5; 2) ≤ 0.033877 ([cert], confirmed by a model referee in
+  exact rationals; thin margins 0.00045 on the variance and 0.012 on e(3)). `cells-to-2/` closes the cell [1.80, 1.81] (not reviewed); the remaining cells up to β = 2 were
+  queued but are **not finished**, so continuous coverage stops at β ≤ 1.81.
+- **New spectral criterion** (`osare-astra-13/`, `osare-astra-14/` with `review-osare-astra-13/`, `review-osare-astra-14/`). [D given the seeds] from a defect
+  e(s) ≤ 0.1301 one gets a gap on every square slice M ≥ 2s; at β = 2 gap > 0.4279 for sides ≥ 6; on 0 < β ≤ 1.80 gap > 0.391 for sides ≥ 8 (versus
+  0.0765 in Theorem FB). The Opus referee found the proofs correct. A uniform seed towards the continuum is **still open** (no-go results stand).
+- **Continuum programme** (`continuum-push/`, `monotonicity-M/`, `monotonicity-cert/`, `continuum-toy/`, `continuum-hplus/`, `uv-perturbative/`, `sign-of-L/`,
+  `induction-rule/`, `middle-gap-map/`, `sa-bridge/`, `sa-bridge-routes/`, and `review-*` folders). Theorems CP and CP′ [D given hypotheses]: one fixed ray with a good seed plus a
+  one-sided bound would give the gap uniform in the lattice spacing; the hypotheses are open. The Sussman–Alpöge bridge holds as a conditional implication; the
+  gap to their thresholds is astronomically large (`middle-gap-map/`, [K]). Several folders are not reviewed.
+- **Numerics** (`coverage-map/` §5–§7, `seed-v2-analysis/`, `seed-n8/`, `center-twist/`) [N]. The n = 8 plan was still running when this archive was prepared:
+  `seed-n8/` contains plan and scripts only, no data. Raw Monte Carlo data are not included (regenerate with the scripts and job lists).
+- **Notes and drafts:** `bh-foundation/` (area law from a short self-contained part of the Sussman–Alpöge argument, [D given the seed], reviewed), `full-band-corrected/`
+  (Theorem FB recomputed with the referee-corrected code; same upper bounds to 12 digits; the `ray44_*.json` files, identical to those of `full-band/out/`, are not repeated),
+  `area-law-band/`, `area-law-band-opus/`, `paper-2026-v3/` (source of the published version 2), `note-continuum-2026/` and `note-flux-2026/` (**drafts**, with
+  `review-note-continuum/`, `review-note-flux/`), `lit-novelty-fb-al/`, `lit-stato-dic14/` (literature checks).
+- **Lean** (`lean-pilot/`): new files for Theorems CP and CP′, the seed criteria and the area-law model (no `sorry`, standard axioms only, as checked by the author's
+  coordinator at the time). `lean-pilot/README.md` and `LeanPilot.lean` are hashed in `archive-2026/MANIFEST.sha256` and are left unchanged; the current versions are
+  `lean-pilot/README-2026-12-15.md` and `lean-pilot/LeanPilot-2026-12-15.lean.txt` (rename them to build the new modules).
+- All referee work is by language models; no human expert has checked this material. Files were privacy-filtered (paths, workstation name, links to
+  non-public folders); `sa-3d/src`, outreach material and logs are not included.
 
 ## Update, 14 December 2026: version 2 published; clean repository
 
@@ -90,6 +118,7 @@ cited instead.
 ---
 
 ## Sintesi in italiano
+**Aggiornamento del 15 dicembre 2026 (versione 1.1.0):** aggiunti il programma verso il continuo, i semi a taglia fisica fissa (nodo β = 2 certificato e rivisto da un modello), il nuovo criterio spettrale (gap > 0,391 per lati ≥ 8 su (0; 1,80]), le note in bozza e i file Lean nuovi. Molte cartelle non sono ancora riviste; il continuo resta aperto. Risultati stabili: repository pulito.
 **Aggiornamento del 13 dicembre 2026:** `full-band/` estende il gap reticolare (gap uniforme nel volume, limite periodico e vuoto unici) a **ogni β ∈ (0; 1,80]**, certificato con ipotesi e rivisto da due referee-modello.
 **Come orientarsi:** `nucleus-state/README.md` per lo stato attuale del nucleo; `INDEX.md` per l'elenco di tutte le cartelle per tema.
 **Aggiornamento dell'11 dicembre 2026:** la nota `nucleus-state/README.md` riassume lo stato del nucleo verso il continuo: il gap uniforme

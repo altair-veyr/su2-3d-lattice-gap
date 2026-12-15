@@ -1,0 +1,6 @@
+rays t: [1.5046, 1.6518, 1.7936, 1.9306, 1.6202, 1.7868, 1.9482, 2.1047]
+n=8 target betas: [3.8009, 4.1064, 4.1438, 4.4602, 4.4772, 4.8432, 4.9376, 5.317] END = 5.375
+target sigma_L 0.015: sigma_L = 0.0150, cost = 92.4 core-h
+target sigma_L 0.01: sigma_L = 0.0100, cost = 207.1 core-h
+target sigma_L 0.0075: sigma_L = 0.0075, cost = 368.0 core-h
+jobs_n8.txt: 344 jobs, sigma_L = 0.0075, cost = 368.0 core-h

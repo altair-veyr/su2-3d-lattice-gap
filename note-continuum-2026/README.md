@@ -1,0 +1,91 @@
+# note-continuum-2026 — Bozza di nota sul programma verso il gap nel continuo (SU(2), 3D, Wilson)
+
+*English version below: [English version](#english-version)*
+
+Agente: Claude Sonnet 5.5, 14 dicembre 2026. Scritto solo in questa cartella; nessun commit, nessuna installazione, nessun ssh, nessun calcolo.
+**Stato di review: non rivista** (nessun referee, nessun umano). È una **bozza**. Aggiornata il 14 dicembre sera.
+
+## Consegna
+- `note.tex`, `refs.bib`, `note.pdf` (24 pagine, dopo l'aggiornamento del 15 dicembre; `pdflatex` + `bibtex` + `pdflatex` ×2, senza errori né riferimenti non risolti né overfull).
+- Preambolo e macro di stato ripresi da `paper-2026-v3/paper.tex` (`\proved`, `\pcert`, `\cert`, `\numer`, `\conj`, `\asserted`, `\status`), più `\heur` (stima senza prova), `\unrev` (non rivisto), `\todo{}` e `\todonum{}` (segnaposto visibili in rosso/blu).
+- Ricostruzione: `pdflatex note && bibtex note && pdflatex note && pdflatex note`.
+
+## Tesi e contenuto
+Il gap uniforme (a ogni β grande, in unità fisiche) e il confinamento con tensione fisica uniforme seguono da **un solo enunciato (S)** sul seme a taglia fisica fissa: δ(N³;β) ≤ η < 1/160 sulla banda t\* ≤ N/β ≤ t\*\*. Con una sola semiretta serve in più una limitazione da un lato (B_K) (Teorema CP′), che non porta fisica. (S) **non è dimostrato**; la nota dice che cosa manca.
+1. Teoremi FB e AL a β fisso (hexagon:2612.00919v2): citati, non ripetuti.
+2. Lemma A′, Corollario «banda», Teorema CP, CP′, Corollario K, «un cutoff decide».
+3. Riduzioni del seme: criterio Z(n/2)⁴/Z(2n) ≤ 1,79 ⇒ e(n) < 0,05 (ricontrollato qui) e tetto 2s; due sezioni e informazione mutua (corretta ma non utile, commento del referee); raddoppio a rango due, soglia 0,0758; (K4) e regioni senza zeri.
+4. No-go e controlli: SU(2) 2D fino al continuo; U(1) Villain 3D (il seme cade); Ising 2D; (H⁺) gaussiano e controesempio; monotonia agli estremi; «area + gap a β fisso non danno P3».
+5. Evidenza numerica (`coverage-map/` §4–7): δ_G2 piatto da n = 4 a 12, bordo di U, criterio di Astra a ℓ_m = 9, anomalia G3/G4 non confermata; sezione riservata al piano v2.
+6. Che cosa manca: (A) il seme per ogni N sulla semiretta; (B) seme certificato a N finito più (H⁺) quantitativa con errori sommabili espliciti (UV: Bałaban, Sussman–Alpöge (M4)).
+7. Dichiarazione sull'IA (come nell'articolo) e tabella dello stato di review.
+
+## Aggiornamento (14 dic, sera)
+Integrati: (1) formalizzazione Lean di CP/CP′ (`lean-pilot/` §11): costante del gap provata 0,018/(4ρt\*), 0,306 solo come ipotesi; (B_K) puntuale con derivata destra; elenco di ciò che resta ipotesi; (2) piano v2 completo (`seed-v2-analysis/`, `review-seed-v2/`): tabella n = 4, 6, ℓ_m = 8–11 con i tetti prudenti, precisazioni del referee (soglie condizionali, 0,0758 ↔ q = 512, t\* = q·t, L cala da n = 4 a 6, seme del continuo sotto soglia in tutti i modelli solo a n = 6, ℓ_m = 11; incertezza ≥ 10× per t ≲ 1,8); i vecchi valori di L a n = 4, ℓ_m = 9 (0,090) sono superati (0,127: tetto 0,0504, non < 0,05); (3) nuova §4-bis «Certified seeds at fixed physical size» (OSA7, OSA8 con la correzione del referee a n = 4 e il fattore 8837 dichiarato artefatto, OSA9: ponte fino a β ≈ 1,807, nessun punto oltre, K inutile); (4) nuova sezione «Route B» da `uv-perturbative/` (non rivista), con il contrasto di segno dei dati v2; (5) «Che cosa manca» riscritta: il seme lungo tutto il raggio, oppure un seme certificato oltre β ≈ 1,8 più il controllo rigoroso della coda.
+
+## Correzioni del referee GPT (`review-note-continuum/`), applicate (nota ora di 21 pagine)
+Applicate tutte e 20, con il testo sostitutivo dove dato: (1) unità in 3D β = 4/(a g²), ℓ = 4N/β, stato del corollario «banda» (dedotto direttamente da (F1)–(F3), controllato dal referee), 0 < η < 1/160, ambito «uniform lattice bounds», titolo cambiato; (2) «Earlier preprint results», F2 = lemma ordinario per M ≥ n, F3 con x₀ > 0, F4 per l,N ≥ 3, nessun diritto di priorità su C-361-6(1); (3) coefficienti esatti log(200/129)/32 e /2, righe Lean 0,018/0,70/0,306; 0,0021 → 0,002192 e 0,112 indicato come stima indiretta; (4) prova di CP puntuale (non il corollario), e_N = 1 − F_N′/(3N³), assoluta continuità, nodo di coda per CP′; (5) «un cutoff decide» separata in forma D_L e forma δ; (6) U(L) < 0,05 per L ≤ 0,147, fattore 16 solo sui prefattori, 2L = 0,088 ± 0,057 come proxy, r_l definito; (7) rettangolo invariante, nessun inverso sugli stessi nodi, 0,04010009, (K4) con n = n_j, controlli Villain e SU(2) 2D numerici; (8) ipotesi ereditate per riga, punti ulteriori del referee, taglie piccole non informative; (9) scenari OSA8 euristici, somma delle variazioni positive; (10) ponte con input esplorativo a 1,85, t ≥ 5/1,80725, soglie condizionali 0,067; 0,064; 0,058; 0,051, requisito K < (1/160 − η)/(3 log(5/4)), scarto ≈ 2,1·10⁴ (non «oltre 10⁵»); (11) Gross (carica fissa) / Göpfert–Mack (massa di Debye fissa), Villain asintotico, decimali numerici; (12) Ising «esclude una prova dalle sole proprietà comuni», somma 3r₁+3r₂+r₃, β = 0 per estensione, schizzo a grande β, equivalenza con il budget U attribuita al filone e non stabilita; (13) ℓ_m come calibrazione, «nessuna crescita sostenuta» con avvallamento a n = 6, n = 12 scenario; (14) stime Astra = scenari, L v2 non ricalcola P3, G3/G4 «non confermata» con limiti a priori piatto troncato; (15) contrasti surrogati e_ref − e_N; (16) margine kσ definito, tetti stimati, M0–M3 non intervalli di confidenza, (6,11) vs (6,10); (17) segno della strada B, confronto a ℓ_m e t_eff fissati, fattori G2 non trasferibili, esclusione di κ = 0 nella famiglia testata; (18) stima SA per D_L con K^p L^{-K/10}, soglie di C-361-5(7), κ₁ non identifica due costanti; (19) dichiarazione IA granulare, riga del corollario «banda» con referee GPT/Codex (stessa famiglia di Astra: non è un referee di altra famiglia); (20) Moore e Gross in bibliografia (titoli non registrati nei file del progetto: dichiarato), nota sulla copia locale `YM3_II.tex` (identificativo di commit non registrato) e sull'identificativo Hexagon non verificato sul web.
+
+**Non applicato alla lettera:** in (6) il referee scrive 0,0375 per il vecchio tetto di n = 6; il valore della tabella OSA6 è 0,037555, che arrotondato per eccesso dà 0,0376, quindi nel testo resta 0,0376 (0,0375 non sarebbe un maggiorante). Nessun'altra correzione scartata.
+
+## Aggiornamento del 15 dicembre (nota a sé su Hexagon, dopo il via del committente)
+Aggiunti, ciascuno con stato e referee: (1) nodo β = 2 certificato (`seed-3x3/`, `review-seed-3x3/` §6, Claude Opus): e(3; 2) ≤ 0,055111183994 < 0,067 e e(5; 2) ≤ 0,033876918202 < 0,05, primo nodo oltre il muro β ≈ 1,81 sulla semiretta t\* = 5/2, **margini sottili** (V: margine 0,00045; e(3): 0,0119); controllati provenienza, fusione e aritmetica, non le 31558 righe una per una; aggiornate la sezione dei semi certificati («OSA10») e «che cosa manca»; (2) mappa del buco centrale (`middle-gap-map/`, `review-middle-induction/` §1, GPT: corretto con correzioni): certificati fino a β ≈ 2 (isolati), Teorema D di SA da β ≥ 10^31447 (minorante), YM3_alt da 10^2049, «un cutoff decide» da 10^(1,42·10^11); il buco è nella risoluzione e il confronto in t è nominale; lo scenario ottimizzato 10²–10⁸ è presentato come euristico; (3) regola d'induzione (R_G), Lemma 1 (corretto sotto ipotesi), Prop. 3 (no-go, con la portata stretta del referee: insufficienza degli input invarianti per riparametrizzazione; l'interpretazione «legge di fissazione della scala» è condizionale), Prop. 4 (SU(2) 2D, corretta con un completamento); (4) segnaposto `\todonum{n = 8}` nella sezione del piano v2, con la previsione pre-registrata di `sign-of-L/` (sha256 ac6ae5fb…), il suo criterio di falsificazione e il meccanismo «gas di glueball + flusso» dichiarato non rivisto. Data della bozza: 15 dicembre; 24 pagine.
+
+**Segnaposto residuo (uno solo):** `\todonum{n = 8}` (valori di L(8), tetti, esito del criterio di falsificazione).
+
+## Segnaposto
+**Nessun `\todo` residuo; un solo `\todonum` (n = 8).** (Il Lean di CP′ non ha un referee di modello registrato: è dichiarato nel testo.)
+
+## Limiti (onesti)
+- Nessun risultato nuovo: la nota riunisce risultati dei filoni, ciascuno con il suo stato dichiarato. Le costanti ricalcolate qui: 103,2/160 = 0,645; log(1/0,645)/32 = 0,01370; /2 = 0,2192; criterio K ≤ 1,79 (1,22³ > 1,79; 1,158⁴ > 1,79(1+0,22⁴); 2·0,158² < 0,05); U(0,147) = 0,0496 e i due valori U(L+2σ) = 0,0467 e 0,0376 di OSA6.
+- Citazioni di Sussman–Alpöge solo per enunciato e riga di `sa-3d/src/YM3_II.tex` (C-361-5(6),(7) r. 26249–26250; C-361-6(1)–(3) r. 26256–26262; (M4)(ii) r. 26292–26298; C-361-13 r. 26743–26752). Righe tratte dai README dei filoni e controllate sul file; i manoscritti non sono stati riletti oltre.
+- `continuum-push/` (CP, Lemma A′, Corollario K) e `coverage-map/` §4–7 non hanno un referee dedicato: la nota lo dichiara. Il Corollario «banda» e le sue costanti sono una deduzione di questa bozza (prova di due righe da (F1)–(F3)).
+- Non ho riaperto le fonti esterne (Bałaban, Chatterjee, Göpfert–Mack, Tomboulis–Yaffe): le voci bibliografiche sono quelle di `paper-2026-v3/refs.bib` (più la voce v2 dell'articolo).
+- Nessun umano ha letto la nota.
+
+---
+
+## English version
+
+# note-continuum-2026 — Draft note on the programme towards the continuum gap (SU(2), 3D, Wilson)
+
+Agent: Claude Sonnet 5.5, 14 December 2026. Written only in this folder; no commit, no installation, no ssh, no computation.
+**Review status: not reviewed** (no referee, no human). This is a **draft**.
+
+## Deliverables
+- `note.tex`, `refs.bib`, `note.pdf` (24 pages after the 15 December update; `pdflatex` + `bibtex` + `pdflatex` ×2, no errors, no unresolved references, no overfull boxes).
+- Preamble and status macros taken from `paper-2026-v3/paper.tex` (`\proved`, `\pcert`, `\cert`, `\numer`, `\conj`, `\asserted`, `\status`), plus `\heur` (estimate without proof), `\unrev` (not reviewed), `\todo{}` and `\todonum{}` (visible placeholders, red/blue).
+- Rebuild: `pdflatex note && bibtex note && pdflatex note && pdflatex note`.
+
+## Thesis and contents
+The uniform gap (at every large β, in physical units) and confinement with a uniform physical string tension follow from **one statement (S)** about a seed at fixed physical size: δ(N³;β) ≤ η < 1/160 on the band t\* ≤ N/β ≤ t\*\*. With a single ray one needs in addition a one-sided bound (B_K) (Theorem CP′), which carries no physics. (S) is **not proved**; the note states what is missing.
+1. Theorems FB and AL at fixed β (hexagon:2612.00919v2): cited, not repeated.
+2. Lemma A′, band corollary, Theorems CP and CP′, Corollary K, "one cutoff decides".
+3. Seed reductions: criterion Z(n/2)⁴/Z(2n) ≤ 1.79 ⇒ e(n) < 0.05 (rechecked here) and the 2s ceiling; two slices and mutual information (correct but not useful, referee's comment); rank-two doubling, threshold 0.0758; (K4) and zero-free regions.
+4. No-go results and controls: SU(2) in 2D to the continuum; U(1) Villain in 3D (the seed fails); Ising in 2D; Gaussian (H⁺) and counterexample; monotonicity at the extremes; "area law + gap at fixed β do not give P3".
+5. Numerical evidence (`coverage-map/` §4–7): δ_G2 flat from n = 4 to 12, edge of U, Astra criterion at ℓ_m = 9, G3/G4 anomaly not confirmed; a section reserved for plan v2.
+6. What is missing: (A) the seed for every N on the half-line; (B) a certified finite-N seed plus a quantitative (H⁺) with explicit summable errors (UV: Bałaban, Sussman–Alpöge (M4)).
+7. AI statement (as in the article) and a table of review status.
+
+## Update (14 Dec, evening)
+Integrated: (1) the Lean formalisation of CP/CP′ (`lean-pilot/` §11): the gap constant proved is 0.018/(4ρt\*), 0.306 only as a hypothesis; pointwise (B_K) with the right derivative; list of what remains hypothesis; (2) the complete plan v2 (`seed-v2-analysis/`, `review-seed-v2/`): table n = 4, 6, ℓ_m = 8–11 with the referee's prudent ceilings and his reservations (conditional thresholds, 0.0758 ↔ q = 512, t\* = q·t, L decreases from n = 4 to 6, seed of the continuum below threshold in all models only at n = 6, ℓ_m = 11; uncertainty ≥ 10× for t ≲ 1.8); the old L at n = 4, ℓ_m = 9 (0.090) is superseded (0.127: ceiling 0.0504, not < 0.05); (3) new section "Certified seeds at fixed physical size" (OSA7; OSA8 with the referee's correction at n = 4 and the factor 8837 declared an artefact; OSA9: bridge to β ≈ 1.807, no point beyond, K bound useless); (4) new section "Route B" from `uv-perturbative/` (not reviewed), with the sign contrast of the v2 data; (5) "What is missing" rewritten: the seed along the whole ray, or a certified seed beyond β ≈ 1.8 plus a rigorous control of the tail.
+
+## Corrections of the GPT referee (`review-note-continuum/`), applied (the note is now 21 pages)
+All 20 applied, with the replacement text where given: (1) 3D units β = 4/(a g²), ℓ = 4N/β, status of the band corollary (direct deduction from (F1)–(F3), checked by the referee), 0 < η < 1/160, scope "uniform lattice bounds", title changed; (2) "Earlier preprint results", F2 = ordinary lemma for M ≥ n, F3 with x₀ > 0, F4 for l,N ≥ 3, no priority claim on C-361-6(1); (3) exact coefficients log(200/129)/32 and /2, Lean rows 0.018/0.70/0.306; 0.0021 → 0.002192, 0.112 flagged as an indirect estimate; (4) pointwise proof of CP (not the corollary), e_N = 1 − F_N′/(3N³), absolute continuity, tail node for CP′; (5) "one cutoff decides" split into the D_L form and the δ form; (6) U(L) < 0.05 for L ≤ 0.147, factor 16 only on prefactors, 2L = 0.088 ± 0.057 as proxy, r_l defined; (7) invariant rectangle, no converse on the same nodes, 0.04010009, (K4) with n = n_j, Villain and 2D SU(2) checks numerical; (8) inherited hypotheses per row, extra points of the referee, small sizes uninformative; (9) OSA8 scenarios heuristic, sum of positive variations; (10) bridge with exploratory input at 1.85, t ≥ 5/1.80725, conditional thresholds 0.067; 0.064; 0.058; 0.051, requirement K < (1/160 − η)/(3 log(5/4)), gap ≈ 2.1·10⁴ (not "over 10⁵"); (11) Gross (fixed charge) / Göpfert–Mack (fixed Debye mass), Villain asymptotic, decimals numerical; (12) Ising "rules out a proof from the common properties alone", sum 3r₁+3r₂+r₃, β = 0 by extension, large-β sketch, equivalence with the U budget attributed to the folder and not established; (13) ℓ_m as calibration, "no sustained growth" with a dip at n = 6, n = 12 a scenario; (14) Astra estimates = scenarios, v2 L does not recompute P3, G3/G4 "unconfirmed" with flat truncated prior; (15) surrogate contrasts e_ref − e_N; (16) kσ margin defined, ceilings are estimates, M0–M3 not confidence intervals, (6,11) vs (6,10); (17) sign of route B, comparison at fixed ℓ_m and t_eff, G2 factors not transferable, exclusion of κ = 0 within the tested family; (18) SA bound for D_L with K^p L^{-K/10}, thresholds of C-361-5(7), κ₁ does not identify two constants; (19) granular AI statement, band-corollary row with GPT/Codex referee (same family as Astra: not a different-family referee); (20) Moore and Gross in the bibliography (titles not recorded in the project files: declared), note on the local copy `YM3_II.tex` (commit id not recorded) and on the Hexagon identifier not verified on the web.
+
+**Not applied literally:** in (6) the referee writes 0.0375 for the old n = 6 ceiling; the OSA6 table value is 0.037555, which rounded up is 0.0376, so the text keeps 0.0376 (0.0375 would not be an upper bound). No other correction was rejected.
+
+## Update of 15 December (stand-alone note on Hexagon, after the committente's go-ahead)
+Added, each with its status and referee: (1) the certified node β = 2 (`seed-3x3/`, `review-seed-3x3/` §6, Claude Opus): e(3; 2) ≤ 0.055111183994 < 0.067 and e(5; 2) ≤ 0.033876918202 < 0.05, the first node beyond the wall β ≈ 1.81 on the ray t\* = 5/2, **thin margins** (V: margin 0.00045; e(3): 0.0119); provenance, merge and arithmetic checked, not the 31558 rows one by one; the certified-seeds section ("OSA10") and "what is missing" updated; (2) the map of the central gap (`middle-gap-map/`, `review-middle-induction/` §1, GPT: correct with corrections): certificates up to β ≈ 2 (isolated), SA's Theorem D from β ≥ 10^31447 (lower bound), YM3_alt from 10^2049, "one cutoff decides" from 10^(1.42·10^11); the gap is in the resolution and the comparison in t is nominal; the optimised 10²–10⁸ scenario is presented as heuristic; (3) the induction rule (R_G), Lemma 1 (correct under hypotheses), Prop. 3 (no-go, with the referee's narrow scope: insufficiency of inputs invariant under reparametrisation; the "scale-fixing law" interpretation is conditional), Prop. 4 (SU(2) 2D, correct with a completion); (4) the placeholder `\todonum{n = 8}` in the plan-v2 section, with the pre-registered prediction of `sign-of-L/` (sha256 ac6ae5fb…), its falsification criterion and the "glueball gas + flux" mechanism declared not reviewed. Draft date: 15 December; 24 pages.
+
+**Remaining placeholder (only one):** `\todonum{n = 8}` (values of L(8), ceilings, outcome of the falsification criterion).
+
+## Placeholders
+**No `\todo` remains; a single `\todonum` (n = 8).** (The Lean formalisation of CP′ has no recorded model referee: stated in the text.)
+
+## Limits (honest)
+- No new result: the note gathers results of the project folders, each with its declared status. Constants recomputed here: 103.2/160 = 0.645; log(1/0.645)/32 = 0.01370; /2 = 0.2192; criterion K ≤ 1.79 (1.22³ > 1.79; 1.158⁴ > 1.79(1+0.22⁴); 2·0.158² < 0.05); U(0.147) = 0.0496 and the two values U(L+2σ) = 0.0467 and 0.0376 of OSA6.
+- Sussman–Alpöge cited only by statement and line of `sa-3d/src/YM3_II.tex` (C-361-5(6),(7) ll. 26249–26250; C-361-6(1)–(3) ll. 26256–26262; (M4)(ii) ll. 26292–26298; C-361-13 ll. 26743–26752). Lines taken from the folders' READMEs and checked in the file; the manuscripts were not read further.
+- `continuum-push/` (CP, Lemma A′, Corollary K) and `coverage-map/` §4–7 have no dedicated referee: the note says so. The band corollary and its constants are a deduction of this draft (a two-line proof from (F1)–(F3)).
+- External sources (Bałaban, Chatterjee, Göpfert–Mack, Tomboulis–Yaffe) were not reopened: the bibliography entries come from `paper-2026-v3/refs.bib` (plus the v2 entry of the article).
+- No human has read the note.

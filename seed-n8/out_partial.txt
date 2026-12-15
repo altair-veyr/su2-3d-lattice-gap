@@ -1,0 +1,59 @@
+DATI: seed-n8/data_partial   lavori in lista: 344   completo: 243  in corso: 24  mancante: 77
+LAVORI NON COMPLETI per (geometria, catena, stato):
+   16x16x16 c71 in corso: 5
+   16x16x16 c71 mancante: 19
+   16x16x16 c72 in corso: 4
+   16x16x16 c72 mancante: 19
+   16x16x16 c73 in corso: 8
+   16x16x16 c73 mancante: 19
+   16x16x16 c74 in corso: 7
+   16x16x16 c74 mancante: 20
+  (primi 10 di 101: n8_8_15_16_74 n8_8_16_16_73 n8_8_17_16_73 n8_8_17_16_74 n8_8_18_16_71 n8_8_18_16_72 n8_8_18_16_73 n8_8_18_16_74 n8_8_19_16_71 n8_8_19_16_73 ...; --list-missing per tutti)
+
+VERDETTI (soglie 0.05 e 0.0758; 3σ + |trapezi-spline|; numerico, non rivisto)
+ n   l_m    beta |         L     σ_L     quad  U(L+3σ+q) |     e dir     σ_e     quad   e+3σ+q   e-3σ-q | dimez.nodi | verdetto
+  n=8 via L: nodi 15/43 completi (prefisso contiguo), INCOMPLETA: fino a beta=1.8750
+ 8   7.0  5.3170 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   7.6  4.9376 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   7.8  4.8432 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   8.5  4.4772 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   8.6  4.4602 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   9.3  4.1438 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8   9.4  4.1064 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 8  10.3  3.8009 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+
+RIEPILOGO
+  n=8 l_m=7.0: parziale (nessun dato utile)
+  n=8 l_m=7.6: parziale (nessun dato utile)
+  n=8 l_m=7.8: parziale (nessun dato utile)
+  n=8 l_m=8.5: parziale (nessun dato utile)
+  n=8 l_m=8.6: parziale (nessun dato utile)
+  n=8 l_m=9.3: parziale (nessun dato utile)
+  n=8 l_m=9.4: parziale (nessun dato utile)
+  n=8 l_m=10.3: parziale (nessun dato utile)
+
+ESITO GLOBALE: PARZIALE (mancano lavori: nessun verdetto vale come definitivo)
+
+CONFRONTO A t FISSO  (previsione pre-registrata sign-of-L/prediction_n8.json, sha256 ac6ae5fb…  OK)
+L(4), L(6): dati v2 in seed-v2-analysis/data_final  (completi)
+      t |     L(4)       σ |     L(6)       σ |  L(8) mis       σ    U(L8)  U(+3σ+q) | L(8) prev           banda | dentro | L8-(L6-0,015)
+ 1.5046 |  0.21711 0.00739 |      n/d         |      n/d [PARZ]              n/d       n/d |   0.29968 [0.1505,0.3587] |      - | n/d
+ 1.6202 |  0.14103 0.00701 |  0.10836 0.00781 |      n/d [PARZ]              n/d       n/d |   0.14558 [0.0999,0.1841] |      - | n/d
+ 1.6518 |  0.12698 0.00692 |  0.09454 0.00775 |      n/d [PARZ]              n/d       n/d |   0.12903 [0.0888,0.1543] |      - | n/d
+ 1.7868 |  0.08511 0.00657 |  0.05720 0.00747 |      n/d [PARZ]              n/d       n/d |   0.07653 [0.0387,0.1033] |      - | n/d
+ 1.7936 |  0.08359 0.00655 |  0.05615 0.00745 |      n/d [PARZ]              n/d       n/d |   0.07448 [0.0372,0.1009] |      - | n/d
+ 1.9306 |  0.06065 0.00627 |  0.03821 0.00714 |      n/d [PARZ]              n/d       n/d |   0.04085 [0.0175,0.0546] |      - | 
+ 1.9482 |  0.05840 0.00624 |  0.03641 0.00711 |      n/d [PARZ]              n/d       n/d |   0.03792 [0.0160,0.0503] |      - | 
+ 2.1047 |  0.04171 0.00595 |  0.02166 0.00677 |      n/d [PARZ]              n/d       n/d |   0.01865 [0.0075,0.0218] |      - | 
+
+CRITERIO DI FALSIFICAZIONE (sign-of-L): modello falsificato se L(8) <= L(6) - 0,015 per tutti i t <= 1,8 (valori centrali).
+  PARZIALE: non valutabile (nessun raggio t<=1,8 con L(6) e L(8))
+  robusto a 3σ (L8+3σ <= L6-0,015, σ combinata) a t = []

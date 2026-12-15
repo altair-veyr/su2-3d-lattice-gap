@@ -7,8 +7,8 @@ authors:
     affiliation: "Independent researcher"
     email: altair_veyr@proton.me
     orcid: "https://orcid.org/0009-0002-5126-9256"
-date-released: 2026-12-14
-version: "2026-12-14"
+date-released: 2026-12-15
+version: "1.1.0"
 license: MIT
 doi: "10.5281/zenodo.25188355"
 repository-code: "https://github.com/altair-veyr/su2-3d-lattice-gap"

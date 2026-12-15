@@ -1,0 +1,40 @@
+== A. Lemma A' (rapporto reale), forma 2D, toro di Ising esatto [N] ==
+ enunciato 2D: per interi N' >= N, rho = N'/N:  delta(N',N) <= rho*delta(N,N),  delta(N',N') <= (2rho-1)*delta(N,N)
+ casi: 990 (9 accoppiamenti, 2 <= N <= 12, N <= N' <= 16; i casi N' = N danno rapporto 1 e sono esclusi dal massimo sotto)
+ min delta = 6.494e-11 (deve essere >= 0)
+ max delta(N',N)/(rho*delta(N,N))        = 0.9241 a (K,N,N') = (0.4407, 12, 13)   (deve essere <= 1)
+ max delta(N',N')/((2rho-1)*delta(N,N))  = 0.8571 a (K,N,N') = (1.0, 12, 13)   (deve essere <= 1)
+
+== B. (M_delta) sul toro di Ising 2D esatto: delta(N,N;K) e' non decrescente in K? [N] ==
+ N =  2: delta(K=0.02) = 1.60e-03, max = 0.70101 a K = 0.580, delta(K=1.2) = 0.69328 (log 2 = 0.69315)  -> NON monotona: 124 passi decrescenti, da K = 0.580 a 1.195, calo totale -0.0077
+ N =  3: delta(K=0.02) = 4.81e-05, max = 0.69712 a K = 0.560, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 128 passi decrescenti, da K = 0.560 a 1.195, calo totale -0.0040
+ N =  4: delta(K=0.02) = 1.29e-06, max = 0.69515 a K = 0.545, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 131 passi decrescenti, da K = 0.545 a 1.195, calo totale -0.0020
+ N =  6: delta(K=0.02) = 7.77e-10, max = 0.69409 a K = 0.520, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 88 passi decrescenti, da K = 0.520 a 0.955, calo totale -0.0009
+ N =  8: delta(K=0.02) = 4.12e-13, max = 0.69385 a K = 0.505, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 61 passi decrescenti, da K = 0.505 a 0.805, calo totale -0.0007
+ N = 12: delta(K=0.02) = 2.84e-14, max = 0.69371 a K = 0.485, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 38 passi decrescenti, da K = 0.485 a 0.670, calo totale -0.0006
+ N = 16: delta(K=0.02) = -5.68e-14, max = 0.69366 a K = 0.475, delta(K=1.2) = 0.69315 (log 2 = 0.69315)  -> NON monotona: 28 passi decrescenti, da K = 0.475 a 0.610, calo totale -0.0005
+ lettura: nel modello di Ising 2D (che ha una transizione di fase) la monotonia in K dell'energia libera di Casimir
+ del toro puo' fallire vicino al punto critico; vedi README par. 4.3.
+
+== C. (M_delta) e (M) in SU(2) 2D di Wilson (esatto): delta(A;beta) = log sum_{nu>=1} (I_nu/I_1)^A [N] ==
+ passi decrescenti di delta(A;beta) su 8 aree x 159 passi: 0;  di D_L (L = 2, 3): 0   (attesi 0: I_nu/I_1 e' crescente in beta)
+
+== D. Costanti del Corollario K (legge dell'area al continuo, condizionale) ==
+ x0 = 1/20, theta = 12.9*x0 = 0.645,  Lambda = log(1/theta) = 0.438504962186
+ sigma/g^4 >= Lambda/(2 l^2)  con  Lambda/2 >= 0.2192   (l = 4N/beta lato fisico del cubo buono, in unita' 1/g^2)
+   l =  6: sigma/g^4 >= 0.00609
+   l =  8: sigma/g^4 >= 0.00342
+   l = 10: sigma/g^4 >= 0.00219
+   l = 12: sigma/g^4 >= 0.00152
+   l = 16: sigma/g^4 >= 0.00085
+ confronto [K via fixed-box/: sqrt(sigma)/g^2 = 0.3351 per SU(2) 3D]: sigma/g^4 ~ 0.1123
+ reticolo, Teorema AL a beta = 1.80: sigma_lat >= 0.0170, cioe' sigma/g^4 = sigma_lat*beta^2/16 >= 0.00344
+
+== E. Budget del twist: taglia fisica alla quale la sola legge dell'area darebbe U ==
+ se z_-(N^3;beta) <= C*exp(-s*(N/beta)^2) con s = 16*sigma_t/g^4 (tensione del vortice), U chiede z_- <= 0.0029:
+   sigma_t/g^4 = 0.00219, C =   1: basta t = N/beta >=  12.91  (l = 4t >=  51.65)
+   sigma_t/g^4 = 0.00219, C =   8: basta t = N/beta >=  15.04  (l = 4t >=  60.15)
+   sigma_t/g^4 = 0.02000, C =   1: basta t = N/beta >=   4.27  (l = 4t >=  17.09)
+   sigma_t/g^4 = 0.02000, C =   8: basta t = N/beta >=   4.98  (l = 4t >=  19.90)
+   sigma_t/g^4 = 0.11230, C =   1: basta t = N/beta >=   1.80  (l = 4t >=   7.21)
+   sigma_t/g^4 = 0.11230, C =   8: basta t = N/beta >=   2.10  (l = 4t >=   8.40)

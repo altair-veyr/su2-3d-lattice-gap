@@ -1,0 +1,72 @@
+== A. delta_SA versus Delta ==
+Delta = 0.0500  ->  delta_SA <= 0.006928   ratio 0.1386   (Delta/8 = 0.006250)
+Delta = 0.0499  ->  delta_SA <= 0.006912   ratio 0.1385   (Delta/8 = 0.006237)
+Delta = 0.0410  ->  delta_SA <= 0.005568   ratio 0.1358   (Delta/8 = 0.005125)
+Delta = 0.0330  ->  delta_SA <= 0.004407   ratio 0.1335   (Delta/8 = 0.004125)
+Delta = 0.0200  ->  delta_SA <= 0.002601   ratio 0.1301   (Delta/8 = 0.002500)
+Delta = 0.0100  ->  delta_SA <= 0.001275   ratio 0.1275   (Delta/8 = 0.001250)
+delta_SA-bound < 1/160    iff Delta < 0.04556
+delta_SA-bound < 0.008625 iff Delta < 0.05540  (capped at 0.0554 = range of the doubling lemma)
+
+== B. MC data in SA variables ==
+W_hi = 8 nl(d1+) + 4 nl((d2+ + d3+)/2) + 2 nl(d4+)  (subadditive upper form, d+ = max(d,0));  W_c: same, untruncated
+sig(W): linear propagation of the statistical errors.  Delta0 [S] = 8e-4 assumed for l_m >= 8 (coverage-map Sec. 4: 7.8e-4 n=4, 3.4e-4 n=6 at l_m = 8)
+e_tw = 2 nl(d4+) (twist part of the bound e <= 2(-log p0_3) + d0_3);  e_tw2 = same at d4+ + 2 sigma
+  n   beta     t=n/b  l=4t   l_m   l_m,inf |  W_c     W_hi   sig   | D_hi+2s  dSA<=    /(1/160) /0.008625 | e_tw    e_tw2s  0.069/e_tw2s
+  4  2.0719  1.931   7.72  11.00   7.67  |  0.0203  0.0203 0.0075 |  0.0361  0.00485    0.78    0.56 | 0.0039  0.0097    7.1
+  4  2.2301  1.794   7.17  10.00   7.12  |  0.0059  0.0063 0.0077 |  0.0225  0.00294    0.47    0.34 | 0.0022  0.0080    8.6
+  4  2.4216  1.652   6.61   9.00   6.56  |  0.0144  0.0144 0.0048 |  0.0248  0.00326    0.52    0.38 | 0.0036  0.0099    7.0
+  4  2.6585  1.505   6.02   8.00   5.98  |  0.0473  0.0514 0.0051 |  0.0624     (Delta bound above the | -0.0000  0.0064   10.7
+  4  2.9600  1.351   5.41   7.00   5.37  |  0.2053  0.2053 0.0058 |  0.2178     (l_m < 8: N not below  | 0.0064  0.0138    5.0
+  4  3.3579  1.191   4.76   6.00   4.73  |  0.7815  0.7815 0.0091 |  0.8005     (l_m < 8: N not below  | 0.0067  0.0136    5.1
+  6  2.8507  2.105   8.42  11.00   8.36  | -0.0049  0.0022 0.0085 |  0.0200  0.00260    0.42    0.30 | -0.0000  0.0070    9.9
+  6  3.0798  1.948   7.79  10.00   7.74  |  0.0083  0.0099 0.0086 |  0.0278  0.00368    0.59    0.43 | -0.0000  0.0071    9.7
+  6  3.3579  1.787   7.15   9.00   7.10  |  0.0196  0.0196 0.0057 |  0.0317  0.00422    0.68    0.49 | 0.0102  0.0171    4.0
+  6  3.7032  1.620   6.48   8.00   6.44  |  0.0314  0.0381 0.0059 |  0.0508  0.00704    1.13    0.82 | -0.0000  0.0078    8.9
+  6  4.1442  1.448   5.79   7.00   5.75  |  0.1928  0.2005 0.0065 |  0.2143     (l_m < 8: N not below  | -0.0000  0.0084    8.2
+  6  4.7283  1.269   5.08   6.00   5.04  |  0.8632  0.8669 0.0102 |  0.8881     (l_m < 8: N not below  | 0.0012  0.0099    7.0
+  8  4.2744  1.872   7.49   9.00   7.43  |  0.0155  0.0174 0.0107 |  0.0396  0.00537    0.86    0.62 | 0.0054  0.0133    5.2
+  8  4.7283  1.692   6.77   8.00   6.72  |  0.0528  0.0528 0.0109 |  0.0753     (Delta bound above the | 0.0079  0.0176    3.9
+  8  5.3093  1.507   6.03   7.00   5.98  |  0.2084  0.2108 0.0111 |  0.2337     (l_m < 8: N not below  | -0.0000  0.0097    7.1
+ 12  6.7525  1.777   7.11   8.00   7.06  |  0.0255  0.0255 0.0260 |  0.0783     (Delta bound above the | G3,G4 not measured  [G3=G4=0 assumed in W]
+
+== C. BI edge in the string/glueball model [S] ==
+r(l) = thermal sum over the cross-section (2l,2l) at time l;  e <= 0.069 as soon as r <= 0.035102 (SA Remark C-361-18)
+ l_m(l) =  3.5   r = 1.724e-01   2 log(1+r) = 3.181e-01
+ l_m(l) =  4.0   r = 7.406e-02   2 log(1+r) = 1.429e-01
+ l_m(l) =  4.5   r = 2.857e-02   2 log(1+r) = 5.633e-02
+ l_m(l) =  5.0   r = 9.902e-03   2 log(1+r) = 1.971e-02
+ l_m(l) =  6.0   r = 8.801e-04   2 log(1+r) = 1.759e-03
+ l_m(l) =  7.0   r = 5.891e-05   2 log(1+r) = 1.178e-04
+ l_m(l) =  8.0   r = 4.690e-06   2 log(1+r) = 9.379e-06
+ model edge of BI: l_m(l) = 4.40  (box l x 2l x 2l; t = l_m/3.972 = 1.11, ell_0/b = 2t = 2.21)
+
+== D. 'One cutoff decides' (SA BM(1),(7)): sites forced by the margin alone ==
+eta >= 48 varsigma(L) L^6 k^(5/2) L^(-k/10), varsigma = sum_j (1+j)^(5/2) L^(-j/10);  need eta <= y0 = L^3 * 0.069/8;  side >= L^k
+ L = 13                     varsigma =  5.026e+02   least k =  136   log10(side) >=    151.5
+ L = 33                     varsigma =  1.865e+02   least k =  103   log10(side) >=    156.4
+ L = 101                    varsigma =  7.896e+01   least k =   83   log10(side) >=    166.4
+ L = 10001                  varsigma =  1.114e+01   least k =   53   log10(side) >=    212.0
+ L = 1000000001             varsigma =  2.041e+00   least k =   39   log10(side) >=    351.0
+ L = 21331858733892671083   varsigma =  1.068e+00   least k =   34   log10(side) >=    657.2
+
+== E. what a rate C a^p would need (tail <= margin 0.01, a = 1/n in units of the box) ==
+ p = 0.1  C =     1:  n >= 1.00e+20
+ p = 0.1  C =   100:  n >= 1.00e+40
+ p = 0.5  C =     1:  n >= 1.00e+04
+ p = 0.5  C =   100:  n >= 1.00e+08
+ p = 1.0  C =     1:  n >= 1.00e+02
+ p = 1.0  C =   100:  n >= 1.00e+04
+ p = 2.0  C =     1:  n >= 1.00e+01
+ p = 2.0  C =   100:  n >= 1.00e+02
+
+ scale correction seen in the data: l_m/l = 0.993 (1 + 0.9/beta); at fixed t the finite-cutoff box is LARGER in l_m:
+  t = 2.52, n =   4, beta =    1.59:  l_m =  15.68   (limit 10.01),  excess  56.7 %
+  t = 2.52, n =   8, beta =    3.17:  l_m =  12.85   (limit 10.01),  excess  28.4 %
+  t = 2.52, n =  26, beta =   10.32:  l_m =  10.88   (limit 10.01),  excess   8.7 %
+  t = 2.52, n = 100, beta =   39.68:  l_m =  10.24   (limit 10.01),  excess   2.3 %
+  t = 2.52, n = 338, beta =  134.13:  l_m =  10.08   (limit 10.01),  excess   0.7 %
+
+== F. consistency of the noisy geometries G3, G4 with zero ==
+ 30 points (n = 4, 6, 8; l_m = 6..11): mean z = +0.57 (expected 0 +- 0.18 if delta = 0), chi2 = 55.6
+ weighted mean delta(G3,G4) = +0.00105 +- 0.00033

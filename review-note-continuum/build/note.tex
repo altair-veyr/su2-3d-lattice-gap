@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\urlstyle{same}
+\Urlmuskip=0mu plus 2mu\relax
+\setlength{\emergencystretch}{3em}
+\hbadness=3000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\proved}{{\normalfont\textsc{proved}}}
+\newcommand{\pcert}{{\normalfont\textsc{proved given the certificate}}}
+\newcommand{\cert}{{\normalfont\textsc{certified under stated hypotheses}}}
+\newcommand{\numer}{{\normalfont\textsc{numerical}}}
+\newcommand{\conj}{{\normalfont\textsc{conjecture}}}
+\newcommand{\asserted}{{\normalfont\textsc{asserted by others}}}
+\newcommand{\bhstatus}{verified by two independent referees from different model families (Claude Opus, \texttt{review-sa-bh/}; GPT Sol, \texttt{review-sa-bh-gpt/}); no human review yet}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ds}{\delta_s}
+\newcommand{\Zh}{\widehat Z}
+\newcommand{\status}[2]{\par\nobreak\smallskip{\raggedright\noindent\textit{Status:} #1. \textit{Review:} #2.\par}\smallskip}
+\newcommand{\heur}{{\normalfont\textsc{heuristic estimate}}}
+\newcommand{\unrev}{{\normalfont\textit{not reviewed}}}
+\newcommand{\todo}[1]{{\color{red!70!black}\textbf{[TODO: #1]}}}
+\newcommand{\todonum}[1]{{\color{blue!70!black}\textbf{[NUM: #1]}}}
+\newcommand{\Wil}{\mathrm{W}}
+\newcommand{\bK}{(B_K)}
+
+\title{Towards the continuum gap for three-dimensional Wilson $SU(2)$ lattice gauge theory:\\ a single seed statement at fixed physical size\\ --- conditional theorems, reductions, no-go results and numerical evidence}
+\author{Alberto Francescato\thanks{Independent researcher. Contact: \href{mailto:altair_veyr@proton.me}{\texttt{altair\_veyr@proton.me}}.}\\ \small Independent researcher; Vega project (\texttt{mass\_gap\_YM})\\ \small Prepared with AI assistance; see Section~\ref{sec:decl}}
+\date{\textbf{Draft} of 14 December 2026 \quad --- \quad not peer reviewed; not for citation as a result}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+In earlier work \cite{Francescato2026v2} we proved, by a computer certificate with stated hypotheses, a volume-uniform gap and an area law for the Wilson $SU(2)$ theory in three dimensions at every bare coupling $\beta\in(0,1.80]$ (Theorems FB and AL; we cite them and do not repeat them). The continuum problem is the same question uniformly as $\beta\to\infty$ at fixed physical size. This draft note collects, with status labels, what the project knows about that question. Its thesis is that the uniform continuum gap, and confinement with a uniform physical string tension, follow from \emph{one} statement about a seed at fixed physical size: the excess free energy $\delta(N^3;\beta)=\log Z_{N^3}-N^3P(\beta)$ of the periodic torus is below $1/160$ on a band $t_*\le N/\beta\le t_{**}$ (Section~\ref{sec:CP}). We record the conditional theorems that reduce the problem to this statement (Theorems CP and CP$'$, Corollary K), a family of reductions of the seed to quantities that can be measured (a short-trace criterion, two slices and mutual information, rank-two doubling, a fourth-cumulant condition), the no-go results and controls that show which tools cannot work (exact $SU(2)$ in 2D to the continuum, $U(1)$ Villain in 3D where the seed fails, Ising in 2D, a Gaussian counterexample to a structural form of the needed regularity, monotonicity at the two ends), and the numerical evidence (flat $\delta_{G2}$ from $n=4$ to $12$; the edge of the budget near $\ell_m\approx8$; the Astra criterion at $\ell_m=9$; the G3/G4 anomaly not confirmed). The computation of 14 December (plan v2) and the certified seeds at fixed physical size are included, with the referees' reservations; a one-loop analysis of the ultraviolet increments is reported as not reviewed, and it is contradicted in sign by the new data. The statement is \emph{not} proved; we say exactly what is missing. Most of the material has been checked by model referees only, some not at all, and none by a human. \textbf{This is a draft.}
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{Thesis and scope}
+Let $G=SU(2)$, with the Wilson weight $\exp(\tfrac\beta2\tr U_p)$ on a periodic cubic torus $N^3$ and normalised Haar measure, as in \cite{Francescato2026v2}. Write $F(N)=\log Z_{N^3}(\beta)$, $P(\beta)=\lim_{N\to\infty}F(N)/N^3$, and
+\[
+ \delta(N^3;\beta)=F(N)-N^3P(\beta)\ \ (\ge0),\qquad \Delta(N;\beta)=8F(N)-F(2N),
+\]
+the \emph{excess} (for fixed physical size, the Casimir free energy of the torus) and the \emph{doubling defect}. With $\beta=4/(g^2a^2)$, a torus of side $N$ has physical side $4N/\beta$ in units of $1/g^2$; the ratio $t=N/\beta$ is the physical size parameter. We call ``continuum gap'' in this note only the following lattice statement: \emph{a transfer-matrix gap $m$ with $m/g^2$ bounded below uniformly in the volume and in all large $\beta$}. It does not include the construction of a limit theory (Section~\ref{sec:missing}).
+
+\begin{definition}[Seed statement (S)]\label{def:S}
+There are $0<t_*<t_{**}$, $\eta<1/160$ and $N_0\ge3$ such that $\delta(N^3;\beta)\le\eta$ for every integer $N\ge N_0$ and every real $\beta$ with $t_*\le N/\beta\le t_{**}$.
+\end{definition}
+
+\noindent\textbf{Thesis.} Statement (S) implies, for every large $\beta$, a uniform gap $m/g^2>0.306/(4t_{**})$ and an area law with $\sigma/g^4\ge\log(1/(103.2\eta))/(32t_{**}^2)$ (Corollary~\ref{cor:band}). Replacing the band by a single ray $N_k/\beta_k=t_*$ costs a one-sided regularity hypothesis $\bK$ (Theorem~CP$'$), which carries no physics of its own (Section~\ref{sec:K4}). Everything else in this note is either a reduction of (S) to something measurable, or evidence for or against it. We stress that this is a thesis about the \emph{structure} of the problem: (S) is open.
+
+\subsection{Status labels}
+We use the labels of \cite{Francescato2026v2}: \proved, \pcert, \cert, \numer, \conj, and add \heur\ for estimates without a proof. After a statement we give its \emph{review status} inside the project, with folder names in \texttt{typewriter}. Referees are language models of a family different from the author unless noted. \textbf{No result in this note has been reviewed by a human.} Several results have no review at all; this is stated each time. Results from folders without a declared review status are not used. Quotations from the manuscripts of Sussman and Alp\"oge \cite{SussmanAlpoge2026} are by statement and line of \texttt{sa-3d/src/YM3\_II.tex}; that manuscript is declared by its authors to be largely written by language models and not vetted.
+
+\subsection{Structure}
+Section~\ref{sec:setting} recalls the results at fixed $\beta$ and the facts used. Section~\ref{sec:CP} contains the conditional theorems. Section~\ref{sec:seed} lists the reductions of the seed. Section~\ref{sec:cseed} reports the certified seeds at fixed physical size. Section~\ref{sec:nogo} lists the no-go results and controls, Section~\ref{sec:num} the numerical evidence (including the plan v2) and Section~\ref{sec:uvpert} the perturbative analysis of route~B. Section~\ref{sec:missing} states what is missing. Section~\ref{sec:decl} is the statement on AI assistance and Table~\ref{tab:verif} summarises review status.
+
+%======================================================================
+\section{Setting and the results at fixed coupling}\label{sec:setting}
+
+\paragraph{Published results (cited, not repeated).} The preprint \cite{Francescato2026v2} (hexagon:2612.00919v2, 13 December 2026; version~1 is \cite{Francescato2026v1}) proves, for every $\beta\in(0,1.80]$ and under the hypotheses of its certificate:
+\begin{itemize}
+\item \textbf{Theorem FB} (status \pcert): the physical transfer matrix on every square slice of side $M\ge4$ has a gap $m_M(\beta)\ge0.0765$ uniform in $M$, a unique limit along periodic tori in common dyadic windows, and an Osterwalder--Schrader reconstruction with a unique vacuum;
+\item \textbf{Theorem AL} (status \pcert, ``correct with corrections, proved given the seed'' by a GPT referee): for rectangles in coordinate planes of the limit state, $0\le\langle W_C\rangle\le e^{-\sigma RT}$ with $\sigma\ge\Lambda/32>0.0170$.
+\end{itemize}
+These results are not peer reviewed, and the certificate hypotheses (H2)--(H5), (I1)--(I3), (N1) there are not all discharged. They concern a bounded range of bare coupling. They say nothing about $\beta\to\infty$ \cite{Francescato2026v2} (its section on limitations).
+
+\paragraph{Facts used.} Let $D_q(N)=q^3F(N)-F(qN)$ and $e(l)=2F(l,2l,2l)-F(2l,2l,2l)$ (with $F(a,b,c)=\log Z$ of the $a\times b\times c$ torus). We use the following four facts.
+\begin{enumerate}
+\item[(F1)] \emph{Telescope and growth} (\proved; refereed in \texttt{review-sa-bridge-routes-2/}). $\delta(N^3)=\sum_{s\ge0}q^{-3(s+1)}D_q(q^sN)$; in particular $0\le\Delta(N)\le8\delta(N^3)$. The same comparison with $\rho$ real is the first clause of C-361-6(1) of \cite{SussmanAlpoge2026} (\texttt{YM3\_II.tex} l.\,26256). Also $\Delta(l)=4x+2y+e(l)$ with $x,y\ge0$, so $e(l)\le\Delta(l)$ (\texttt{bh-foundation/}).
+\item[(F2)] \emph{Gap criterion} (\proved; \texttt{paper-2026-v3/}, Section~3 of \cite{Francescato2026v2}). If $\Delta(n;\beta)<1/20$ at one $n$, then the transfer matrix on slices in the common windows has gap $m_{\rm lat}>0.306/n$ uniformly in the volume. In physical units, with $\ell=4n/\beta\le\Lambda$: $m/g^2>0.306/\Lambda$.
+\item[(F3)] \emph{Area criterion} (\proved given the criterion; \texttt{bh-foundation/} \S3.4, refereed in \texttt{review-bh-foundation/}). If $e(l)\le x_0\le0.069$ for an integer $l\ge3$, then every limit point $\nu$ of the periodic cubes of side $2^il$ satisfies $\nu(W_{R\times T})\le\theta^{RT/(2l^2)}$, $\theta=12.9\,x_0$.
+\item[(F4)] \emph{Dichotomy of Sussman--Alp\"oge} (\asserted). At fixed $\beta$ the conditions $e(l)\le0.069$ for one $l\ge3$, $\delta(N^3)\to0$ and $\delta(N^3)\le0.008625$ at one $N$ are equivalent, and otherwise $e>0.069$ everywhere (C-361-6(2), l.\,26257). This is used only to read results, not in a proof here.
+\end{enumerate}
+
+%======================================================================
+\section{From a ray to every large coupling}\label{sec:CP}
+
+\subsection{The band form}
+\begin{lemma}[Lemma A$'$: area growth, real ratio]\label{lem:Aprime}
+For integers $N'\ge N\ge1$, $\rho=N'/N$ and every $\beta>0$: $\delta(N',N,N)\le\rho\,\delta(N^3)$, $\delta(N',N',N)\le\rho^2\delta(N^3)$ and $\delta(N'^3)\le(3\rho^2-3\rho+1)\,\delta(N^3)$.
+\end{lemma}
+\status{\proved\ (\texttt{continuum-push/} \S4.1); the inequality for real $\rho$ is in C-361-6(1) of \cite{SussmanAlpoge2026} (l.\,26256), so it is not new, only its written proof for non-integer $\rho$}{\unrev\ as a standalone item; the proof is the one of Lemma~A of \texttt{sa-bridge-routes/}, whose review is recorded there; a numerical check of the 2D form on 891 exact Ising tori had maximal ratios $0.9241$ and $0.8571$ ($\le1$)}
+
+\begin{corollary}[(S) implies gap and area law]\label{cor:band}
+Assume (S). For every $\beta>\max\{1/(t_{**}-t_*),N_0/t_*\}$ there is an integer $N$ with $t_*\le N/\beta\le t_{**}$ and $\Delta(N;\beta)\le8\eta<1/20$. Consequently (i) the transfer matrix has a volume-uniform gap with $m/g^2>0.306/(4t_{**})$, and (ii) every limit point $\nu$ of the periodic cubes of side $2^iN$ satisfies $\nu(W_{R\times T})\le e^{-\sigma RT}$ with
+\[
+ \frac{\sigma}{g^4}=\frac{\sigma\beta^2}{16}\ \ge\ \frac{\log\bigl(1/(103.2\,\eta)\bigr)}{32\,t_{**}^2}\ \ge\ \frac{0.0137}{t_{**}^2}.
+\]
+\end{corollary}
+\begin{proof}
+Take $N=\lceil\beta t_*\rceil$, so $t_*\le N/\beta<t_*+1/\beta\le t_{**}$, and $N\ge N_0$. By (S) and (F1), $\Delta(N;\beta)\le8\delta(N^3;\beta)\le8\eta<1/20$, so (F2) with $\ell=4N/\beta\le4t_{**}$ gives (i). By (F1), $e(N)\le\Delta(N)\le8\eta=:x_0<0.05$; (F3) with $l=N$ gives $\sigma\ge\log(1/\theta)/(2N^2)$, $\theta=12.9\cdot8\eta=103.2\,\eta$. Multiplying by $\beta^2/16$ and using $N\le\beta t_{**}$ gives (ii). For $\eta=1/160$ one has $103.2/160=0.645$ and $\log(1/0.645)/32=0.01370$.
+\end{proof}
+\status{\proved\ given (F1)--(F3); the proof is the one of Theorem~CP~(iii) below with $\rho=t_{**}/t_*$}{\unrev\ as a separate statement (this note); constants recomputed here}
+
+\subsection{Theorem CP: one ray and weak monotonicity}
+Let $t_*>0$, $\rho\ge1$, and let $3\le N_1<N_2<\cdots$ be integers with $N_{k+1}\le\rho N_k$; put $\beta_k=N_k/t_*$.
+
+\begin{theorem}[Theorem CP]\label{thm:CP}
+Assume \textup{(P3$^*$)}: there are $k_0$ and $\eta<1/160$ with $\delta(N_k^3;\beta_k)\le\eta$ for all $k\ge k_0$; and $(M_\delta)$: for $k>k_0$, $\delta(N_k^3;\cdot)$ is non-decreasing on $[\beta_{k-1},\beta_k]$. Then for every $\beta\ge\beta_{k_0}$:
+\begin{enumerate}
+\item[(i)] some $N=N_k$ has $N/\beta\in[t_*,\rho t_*)$ and $\Delta(N;\beta)\le8\eta<1/20$;
+\item[(ii)] the transfer matrix has a volume-uniform gap with $m/g^2>0.306/(4\rho t_*)$;
+\item[(iii)] every limit point of the cubes $2^iN$ has the area law with\\ $\sigma/g^4\ge\log(1/(103.2\eta))/(32\rho^2t_*^2)\ge0.0137/(\rho t_*)^2$.
+\end{enumerate}
+\end{theorem}
+\status{\proved\ given the cited criteria (\texttt{continuum-push/} \S4.2; the constant $0.306$ rests on the row $\Delta\le1/20$ of the fixed-$\beta$ lemma, while the Lean file proves $0.018/(4\rho t_*)$ unconditionally on that row, see the paragraph on formalisation below); $(M_\delta)$ is a conjecture, equivalent where $P$ is differentiable to $e_N(\beta)\le e_\infty(\beta)$, since $d\delta/d\beta=3N^3(e_\infty-e_N)$}{\unrev\ in \texttt{continuum-push/}; the passage from the hypotheses to (i)--(iii) was re-derived by the GPT referee of \texttt{review-monotonicity-M/}, under the hypotheses of Theorem~CP$'$}
+
+\begin{proof}[Sketch]
+For $\beta_{k-1}<\beta\le\beta_k$, $(M_\delta)$ and (P3$^*$) give $\delta(N_k^3;\beta)\le\eta$; then Corollary~\ref{cor:band} applies with $N=N_k$, since $N_k/\beta\ge t_*$ and $N_k/\beta<N_k/\beta_{k-1}\le\rho t_*$.
+\end{proof}
+
+\subsection{Theorem CP$'$: a one-sided bound replaces monotonicity}
+Write $c_N(\beta)=\beta N^3(e_\infty-e_N)$, so that $d\delta/d\log\beta=3c_N$.
+
+\begin{theorem}[Theorem CP$'$]\label{thm:CPp}
+Keep the hypotheses of Theorem~\ref{thm:CP}, but replace $(M_\delta)$ by
+\begin{itemize}
+\item[$\bK$] there is a finite $K\ge0$ with $c_{N_k}(\beta)\ge-K$ for all $k>k_0$ and almost every $\beta\in[\beta_{k-1},\beta_k]$.
+\end{itemize}
+Then $\delta(N_k^3;\beta)\le\eta+3K\log(N_k/N_{k-1})\le\eta+3K\log\rho=:\eta'$ on $[\beta_{k-1},\beta_k]$, and if $\eta'<1/160$ then (i)--(iii) of Theorem~\ref{thm:CP} hold with $\eta'$ in place of $\eta$. If $N_k=k$ then $\log(N_k/N_{k-1})\le1/(k-1)$, so for every finite $K$ and every $\eta<1/160$ the conclusion holds for $k\ge1+3K/(1/160-\eta)$.
+\end{theorem}
+\status{\proved\ (\texttt{monotonicity-M/} \S2.1): integrate $d\delta/d\log\beta\ge-3K$ from $\beta$ to $\beta_k$ and use (P3$^*$) at the right node. The error does not accumulate along the ray, since each $\beta$ uses one cube and one integration}{\textbf{correct with corrections} (GPT-6, \texttt{review-monotonicity-M/}): the constant $K$ must be finite, uniform in all windows required, and an explicit margin and tail index are needed; $(B_0)$ is equivalent to $(M_\delta)$ on the windows, and the derivative at the single point $t_*$ does not suffice. Logical part verified in Lean~4 (\texttt{lean-pilot/} \S11, below)}
+
+\paragraph{Minimal form.} Theorem~\ref{thm:CP} uses $(M_\delta)$ only through the sublevel statement ``if $\delta(N_k^3;\beta_k)\le\eta$ then $\delta(N_k^3;\beta)\le\eta$ on $[\beta_{k-1},\beta_k]$'', which holds when $\{\beta:\delta(N_k^3;\beta)\le\eta\}$ is an interval starting at $0$, since $\delta(N^3;0)=0$ (\proved, same folder and referee). The band form, Corollary~\ref{cor:band}, needs nothing of this kind: its price is that (S) must hold for every real $\beta$ in the band.
+
+\paragraph{Formalisation in Lean~4.} Theorems CP and CP$'$ are formalised, in their \emph{logical part}, in \texttt{lean-pilot/} (\S11, files \texttt{ContinuumCP.lean} and \texttt{ContinuumGap.lean}, 14 December 2026, with the corrections of the referee of CP$'$ incorporated). \textbf{Status:} verified by Lean, no \texttt{sorry}; \texttt{\#print axioms} on 32 statements gives only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no separate model referee of the Lean statements is recorded. What is proved there: the integration step of CP$'$ without Lebesgue integral (\texttt{step\_bound}); the covering of every $\beta\ge\beta_{k_0}$ by one window with $t_*\le N/\beta\le\rho t_*$; $(M_\delta)$, the sublevel form and $(B_K)$ versions (\texttt{CP\_monotone}, \texttt{CP\_sublevel}, \texttt{CPprime}, tail version, all integers with $3K\log((N+1)/N)\le3K/N$); the ``one cutoff decides'' variant (\texttt{one\_cutoff}); $\Delta\le8\delta$ in the model; the area-law seed with $x_0=8\eta'$ and the tension bound $\ge0.0137/(\rho t_*)^2$ (\texttt{CPprime\_gap\_area}). Two differences from the written statement must be kept in view. (a) The gap constant proved in Lean is $0.018/(4\rho t_*)$ (table row $\Delta\le0.055\Rightarrow n_0m>0.018$), or $0.70/(4\rho t_*)$ if $\eta'\le0.003875$; the constant $0.306/(4\rho t_*)$ of Theorem~\ref{thm:CP} is obtained only taking as a hypothesis the row $\Delta\le1/20\Rightarrow n_0m>0.306$ of the fixed-$\beta$ lemma, which is not formalised (\texttt{GapRow (1/20) 0.306}). (b) $(B_K)$ is required at \emph{every} point of the window, with the right derivative of the pressure, not almost everywhere; for $P$ convex with continuous $P'_+$ and $e_N$ continuous the two forms coincide (by hand, not in Lean).
+
+\noindent\textbf{What remains hypothesis in the Lean statements.} (i) (P3$^*$) itself, an open statement. (ii) $(B_K)$, $(M_\delta)$ or the sublevel form $(S_\eta)$, conjectures. (iii) The fields of the \texttt{Casimir} structure: $F_N$ differentiable with $F_N'=3N^3(1-e_N)$, $P$ continuous with right derivative $3(1-e_\infty)$, and $\delta=F_N-N^3P$ consistent with the model's $\delta$. (iv) The fields of the abstract models (\texttt{TransferModel}, \texttt{AreaModel}, \texttt{TwistModel}): finite dimension, reflection positivity, symmetry, $\ell^p$ monotonicity, linear lower bound, the facts S1--S3 and, for the area law, S4 and the limit point as in \S\S5, 8, 10 of the folder. (v) The scale $g^2=4/\beta$ is a definition. No Haar measure and no Gibbs limit is formalised, so Lean checks the implications, not the physics.
+
+\subsection{Corollary K: confinement for free}
+\begin{corollary}[Corollary K]\label{cor:K}
+Let $\beta>0$ and $N\ge3$ with $\Delta(N;\beta)\le x_0\le1/20$, and $\ell=4N/\beta$. Every limit point $\nu$ of the periodic cubes of side $2^iN$ satisfies $\nu(W_{R\times T})\le e^{-\sigma RT}$ for all coordinate rectangles, with
+\[
+ \frac{\sigma\beta^2}{16}\ \ge\ \frac{\log\bigl(1/(12.9\,x_0)\bigr)}{2\ell^2}\ \ge\ \frac{0.2192}{\ell^2}.
+\]
+Hence if the seed holds with $\ell\le\Lambda$ at every large $\beta$ (as in Theorem~\ref{thm:CP}), then $\sigma/g^4\ge0.2192/\Lambda^2$ uniformly in $\beta$.
+\end{corollary}
+\status{\proved\ given Theorem~AL (\texttt{continuum-push/} \S3.1): $e(N)\le\Delta(N)\le x_0$, then (F3); $\log(1/0.645)=0.4385$, half of it $0.2192$ (recomputed here)}{\unrev\ as a separate statement. The constant is weak: at $\ell=10$ it gives $\sigma/g^4\ge0.0021$ against a measured value of about $0.112$ (\texttt{fixed-box/}, not reopened)}
+
+Corollary~K says that the seed gives confinement with a physical tension at no extra cost. It is a bound for lattice Wilson loops; it is not a proof of confinement in a limit theory.
+
+\subsection{One cutoff decides}
+Put $x_j(t)=D_L(N_j,\beta_j)$ along $N_j=2L^j$, $\beta_j=N_j/t$. The form of (H$^+$) in \texttt{continuum-hplus/} asks for $\sum_j\sup_t(x_{j+1}-x_j)_+<\infty$. Then (P3$^*$) holds from some $k_1$ on as soon as $y_{k_1}+\sum_{k\ge k_1}\varepsilon_k<1/160$, where $y_k=\delta(N_k^3;\beta_k)$ and $y_{k+1}\le y_k+\varepsilon_k$, $\sum\varepsilon_k<\infty$. \textbf{Status:} \proved\ (\texttt{continuum-push/} \S4.2, \texttt{continuum-hplus/} \S1); \unrev\ for the first, \emph{correct} for the second (Claude Opus, \texttt{review-continuum-dic14/} \S4). This is the route of Section~\ref{sec:missing}(B).
+
+%======================================================================
+\section{Reductions of the seed}\label{sec:seed}
+
+The seed (S) is a statement about a ratio of partition functions at fixed physical size. This section lists five ways of replacing it by something easier or measurable. None proves (S).
+
+\subsection{A short-trace criterion and the ceiling $2s$}\label{sec:L}
+Let $n$ be even and let $T$ be the (positive) transfer matrix on the slice $2n\times2n$, $Z(u)=\operatorname{Tr}T^u$ for the torus of time length $u$, so that $Z(n)=Z_{n\times2n\times2n}$ and $e(n)=2\log Z(n)-\log Z(2n)$.
+
+\begin{proposition}[Criterion K$\le1.79$]\label{prop:L}
+If $Z(n/2)^4/Z(2n)\le1.79$, then $e(n)<0.05$.
+\end{proposition}
+\begin{proof}
+Let $r_i=(\lambda_i/\lambda_0)^{n/2}\in[0,1]$ for the excited eigenvalues (with multiplicity), $R=\sum_{i>0}r_i$. Then $K:=Z(n/2)^4/Z(2n)=(1+R)^4/(1+\sum r_i^4)$ and $e(n)=2\log(1+\sum r_i^2)-\log(1+\sum r_i^4)\le2\log(1+R^2)\le2R^2$. Since $\sum r_i^4\le R$, $K\ge(1+R)^3$; $K\le1.79$ gives $R<0.22$ because $1.22^3>1.79$. Then $\sum r_i^4\le R^4<0.22^4$ and $(1+R)^4\le1.79(1+0.22^4)<1.158^4$, so $R<0.158$ and $e<2\cdot0.158^2<0.0500$ (more precisely $0.04993$).
+\end{proof}
+\status{\proved\ (\texttt{osare-astra-6/} \S2; the arithmetic was recomputed here)}{OSA6 is \unrev\ as a folder; the \emph{ceiling} (below) was rechecked by Claude Opus in \texttt{review-continuum-dic14/} \S7 (\proved\ for the exact $L$; $\numer$ for a measured $L$)}
+
+With $L=\tfrac14\log K=\log Z(n/2)-\tfrac14\log Z(2n)$, the same variables give the \emph{ceiling} $e\le2s\le U(L)=2\log(1+a^2)$, where $s=\log(1+\sum r_i^2)$ and $a$ is the limit of the monotone iteration $a\leftarrow e^L(1+a^4)^{1/4}-1$ started from $a=e^{4L/3}-1$. The ceiling is at most $0.05$ when $L\le0.147$ ($U(0.147)=0.0496$, recomputed here; \texttt{review-continuum-dic14/} \S7). The point of the route is cost: $L$ is one integral in $\beta$ of $6n^3(P_{n/2}-P_{2n})$ over plaquette averages, with prefactor $6n^3$ instead of $24n^3$ for $e$ itself, hence a $16$ times smaller variance at equal sweeps, and the criterion is quadratic in $R$.
+
+\paragraph{Where the data stand.} The first run (\texttt{osare-astra-6/}, $\sigma_L\approx0.027$) gave $L=0.0904\pm0.0263$ at $n=4$, $\beta=2.4216$ and $L=0.0735\pm0.0278$ at $n=6$, $\beta=3.3579$ ($\ell_m=9$), hence $U(L+2\sigma)=0.0467$ and $0.0376$. The plan v2 (Section~\ref{sec:v2}, $\sigma_L\approx0.007$) \emph{supersedes} these numbers: at $\ell_m=9$ it finds $L=0.1270\pm0.0069$ at $n=4$, giving a ceiling $U(L+3\sigma+{\rm quad})=0.0504$, \emph{above} $0.05$ (below $0.0758$ only), and $L=0.0572\pm0.0075$ at $n=6$, ceiling $0.0140$. The earlier $n=4$ value was a lucky fluctuation ($1.4\sigma$). The reconciliation of conventions (\texttt{review-continuum-dic14/} \S7) shows that the two measurements of $e$ in the project refer to boxes of different size ($e(l)$ at $l=n/2$ versus $l=n$) and are compatible.
+
+\subsection{Two slices and mutual information}\label{sec:MI}
+Let $l$ be even, take the torus $l\times2l\times2l$, let $X,Y$ be the spatial link configurations on the slices at times $0$ and $l/2$, $J$ their joint law, $\mu$ its marginal, $I_J=\mathrm{KL}(J\,\|\,\mu\otimes\mu)$ in nats. Then
+\[
+ e(l)\le2\log(1+r_l)\le2D_{1/2}(J\|\mu\otimes\mu)\le2I_J,
+\]
+so $I_J\le0.0375$ gives $e\le0.075$, hence a seed at factor $64$ in size (Section~\ref{sec:rank2}). \textbf{Status:} \proved\ (\texttt{osare-astra-5/} \S2). \textbf{Referee} (Claude Opus, \texttt{review-continuum-dic14/} \S\S1, 5): ``correct with corrections of scope, not of logic'', but \emph{correct and not useful in practice}. (a) In Gaussian models $I_J=e$ exactly, so the threshold $I_J\le0.0375$ is in practice as demanding as $e\lesssim0.0375$, stricter than the criterion $e\le0.05$ already available; the factor 2 is lost where it matters. (b) There is no reliable upper estimator of mutual information in $192$ ($l=4$) or $432$ ($l=6$) gauge-reduced degrees of freedom; variational bounds give lower bounds, the wrong direction for a sufficient criterion. (c) From existing data $e\approx0.09\pm0.06$ at $l=\beta=4$, possibly above $0.075$ even for an exact computation. The referee recommends measuring $e$ (or $2\log(1+r_l)$) directly.
+
+\subsection{Rank-two doubling and the threshold $0.0758$}\label{sec:rank2}
+With $p_i=\lambda_i^s/\sum_j\lambda_j^s$ and $u=\sum p_i^2=e^{-D(s)}$ one has $1-e^{-D(2s)}\le(e^{D(s)}-1)^2/2$, with equality at rank two (\texttt{osare-astra-5/} \S1). Iterating through the three directional defects (weights $4,2,1$), $e(l)\le x$ implies $\exp\Delta_{ql}\le1.022$ and $\exp e(ql)\le1.01$ for
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$x$ & $0.050$ & $0.069$ & $0.075$ & $0.0758$ & $0.07583$\\
+$q$ & $4$ & $16$ & $64$ & $512$ & $4096$\\
+\bottomrule
+\end{tabular}
+\end{center}
+hence $\delta_{ql}\le0.022/7<1/160$: (P3$^*$) at size multiplied by $q$. Conversely (P3$^*$) gives $e\le\Delta\le8\delta<0.05$. The basin of the iteration ends at $x^*=0.0758333$ ($\numer$, referee): $0.07583$ is essentially the end of the method. \textbf{Status:} \proved\ (step inequality, nodal bounds); the table is \cert\ with directed rounding. \textbf{Review:} Claude Opus (\texttt{review-continuum-dic14/} \S1): step inequality and the three bounds rechecked by hand, table reproduced with an independent implementation (same factors $4,16,64,512,4096$), \emph{correct with corrections of scope}: (a) the physical size grows by $q$, so the criterion of Theorem~CP gives $m/g^2>0.306/(4\cdot4096\,t)$, $1024$ times weaker than at $q=4$; (b) condition $\mathrm{(K4)}$ below must be asked at that size.
+
+\subsection{$\mathrm{(K4)}$ and zero-free regions}\label{sec:K4}
+Let $S_n=\sum_p\tfrac12\tr U_p$ and $\kappa_4$ the fourth cumulant in the Wilson measure at the current $\beta$. Let $\beta_j=jh$, $l_j/\beta_j\to t$.
+
+\begin{theorem}[Four points on the ray]\label{thm:4pt}
+Assume $e(l_j;\beta_j)\le0.05$ for all large $j$ and, with $n_j=4\max_{|i-j|\le2}l_i$,
+\[
+ \mathrm{(K4)}\qquad h^4\bigl(8\kappa_4(S_n)-\kappa_4(S_{2n})\bigr)\le0.6\quad\text{on }[\beta_{j-1},\beta_{j+2}].
+\]
+Then for every large $\beta$ there is $n$ with $n/\beta\to4t$ and $\Delta_n<0.0430$ (in fact $<0.0402$ with the exact Lagrange weight $9/8$), hence $m/g^2>0.306/(20t)$.
+\end{theorem}
+\status{\proved\ given the seed, (K4), (F1), (F2) and the lemmas D1, D4 of \texttt{bh-foundation/} (\texttt{osare-astra-4/} \S1): Lagrange interpolation of $\Delta_n$ through four nodes, outer weights non-positive, remainder $\le(9/16)\cdot0.6/24$, and $F_n^{(4)}=\kappa_4(S_n)$}{\textbf{correct with editorial corrections} (Claude Opus, \texttt{review-osare-astra-4/}): rational arithmetic recomputed, $\le0.04299316<0.0430$ (margin $6.8\cdot10^{-6}$); the folder itself is \unrev}
+
+The referee found three properties of (K4). (a) It does \emph{not} contain $(M_\delta)$: neither implies the other (examples); (K4) holds in the Gaussian model (\proved), in the $U(1)$ Villain photon for $\beta\gtrsim3.89$ ($\numer$) and in $SU(2)$ in 2D ($\numer$), where $(M_\delta)$ is false for Villain at large $t$ (Section~\ref{sec:toy}). (b) Hence \emph{all physical content stays in the seed on the ray}; (K4) is a regularity hypothesis that does not distinguish the models. (c) Its content is a UV regularity of the total fourth cumulant (coincident points at lattice scale, large fields), not an estimate of the connected two-point type.
+
+\paragraph{Regions without zeros.} If $Z_m$ has no zeros in the complex disc of centre $\beta$ and radius $R=\beta^p$, $3/4<p<1$, for $m=n,2n$, then $F_m^{(4)}=o(1)$ and (K4) follows (\proved, \texttt{osare-astra-4/} \S1; \emph{correct}, referee). No such region is proved for the Wilson action. \texttt{osare-astra-5/} (iii) shows that a zero-free region of arbitrarily small exponent suffices if the order and the size are increased, and a version with $k$ nodes avoids (K4) altogether ($R=\beta^p$, $(k-1)p>2$); the referee confirms both as \proved\ \emph{with a warning}: the bound majorises $\kappa_4(S_n)$ and $\kappa_4(S_{2n})$ separately without the bulk cancellation (which in the Gaussian model reduces the combination to $-42N'_c/\beta^4$), so that at $q=4096$ one needs $\beta\gtrsim5\cdot10^{11}t^3$: the result is purely asymptotic. The gradient expansion beyond the Gaussian ``also $g^2$ is $O(V)$'' is only a power-counting sketch (\conj).
+
+%======================================================================
+\section{Certified seeds at fixed physical size}\label{sec:cseed}
+
+The reductions of Section~\ref{sec:seed} ask for $e(n)<0.05$ (or $<0.0758$) at points of the form $(n,\beta)$ with $n/\beta=t$. Three folders produced \emph{certified} values of $e(n;\beta)$ at isolated points, with the same method as the fixed-$\beta$ certificate of \cite{Francescato2026v2} (outward rounding in exact rationals; hypotheses (I1)--(I3), (N1) for $n=2,3$ and (H2)--(H5), Lemma~M and the assembly of the points of \texttt{band-grid-2/} for $n=4$, inherited and not re-verified). Here $Z_{abc}$ is the ordinary partition function divided by $c_0^{3abc}$, $c_0=2I_1(\beta)/\beta$, $D(s;a,b)=2F_{sab}-F_{2s,a,b}$, $e(n)=D(n;2n,2n)$. \textbf{Every row is a single point.} All labels below are \cert, with the review status stated.
+
+\subsection{Two sizes at $t=30/17$ (OSA7)}
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & $\beta$ & $e(n)\le$ & margin on $0.05$\\
+\midrule
+$2$ & $17/15$ & $0.004200552666$ & $0.045799447334$\\
+$3$ & $17/10$ & $0.042954394972$ & $0.007045605028$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $n=2$ row follows from $Z_{442}\le(U_0^2+U_1^2)/2$, $Z_{444}\ge\mu^4$ ($\mu$ a Rayleigh lower bound on the $4\times4$ slice). For $n=3$ a new deduction combines rank-two purity with monotonicity of norms ($F_{266}\le\tfrac94F_{244}$, $F_{466}\ge\tfrac9{16}F_{488}$), a bound $H$ for $\exp D(2;6,6)$ and $e(3)\le2\log(1+r^{3/2})$; the numerator is strengthened by $Z_{442}\le P_{442}+2O^2+Q^2$ (without the strengthening one gets $e(3)\le0.050576>0.05$, and the referee's alternative through the flux-free map gives $0.048028$). \textbf{Review} (Claude Opus, \texttt{review-seed-certified/}): $n=2$ \emph{correct}; $n=3$ \emph{correct with corrections of exposition, not of numbers}; kernels recomputed at $\beta=17/15$ coincide field by field; the exact-rational independent check holds and fails already with $e^*-2\cdot10^{-12}$ ($n=2$) and $e^*-10^{-9}$ ($n=3$), so the values are tight; the oscillation of the $n=3$ ceiling is an artefact of interpolated inputs. The folder lists further rows (a point at $t=5/3$ and three at $\beta=1.69,1.71,1.75$ against the threshold $0.0758$) which the referee's verdict table does not cover. At $n=4$, $\beta=34/15$ (beyond $1.80$) no certificate exists: the scan of the nodes up to $1.80$ fails there, the ceiling exceeding $0.0758$ by $0.022$ at $1.80$, with no conclusion on the true value; the proposed route (a Taylor-truncated polynomial of degree $15$ on $8\times8\times T$ tori) is impracticable at the estimated cost.
+
+\subsection{Three sizes on $t=5/2$ (OSA8)}
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$t$ & $n$ & $\beta$ & $e(n)\le$ & margin on $0.05$\\
+\midrule
+$5/2$ & $2$ & $4/5$ & $0.000312237249$ & $0.049687762751$\\
+$5/2$ & $3$ & $6/5$ & $0.001239469988$ & $0.048760530012$\\
+$5/2$ & $4$ & $8/5$ & $0.001038289587$ \textit{(corrected)} & $0.048961710413$\\
+$20/9$ & $2$ & $9/10$ & $0.000758946631$ & $0.049241053369$\\
+$20/9$ & $3$ & $27/20$ & $0.004597196336$ & $0.045402803664$\\
+$20/9$ & $4$ & $9/5$ & $0.012309597711$ \textit{(corrected)} & $0.037690402289$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n=4$ a new neutral-sector reduction is used (flux-free map up to $C_1$, a twist bound $o$ and a log-convexity step). \textbf{Review} (Claude Opus, \texttt{review-seed-certified-t22/}): $n=2,3$ \emph{correct}, the four values tight against $10^{-9}$; $n=4$ \emph{correct with a correction}: the folder had divided the charged term by $L$ (a lower bound of $Z_{488}$) instead of $Y_4\ge L-2o^8$; the stated values $0.001038288543$ and $0.012307357429$ no longer follow, and the corrected ones above, rounded up to $10^{-12}$, are the ones that do; margins and conclusions unchanged. The folder's second part claimed a factor $M\approx739$ ($t=20/9$) and $8837$ ($t=5/2$) between the certified seed and the continuum, so that ``no combination suffices''. The referee finds this \emph{not credible and an artefact} (a quadratic fit undetermined by the data and extrapolated well beyond them where the $n=2,3$ data and strong coupling contradict it by orders of magnitude; the transfer of a twist free-energy shape to $e$; a multiplicative accounting that \texttt{one\_cutoff} does not require). In its scenario ($\heur$, spectrum of the continuum from literature values) $e_\infty(5/2)\approx2.8\cdot10^{-6}$ and the additive accounting $E+e_\infty\approx0.00105$ at $t=5/2$ and $0.0124$ at $t=20/9$ stays below $0.05$; this is \emph{not} a proof, since no UV theorem bounds $\sum_k\varepsilon_k^+$ from $\beta\approx1.6$. What is missing is not a smaller seed but a control of the increments along the ray starting in strong coupling ($\kappa_1/\beta_0\approx0.4$ at $\beta_0=1.6$).
+
+\subsection{The tail to $\beta\approx1.807$ (OSA9)}
+\texttt{tail-t25/} (not reviewed as a folder; refereed by Claude Opus in \texttt{review-tail-t25/}) bridges in $\beta$: for a box $Q$ and $B_Q=\sqrt{Z_Q(b+a)Z_Q(b-a)}/Z_Q(b)$ one has $F_Q(b+h)+F_Q(b-h)-2F_Q(b)\le2(h/a)^2(B_Q-1)$ for $|h|\le a$, hence $e(4;b+h)\le2e(4;b)+4(h/a)^2(B_{488}-1)$. With the points of \texttt{band-grid-2/} at $1.75,1.80,1.85$ and $e(4;1.8)\le0.012309597711$, $e(4)\le0.0615$ on $[1.6,1.80725]$; by a change of size (rank-two purity, $n/s$ real), $e(5)\le0.049740$ and $e(8)\le0.045669$ on the same band; the thresholds for starting from $e(3)$ at larger $\beta$ ($\beta=2$: $x=0.067$ for $n=5$; $2.4$, $2.8$, $3.2$ for $n=6,7,8$) are conditional (no certificate there). \textbf{Review:} the arithmetic is \emph{correct}, all numbers reproduced in exact rationals by a different method (the largest useful $h$ is $0.007266$, so the band is at the limit of the method). The referee insists on three points. (i) The net gain in $\beta$ with respect to \texttt{band-grid-2/} is $0.00725$: \textbf{no certified point lies at $\beta>1.80725$}. (ii) No new point lies on $t=5/2$; $e(5;\beta)$ with $\beta\le1.80725$ lies on rays $t=5/\beta\ge2.77$, in the first window of CP$'$ with $\rho=5/4$, so it gives the \emph{form of the conclusion} of CP$'$ there, not its hypothesis (P3$^*$). (iii) Theorem~CP$'$ asks (P3$^*$) at all nodes $k\ge k_0$ of one ray, i.e.\ $\beta_k\to\infty$; every ray has finitely many certified nodes. The certified band is ``horizontal'' ($\delta_N\le(N/512)^3\cdot3.17\cdot10^{-26}$ for $N\ge512$ at every $\beta$ of the band), while CP$'$ needs the ``diagonal'' $\beta\propto N$; the points can only give an initial stretch ($k_0$, \texttt{one\_cutoff}). A further observation (\cert, not reviewed): at the node $(4;1.6)$, $\delta_4\le0.000567$, $\delta_5\le(5/4)^3\delta_4<1/160$, and $\delta(5^3;\beta)<1/160$ holds contiguously on $[1.60,1.72]$ (maximum $0.006118$).
+
+\paragraph{The one-sided bound from the certified band is useless.} \texttt{tail-t25/} \S3 (confirmed correct by the referee, and \emph{correctly declared useless}) proves $(B_K)$ with $K=0.000167$ at $N=640$ (only for the band, horizontally), but at the original side $K=52.779$ at $N=5$; and on the whole of $[1.6,3]$, by conditioning a link and convexity, $K_N$ is $195$, $402$, $742$, $1184$ for $N=5,6,7,8$, against the necessary $K<1/(480\log(5/4))\approx0.00934$ for $\rho=5/4$: more than five orders of magnitude. Convexity alone leaves the extensive variance uncancelled; no summable $\eta$ is proved for the doubling of $\beta$.
+
+%======================================================================
+\section{No-go results and controls}\label{sec:nogo}
+
+\subsection{$SU(2)$ in 2D: complete to the continuum}\label{sec:toy}
+\paragraph{Statement.} With $u_\nu=I_\nu(\beta)/I_1(\beta)$, the torus of $A$ plaquettes has $\delta_A=\log\sum_{\nu\ge1}u_\nu^A$ and $\langle W(C)\rangle=u_2^{A(C)}$. The Riccati equation for $r_n=I_{n+1}/I_n$, $r_n'=1-(2n+1)r_n/\beta-r_n^2$, gives $r_n<b_n(\beta)=\exp[-\operatorname{arsinh}((n+\tfrac12)/\beta)]$, so every $u_\nu$ is increasing and $(M_\delta)$ holds exactly. With $t_*=4$, $N_k=8,9,\dots$, $\beta_k=N_k^2/4$ and $\eta=1/100$ the seed holds from a numerical bound ($\delta\le0.0021<\eta$ on the first windows), and the doubling $S_{4A}-1\le(S_A-1)^4$ propagates it. Result: a flux gap and a string tension in physical units, with $\sigma_{\rm phys}/g^2\to3/8$ and $m_{\rm flux}(L)\to3g^2L/8$ (\texttt{continuum-toy/} \S1). \textbf{Status:} \proved\ with a numerical seed. \textbf{Review} (Claude Opus, \texttt{review-continuum-dic14/} \S3): \emph{correct with minor corrections}: the physical size of the seed is $\le9/(2g)$ and not $3\sqrt2/g$, so the explicit constants are $\sigma/g^2\ge4\log99/81\approx0.227$ and $m_{\rm flux}(L)/g\ge2\log99/9$; qualitatively nothing changes. \textbf{Meaning:} the programme closes completely in a model where the seed is exact; the 2D theory has no local particle sector to compare with the 3D glueball.
+
+\subsection{$U(1)$ Villain in 3D: the seed falls}\label{sec:villain}
+At fixed physical charge, the Villain model has the Gaussian photon limit with no gap \cite{GoepfertMack}. \texttt{continuum-toy/} \S2 proves, from the exact toroidal formula $Z_G=(2\pi\beta)^{(V-1)/2}(V/\det'\mathcal L)^{1/2}\Theta(N/2\beta)^3$ and Poisson summation, that $\delta\ge1/20+4/550$ at bounded physical size: (P3$^*$) \emph{fails}. The referee verified the arithmetic: $\min_tB(t)=0.226$ at $t\approx7.5\gg1/20$, $e^{24/5}=121.5>101$, $e^{44/7}=536.8<550$, $-4\log(1-e^{-2\pi})=0.007477>4/550$, and $B(20)-B(10)=0.3067>0$, so $(M_\delta)$ is also false globally. \textbf{Status:} \proved\ (the bound on $\Delta_3$ via (F1) holds if (F1) holds); \emph{correct}, Claude Opus (\texttt{review-continuum-dic14/} \S3). Together with the fact that (K4) holds for this model (Section~\ref{sec:K4}), this shows that (S) is what separates $SU(2)$ from the photon, not the regularity hypotheses.
+
+\subsection{Ising in 2D and the classical tools}\label{sec:ising}
+On the periodic $N\times N$ Ising torus the analogue of $(M_\delta)$ fails in the ordered phase: $\delta(N,N;K)$ rises to a maximum slightly beyond the critical point and then descends toward $\log2$, with total drops $0.0077$ ($N=2$), $0.0020$ (4), $0.0007$ (8), $0.0005$ (16) (\numer, exact formula, floating point; \texttt{monotonicity-M/}). A rigorous version for $N=4$: the large-$K$ expansion gives $\delta=\log2+12q^8+O(q^{10})$ with $q=e^{-2K}$, hence $\partial_K\delta=-192q^8+O(q^{10})<0$ for large $K$ (\proved, referee). The model has Griffiths and FKG inequalities, convexity, reflection positivity and positive even-subgraph expansions. \textbf{Consequence} (\proved): no proof of $(M_\delta)$ can use only those tools; it must use the absence of a second phase. The failure lies entirely in the part of $\delta$ averaged over twists, while the twist part is monotone by Griffiths comparison; for $SU(2)$ the monotonicity of the twist part is equivalent to a statement on the weight of the odd electric flux sector, a Griffiths-type inequality not known for non-abelian groups (\conj). The equivalence with a single $z_-$ for the whole $SU(2)$ average was stated too strongly in the folder and is \emph{wrong} (referee: three-axis sum $3r_1+3r_2+r_3$). The minimal sublevel form of Theorem~CP survives the Ising counterexample because $\delta$ falls only after exceeding $\log2$ (grid evidence only, \numer; the universal statement is unproved). \textbf{Review:} GPT-6, \texttt{review-monotonicity-M/}: counterexample correct (\proved), Monte Carlo reproduced, with a ``serious gap'' on the statistics noted below (Section~\ref{sec:numM}).
+
+\subsection{$(\mathrm{H}^+)$ in the Gaussian model and a counterexample}\label{sec:hplus}
+For the massive Gaussian field at fixed physical mass $M$ on the torus $n^3$ one proves $(\mathrm{H}^+)$ with $\varepsilon_j=C/N_j$ (\proved; numerically the rate is $n^{-2}$: $n^2(x_n-X)=8.14,6.12,5.70,5.62$ for $n=4,8,16,32$, $X(1)=6.2131575901$). \textbf{Counterexample} (\proved): a local, reflection-positive Gaussian model with a cutoff-dependent mass $m(\beta)=1+\cos(\pi u)/(2+u)$, $u=\log_L(\beta/2)$, has $x_j\to X$ uniformly but with positive increments $\approx12/(j+2)$ at even $j$, whose sum diverges. It has stability, locality, reflection positivity and convexity in $\beta$. Therefore (H$^+$) cannot follow from those structural properties; it needs real UV information on the Wilson action. The $SU(2)$ data are inconclusive ($\pm0.07$). The reading of Ba{\l}aban \cite{Balaban1985} and of Chatterjee \cite{Chatterjee2018YMprob} in the folder is cautious: the estimates are $O(1)$ at fixed physical size, with a normalisation containing perturbative and Gaussian torus contributions, and no residue estimate for two 3D tori was found. \textbf{Review:} \emph{correct} (Claude Opus, \texttt{review-continuum-dic14/} \S4).
+
+\subsection{Monotonicity at the two ends}\label{sec:cert}
+Let $\delta_N'=3N^3(e_\infty-e_N)$ (the identity of Theorem~CP). \texttt{monotonicity-cert/} proves the following:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$N$ & interval & enclosure & label\\
+\midrule
+$2$ & $[0,1/5000]$ & $\delta_2'/\beta^3\in[3/64,9/64]$ & \cert\\
+$4$ & $[0,10^{-19}]$ & $\delta_4'/\beta^{15}\in[15/134217728,45/134217728]$ & \cert\\
+\bottomrule
+\end{tabular}
+\end{center}
+and $\beta\delta_{N,\pm}'(\beta)\to1$ for every fixed $N\ge2$, so both one-sided derivatives are positive beyond a threshold not made explicit (\proved\ at the level of a detailed sketch; the central triples and the pressure through a result of Chatterjee were not reopened by the referee). \textbf{Review:} \emph{correct} (Claude Opus, \texttt{review-continuum-dic14/} \S2): reproduced byte for byte, constants recomputed in rationals, polymer count rechecked; the band $1/5000<\beta<$ asymptotic threshold, in particular $[0,10]$, is uncovered. So monotonicity is certified only at tiny $\beta$ and asymptotically; the window where the seed lives is exactly the uncovered one. The consistency check $\beta N^3(e_{12}-e_N)\to0.321$--$0.324$ against the $[D]$ limit $0.332$ and $0.321$ ($N=2,4$) is $\numer$.
+
+\subsection{``Area law plus gap at fixed $\beta$ do not give $\mathrm{P3}$''}\label{sec:noarea}
+\texttt{continuum-push/} \S3.2 argues, \unrev, that the certified confinement at $\beta\le1.80$ gives no grip on the continuum:
+\begin{enumerate}
+\item the proved step is ``small twist weight $\Rightarrow$ area law'' \cite{TomboulisYaffe1985}; $\mathrm{P3}$ needs the converse, smallness of the weight $z_-$ of the \emph{whole} odd electric flux sector of a finite box, and no inequality $z_-\le f(\text{Wilson loop})$ is known (\conj);
+\item at $\beta\le1.80$ one has more than the area law (decay of twists), but at fixed $\beta$ and very large size, not at fixed size and $\beta\to\infty$;
+\item doubling, Lemma~A and vortex tubes compare boxes at the \emph{same} $\beta$; going up in $\beta$ means comparing $(N,\beta)$ with $(LN,L\beta)$, which is $(\mathrm{H})$;
+\item control: $U(1)$ in 3D has an area law (and a mass) at every $\beta$ but $\sigma/g^4\to0$, so ``area law and gap at every fixed $\beta$'' cannot imply $\mathrm{P3}$; $SU(2)$ at $\beta\le1.80$ is, as far as theorems go, in the position of $U(1)$ at every $\beta$ (the facts on $U(1)$ are \asserted\ via \texttt{nucleus-twist/}, from memory there);
+\item what would suffice, a non-degenerate lower bound for $\sigma_t(\beta)\beta^2$ with $\sigma_t$ the area rate of twists, is by Corollary~K and \texttt{bh-foundation/} equivalent up to constants to the $U$-part of the seed: not a weaker hypothesis. A consistency check with the measured $\sigma/g^4\approx0.112$ puts the $U$ threshold at $\ell\approx7.2$--$8.4$ ($\heur$).
+\end{enumerate}
+This is an obstruction argument, not a theorem; its parts 1 and 3 are structural.
+
+%======================================================================
+\section{Numerical evidence}\label{sec:num}
+
+All numbers in this section are floating point or Monte Carlo ($\numer$) or models ($\heur$); none is a certificate. The folders \texttt{coverage-map/} (Sections~4--7, Claude Sonnet 5.5, 11--14 December) are \unrev\ in these sections; the earlier sections of that folder were refereed as a ``map of scenarios'' by GPT (\texttt{review-coverage-map/}: correct with corrections; all eight outputs regenerated byte for byte). We use the scale $\ell_m=3.972\,t(1+0.9/\beta)$, $t=n/\beta$, in which the data of different $n$ collapse; $\ell_m=8$ corresponds to $\ell=4n/\beta\approx6$--$7$.
+
+\subsection{Quantities}
+Twist-sector defects $\delta_{G1},\dots,\delta_{G4}$ on tori of side $n$ and $2n$ (G1: $n^3$; G2: $2n\times n\times n$, mode 1; G3: same torus, mode 2; G4: $2n\times2n\times n$) are obtained by Monte Carlo quadrature in the coupling. A weighted sum $W=\sum_iw_i(-\log p_{0,i})$ with weights $(8,4,2)$ bounds the twist budget $U$, which must satisfy $W\le0.0459$ (\texttt{review-coverage-map/}, item 1); the neutral budget $N$ asks for a gap on neutral states. The map in \texttt{coverage-map/} measures how these budgets behave as $n$ grows.
+
+\subsection{$\delta_{G2}$ is flat from $n=4$ to $12$}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$n$ & $4$ & $6$ & $8$ & $12$\\
+\midrule
+$\delta_{G2}(\ell_m=8)$ & $0.00749\pm0.00025$ & $0.00573\pm0.00028$ & $0.00678\pm0.00100$ & $0.00724\pm0.00107$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(Section~7 of \texttt{coverage-map/}, all chains of $n=12$ summed; the value $0.0035\pm0.0029$ of Section~5 used a single chain). Then $\delta_{12}/\delta_8=1.07\pm0.20$ and the effective rescaling of $\ell_m$ is $\kappa(4\to12)=1.003\,[0.990;1.017]$, $\kappa(8\to12)=0.986$: no sign of escape with $n$. This is \numer; the errors at $n\ge8$ are $15$--$30\%$ and the data are consistent both with a constant and with a slow decline.
+
+\subsection{The edge of the budget $U$}
+The $\ell_m$ at which $W$ crosses $0.0459$, with G1--G4 and the double twist measured, is $8.06$ ($n=4$), $7.79$ (6), $8.17$ (8) (\numer; statistical errors $0.04$--$0.1$). At $n=12$ only $\ell_m=8$ is measured; the edge is an extrapolation, $\approx7.7$ (range $7.66$--$8.05$, \heur), with a scenario dispersion $\pm0.35$ larger than the statistical bars, because G4, G1d and G2d are not measured there. Drift of the edge per doubling: $4\to8$ gives $+0.11\pm0.17$; $6\to12$ gives $-0.07\pm0.20$ (scenario G4 $=0$) or $+0.24\pm0.14$ (pessimistic): the criterion ``drift $<0.3$ per doubling'' is met at $1\sigma$, and is not independently verifiable at $n=12$.
+
+\subsection{The Astra criterion at $\ell_m=9$}
+\texttt{osare-astra-2/} (criterion P3) asks that $U(g)=-2\log(1-Y/2)+\sum_iw_i\log(1+A_ie^{-g/2})\le0.05$ with $A_i$ from half-time traces, $Y$ from twists, and $g$ a common lower bound of $nE_j$ on excited neutral states. Measured data give, at $\ell_m=9$: $U=0.018$ ($+2\sigma$: $0.030$) at $n=4$ and $0.021$ ($0.033$) at $n=6$, with margin $+1.35$ and $+3.3$ in $g$ on the next lemma; at $\ell_m=10,11$ ($n=4,6$) also satisfied. At $\ell_m=8$: $n=6$ satisfied ($0.029$, $+2\sigma$: $0.044$); $n=4$ \emph{not} ($Y=0.043$ exhausts the budget: $U=0.0545$); $n=8,12$ not evaluable. The bottleneck at $\ell_m=8$ is the twist budget, not the gap. \textbf{Caveats} (as recorded in the folder): $g$ must be a lower bound of \emph{all} neutral excited states, but the $0^{++*}$, $2^\pm$, $0^{--}$ are not measured; some $E_G$ are two-point fits (upper bounds of $E_0$, not lower bounds); the completeness test of the state count failed ($n_S(n/2)$ measured is $1.6$--$4\times$ the model); systematics of the spline and correlations are not controlled. The $L$ values used there are those of the first run; at $n=4$, $\ell_m=9$ the plan v2 raises $L$ from $0.090$ to $0.127$ (Section~\ref{sec:v2}), so the $n=4$ margin quoted for the Astra criterion at $\ell_m=9$ should be read as superseded and not relied upon. It is a numerical satisfaction of the criterion at $n=6$ (and, with this reservation, $n=4$), not a verification of the true neutral gap.
+
+\subsection{The G3/G4 anomaly is not confirmed}
+Earlier measurements at $\sigma\approx2\cdot10^{-3}$ had $\delta_{G3},\delta_{G4}$ of either sign and of the order $0.003$--$0.004$, inflating $W$ by $0.005$--$0.01$. A run at $n=4$, $\ell_m=10$ ($33$ nodes, $\sigma\approx2.2\cdot10^{-4}$) gives $\delta_{G3}=-0.00035\pm0.00022$ ($-1.6\sigma$), $\delta_{G4}=-0.00002\pm0.00023$ ($-0.1\sigma$) while the control $\delta_{G2}=+0.00070\pm0.00027$ is seen at $2.6\sigma$. Upper bounds at $95\%$: $2.6\cdot10^{-4}$ and $4.4\cdot10^{-4}$, i.e.\ $\delta_{G3}/\delta_{G2}\le0.37$, $\delta_{G4}/\delta_{G2}\le0.63$; all earlier values pooled have $\chi^2=9.6$ on 7 degrees of freedom ($p=0.21$). \numer: \emph{the anomaly was noise}, within the limits that this test is at $n=4$, $\ell_m=10$ and not at $\ell_m=8$, and that the relative bound is weak.
+
+\subsection{Monotonicity of the plaquette energy}\label{sec:numM}
+For $(M)$-type monotonicity in $3D$, \texttt{continuum-push/} (132 comparisons, $12$ values of $\beta\in[0.5,14]$, $N=2$--$12$) found no violation beyond noise ($\min=-2.2\sigma$) but no signal in the window $t\ge1.6$ for $N\ge6$. \texttt{monotonicity-M/} improved the errors tenfold: the sign of $e_\infty-e_N$ is decided positive only at $t=1.6$ ($+10.2\sigma$ at $N=4$, $+6.9\sigma$ at $N=6$), and for $t\ge1.8$ the statistics are between $-1.7\sigma$ and $+1.8\sigma$. The data bound the \emph{magnitude} of a negative variation of $\delta$ over the window by $\le0.0015$ ($N=4$) and $\le0.0066$ ($N=6$) at $2\sigma$, against the threshold $1/160=0.00625$: inside the margin of CP$'$ for $N=4$, not for $N=6$. \textbf{Review} (GPT-6): the contrasts are reproduced, but with a ``serious gap'': no control of the bias of the reference $e_{\rm ref}$ for $e_\infty$ (the physical contrast is $d-b$, and a positive bias of $68.7\cdot10^{-6}$ or $36.4\cdot10^{-6}$ cancels the central values), no study of thermalisation bias (all chains start ordered, discard $2\cdot10^4$ sweeps), and the marginal $2\sigma$ do not give simultaneous coverage. No $N$ provides a verified CP$'$ margin.
+
+\subsection{The plan v2: the numerical value of the seed}\label{sec:v2}
+The referee of \texttt{review-continuum-dic14/} (\S7) recommended replacing the direct plan of \texttt{osare-astra-6/} (166 core-hours) by $592$ jobs ($\approx50$ core-hours): the $L$-route with $\sigma_L\approx0.007$ on the tori $(2n)^2\times(n/2)$ and $(2n)^3$ for $n=4,6$, plus the direct measurement of $e$ at $n=4$. The run is complete (592 of 592 jobs). The analysis (\texttt{seed-v2-analysis/}, \unrev\ as a folder) was refereed by Claude Opus (\texttt{review-seed-v2/}), who writes that all eight verdicts reproduce, also with more prudent errors and quadratures (block bootstrap, chain bootstrap, six interpolation methods, halved nodes; no residual autocorrelation; $\chi^2$ between chains $469.9/444$, $p=0.19$). The ceiling is $U(L+3\sigma+|{\rm quad}|)$ and, for $n=4$, the direct $e+3\sigma+|{\rm quad}|$.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright}p{2.0cm}>{\raggedright}p{2.4cm}>{\raggedright}p{3.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+$n$ & $\ell_m$ ($\beta$) & $L\pm\sigma_L$ & ceiling $U(L{+}3\sigma{+}{\rm quad})$ & verdict (referee)\\
+\midrule
+$4$ & $8$ ($2.6585$) & $0.2171\pm0.0074$ & $0.1446$ (via $L$ undecided); direct $0.0579$ (prudent $0.0588$) & $e<0.0758$, direct route only, margin $4.2\sigma$, with reservations\\
+$4$ & $9$ ($2.4216$) & $0.1270\pm0.0069$ & $0.0504$; direct $0.0505$ & $e<0.0758$, two routes agree ($4.8\sigma$, $7.5\sigma$); \emph{not} $<0.05$\\
+$4$ & $10$ ($2.2301$) & $0.0836\pm0.0066$ & $0.0236$; direct $0.0416$ & $e<0.05$ at $3\sigma$ ($9.7\sigma$ via $L$; $3.6\sigma$ direct)\\
+$4$ & $11$ ($2.0719$) & $0.0607\pm0.0063$ & $0.0137$; direct $0.0351$ & $e<0.05$ at $3\sigma$ ($13.8\sigma$; $4.2\sigma$)\\
+$6$ & $8$ ($3.7032$) & $0.1084\pm0.0078$ & $0.0405$ (prudent $0.0410$) & $e<0.05$ at $3\sigma$, one route, margin $4.8\sigma$, with reservations\\
+$6$ & $9$ ($3.3579$) & $0.0572\pm0.0075$ & $0.0140$ (prudent $0.0155$) & $e<0.05$, $12\sigma$\\
+$6$ & $10$ ($3.0798$) & $0.0364\pm0.0071$ & $0.0072$ (prudent $0.0087$) & $e<0.05$, $15.5\sigma$\\
+$6$ & $11$ ($2.8507$) & $0.0217\pm0.0068$ & $0.0038$ (prudent $0.0046$) & $e<0.05$, $18\sigma$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The direct values of $e$ at $n=4$ are $0.0135\pm0.0147$, $0.0091\pm0.0138$, $0.0020\pm0.0130$, $-0.0022\pm0.0124$ for $\ell_m=8,\dots,11$ (consistent with $0\le e\le U(L)$). All rows are \numer; the referee's reservations are the following.
+\begin{enumerate}
+\item The thresholds are conditional. $e(l)\le0.05$ gives $q=4$; $e(l)\le0.0758$ gives $q=512$ (not $4096$, which is for $0.07583$). In both cases (P3$^*$) follows only \emph{at the nodes}, at size $q\,l$, and only if $e(l_j;\beta_j)\le x$ holds eventually along the whole ray with $l_j=t\beta_j$ integer; between nodes one needs $\mathrm{(K4)}$ at scale $q\,l$ or $(B_K)$. The plan measures \emph{one} $\beta$ per ray and per $n$: it verifies the value of the seed, not the hypotheses ``eventually'' and $\mathrm{(K4)}/(B_K)$. The correct label of the verdicts is ``numerical value of the seed below threshold'', not ``certified seed''.
+\item The seed $e(n)$ enters Theorem~CP$'$ only through Section~\ref{sec:rank2}: $e(n)\le x\Rightarrow\delta((qn)^3)\le0.022/7<1/160$ at the nodes, so that $t_*=q\,t$ and the gap constant weakens by the factor $q$. Rows with equal $\ell_m$ and different $n$ are not on the same ray of CP$'$ (at $\ell_m=8$, $t=1.505$ for $n=4$ and $1.620$ for $n=6$).
+\item \textbf{From $n=4$ to $n=6$, $L$ decreases on refining.} At fixed nominal $t=1.6,\dots,2.6$ one finds $L(6)-L(4)=-0.032,\dots,-0.012$ ($z=-3.0,\dots,-1.5$); at fixed $\ell_m=8,\dots,12$, $-0.109,\dots,-0.030$ ($z$ up to $-10$). The route-B expectation (Section~\ref{sec:uvpert}) is positive. The referee notes that the $n=4$ torus has extent $2$ in the shortened direction, probably dominated by strong coupling, and that this matches the ``first negative increment'' of \texttt{review-seed-certified-t22/} \S2.4. The factors $\times12$, $\times6$ of route~B come from $\delta_{G2}$ at $\ell_m=8$ and \emph{are not supported by these data for $L$}.
+\item \textbf{Seed of the continuum on the ray of each point} (\heur, models M0--M3 of the referee; ceiling at $3\sigma$): below $0.05$ in \emph{all} models only for $n=6$, $\ell_m=11$ ($t\approx2.1$; $\lesssim0.02$--$0.025$). The point $n=6$, $\ell_m=10$ ($t\approx1.95$) is marginal ($0.041$--$0.043$ in the pessimistic models). For $t\lesssim1.8$ ($\ell_m\le9$ at $n=6$, $\ell_m\le10$ at $n=4$) the seed of the continuum is \emph{not determined}: the models range from $0.01$--$0.04$ (trend of the data) to $0.08$--$0.7$ (multiplicative route~B); the honest uncertainty is a factor $\ge10$, with the sign of the drift in question. The spectral glueball model of \texttt{review-seed-certified-t22/} \S2.4 puts $e_\infty=0.05$ near $t\approx1.2$ ($\heur$, not rechecked).
+\end{enumerate}
+It is not a certificate and it gives no uniformity in $n$. Not verified by the referee: the Monte Carlo C code beyond the small-$\beta$ convention, the generator beyond $\chi^2$ and autocorrelation tests, (K4) and $(B_K)$.
+
+%======================================================================
+\section{Route B: a perturbative analysis of the increments}\label{sec:uvpert}
+
+\textbf{Status: \unrev.} The folder \texttt{uv-perturbative/} (Claude Opus~5.5, 14 December 2026) is not reviewed; its claims are \heur\ or \conj\ unless stated, and the new data of \texttt{review-seed-v2/} contradict one of its signs.
+
+\paragraph{Claim.} Along a ray $N_j=2^jN_0$, $\beta_j=N_j/t$, put $\varepsilon_j=X(N_{j+1};\beta_{j+1})-X(N_j;\beta_j)$ for $X$ among $e$, $L$, $\delta_G$, $D_2$, $\delta$ (the form needed by ``one cutoff decides''). In three dimensions the only $O(a)$ effect on a torus is the finite renormalisation of the coupling, $\beta\to\beta-\kappa_1$, with $\kappa_1=0.633383$ for $SU(2)$ (from the one-loop constant of Moore, hep-lat/9709053, eq.~(25), as read in the folder; the formula reproduces the values (80), (88), (94) of that work to four digits). The extensive parts cancel exactly in $e,\delta,L,D_L$ at equal $\beta$ and volume (\proved). Under Symanzik's effective theory (assumed, \conj\ non-perturbatively) one gets $X(n;\beta)=X_\infty(t_{\rm eff})+O(a^2)$ with $t_{\rm eff}=n/(\beta-\kappa_1)$ and
+\[
+ \varepsilon_j=C(t)\,g_j^2+O(g_j^4)+O(N_j^{-2}),\qquad C(t)=\tfrac{\kappa_1}8\,t\,|X_\infty'(t)|,\qquad g_j^2=4/\beta_j .
+\]
+The sign is positive if $X_\infty$ decreases in $t$ (the defect grows on refining, the continuum is approached from below), and $\sum_{j\ge J}\varepsilon_j\approx2\varepsilon_J$, with the bound $\le\kappa_1t|X_\infty'|/(\beta_J-\kappa_1)$ if $X_\infty$ is convex. This is the quantitative $(\mathrm H^+)$ with summable errors that route~B (Section~\ref{sec:missing}) needs, \emph{conditional on Symanzik's theory and on a dominating remainder}. An exact check in $SU(2)$ in 2D confirms the mechanism at $10^{-4}$ ($\kappa_{2D}=\tfrac12$), and the folder fits $\kappa$ from the $n$-dependence of $\delta_{G2}$ at fixed nominal $t$: $0.638\,[0.630;0.645]$ against $0.633$, but with $\chi^2/{\rm dof}=3$--$11$, so the bars are statistical only and $\kappa_{\rm eff}\in[0.3,1.0]$ depends on the model; $\kappa=0$ is excluded ($\chi^2$ $5741$ against $70$ on $10$ points).
+
+\paragraph{The margin is not small.} Since the $\varepsilon_j$ all have the same sign, the criterion amounts to $X_\infty(t)<c$: the seed must absorb the whole $O(a)$ drift. For $\delta_{G2}$ at $\ell_m=8$ the continuum value is $\times12$ the seed at $n_0=4$ ($\sum\varepsilon=0.075$), $\times5.9$ at $n_0=6$, $\times2.7$ at $n_0=12$ (\heur). The seeds at $\ell_m=8$ have as continuum limit $\ell_m^\infty=3.972\,t=6.0$--$7.1$, below the edge of $U$ ($\approx8$).
+
+\paragraph{A caveat on strong coupling.} The referees record that the one-loop shift is not small where the certified seeds live: $\kappa_1/\beta_0=0.35$--$0.40$ at $\beta_0=1.8,1.6$ (\texttt{review-seed-certified-t22/} \S2.2), and the strong-coupling first-order formula $\delta_{G2}\approx4n\,u^{n^2}$ ($u=I_2/I_1$) reproduces the $n=2$ data to $2$--$14\%$ where the one-loop form fails by factors $20$--$2.7\cdot10^7$. The Lean \texttt{one\_cutoff} charges only the positive increments $(y_{k+1}-y_k)^+$; what matters is then $e_\infty(t)$ in absolute value.
+
+\paragraph{Contrast with the plan v2.} Route B predicts $L(6)-L(4)>0$ at fixed $t$ (the defect \emph{grows} on refining). The data of Section~\ref{sec:v2} give $L(6)-L(4)=-0.032,\dots,-0.012$ at fixed nominal $t=1.6,\dots,2.6$ ($z=-3.0,\dots,-1.5$) and $-0.109,\dots,-0.030$ at fixed $\ell_m$ (and also at fixed $t_{\rm eff}=n/(\beta-\kappa_1)$, where the prediction is $\approx0$, $z$ up to $-10$): the sign is \emph{opposite}. The one-loop mechanism therefore does not describe $L$ at $n=4,6$ (the $n=4$ torus has extent $2$ in the shortened direction); the folder's factors $\times12$, $\times6$ for $\delta_{G2}$ are not transferable to $L$. The sign question for $L$ and $e$, as opposed to $\delta_{G2}$, is open.
+
+\paragraph{What would prove it.} $(\mathrm H^+)$ with summable $\varepsilon_j$ follows from a rate $|X(N;\beta)-X_\infty(N/\beta)|\le C\beta^{-\theta}$, $\theta>0$, at $t$ in a compact set. Proposition~C-361-13(b) of \cite{SussmanAlpoge2026} (\texttt{YM3\_II.tex} ll.\,26743--26752), from (M4)(ii) and C-361-13(a), gives exactly a bilateral version for $D_L$ with $\theta=1/10$, conditional on their theorem on UV stability. Missing: the same for the $n\times2n\times2n$ boxes and the twisted tori ($e$, $\delta_G$), a blocking factor $L\ge13$ instead of $2$, explicit constants (thresholds $K_{\rm bf}\sim\exp(\ell^3)$) and the one-loop coefficient as leading term. The term $\kappa_1$ ($\theta=1$) lies within the remainder $L^{-K/10}$ of their statement: no contradiction.
+
+%======================================================================
+\section{What is missing, precisely}\label{sec:missing}
+
+By Corollary~\ref{cor:band} and Theorem~\ref{thm:CPp} (whose logical part is checked in Lean, with the hypotheses listed in Section~\ref{sec:CP}), the uniform gap and uniform confinement follow from (S), or from (S) on one ray plus $\bK$. Two ways of closing remain, and the certified results of Section~\ref{sec:cseed} and the data of Section~\ref{sec:num} do not close either.
+
+\paragraph{(A) The seed along the whole ray.} One must prove: there are $t_*$ and $\eta<1/160$ with $\delta(N^3;N/t_*)\le\eta$ for \emph{all} large $N$, i.e.\ a seed of the type $e(N)<0.05$ (Proposition~\ref{prop:L}; up to the factor $q$ in size of Section~\ref{sec:rank2}), \emph{uniformly in $N$}, together with $\bK$ on one ray (or (S) on the band, or a zero-free region, or $\mathrm{(K4)}$). What exists: certified values at isolated points up to $\beta\approx1.807$ ($n\le5$ at best on a ray, Section~\ref{sec:cseed}); numerical values of $e$ at $n=4,6$ for $\ell_m=8$--$11$ (Section~\ref{sec:v2}), below $0.05$ at $3\sigma$ for $n=6$ at $\ell_m\ge8$ and $n=4$ at $\ell_m\ge10$, below $0.0758$ at $n=4$, $\ell_m=8,9$; $\delta_{G2}$ flat for $n=4,\dots,12$. The seed of the continuum on the rays of these points is below $0.05$ in all models only for $n=6$, $\ell_m=11$ ($t\approx2.1$), and undetermined to within a factor $\ge10$ for $t\lesssim1.8$. The tools that do \emph{not} suffice, proved in Section~\ref{sec:nogo}: positivity, reflection positivity, Griffiths and convexity (Ising), Gaussian structure (the counterexample), fixed-$\beta$ results (Section~\ref{sec:noarea}); and the regularity hypotheses carry no information distinguishing $SU(2)$ from the photon (Section~\ref{sec:villain}).
+
+\paragraph{(B) A certified seed beyond $\beta\approx1.8$ plus a rigorous control of the tail.} Alternatively one needs (i) a certified bound at one cutoff, in the form $x_J(t)+E_J<\theta_L=(L-1)^3/160$ with $x_J=D_L(N_J,\beta_J)$, at a $\beta$ \emph{larger than the present limit} $1.80725$ (the pipeline stops at $\beta\approx2.0$--$2.1$ at $n=4$, perhaps $3.0$--$3.5$ at $n=6$ with $10^4$--$10^6$ core-hours, \heur, \texttt{continuum-push/} \S2; the rank-two size changes of \texttt{tail-t25/} need new certificates for $e(3)$, $e(4)$ at larger $\beta$); and (ii) $E_J=\sum_{j\ge J}\varepsilon_j$ \emph{explicit}, i.e.\ a quantitative $(\mathrm H^+)$ (``one cutoff decides''). For (ii) the perturbative shift $\beta\to\beta-\kappa_1$ (Section~\ref{sec:uvpert}) suggests $\varepsilon_j\propto g_j^2$ but is not proved, is questioned by the sign of $L$ in the plan v2, and is not small at the certified $\beta$; the assertion of Sussman and Alp\"oge (M4)(ii), C-361-13 (\texttt{YM3\_II.tex} ll.\,26292--26298, 26743--26752) is conditional on their whole manuscript, with thresholds astronomically large (C-361-5(7), l.\,26250: blocking factor above $2.13\cdot10^{19}$, cubes with more than $10^{1.4\cdot10^{11}}$ sites a side); Ba{\l}aban's estimates \cite{Balaban1985} are $O(1)$ at fixed physical size in the reading of \texttt{continuum-hplus/}, with no residue estimate for two 3D tori. In short, route~B needs \emph{either} a seed certified beyond $\beta\approx1.8$ \emph{and} a rigorous quantitative control of the tail (UV, with explicit constants at moderate size), \emph{or} route~A.
+
+\paragraph{What is not at issue.} The conditional theorems of Section~\ref{sec:CP} are lattice statements uniform in the spacing. The construction of a limit theory with Osterwalder--Schrader axioms, the existence of the continuum limit of correlators and the identification of the limit are separate (and, for Ba{\l}aban's programme, ultraviolet) questions that this note does not touch.
+
+%======================================================================
+\section{Statement on AI assistance, responsibility and verification}\label{sec:decl}
+\paragraph{How the work was done.} The author, Alberto Francescato, directed the project and takes responsibility for the text. The proofs, the code, the computations and the reviews cited here were produced with AI assistance, by language models from three families: Claude (Anthropic: Opus~5.5, Sonnet~5.5, Fable~5.2); GPT (OpenAI: GPT-6.x in the Sol and Astra variants, via Codex); and DeepSeek in the fixed-$\beta$ work cited from \cite{Francescato2026v2}. The theorems CP, CP$'$ and Corollary~K and the Monte Carlo of Section~\ref{sec:numM} were written by Claude Fable~5.2; the referee of CP$'$ is a GPT model; the reductions of Section~\ref{sec:seed} and the toy models of Section~\ref{sec:nogo} were produced by GPT Astra and checked by Claude Opus; the coverage map by Claude Sonnet~5.5 (the referee of its early sections is a GPT model); the Lean formalisation of CP$'$ in \texttt{lean-pilot/} and the certified seeds of Section~\ref{sec:cseed} (GPT Astra, refereed by Claude Opus) and the perturbative analysis of Section~\ref{sec:uvpert} (Claude Opus, not reviewed); the analysis of the plan v2 was refereed by Claude Opus. This draft was composed by Claude Sonnet~5.5 from the project records, quoting the statements and their declared review status; constants were recomputed where indicated. A replay on the same host tests reproducibility only. \textbf{No human expert has reviewed the proofs, the code or this note.} Every \proved\ label should be read as a claim to be checked.
+
+\paragraph{Responsibility.} Alberto Francescato is the author and takes responsibility for the text. Author accountability and review by a human expert are distinct facts: the first is stated here, the second has not yet taken place. Contact: \href{mailto:altair_veyr@proton.me}{\texttt{altair\_veyr@proton.me}}.
+
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}>{\raggedright}p{3.3cm}>{\raggedright}p{4.0cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\caption{Results used, their folders and declared review status.}\label{tab:verif}\\
+\toprule
+Result & Folder & Review status\\
+\midrule
+\endfirsthead
+\toprule
+Result & Folder & Review status\\
+\midrule
+\endhead
+Lemma A$'$, Corollary K, Theorem CP & \texttt{continuum-push/} & not reviewed as a folder; the passage in CP re-derived by the referee of CP$'$ (GPT-6)\\
+Theorem CP$'$ & \texttt{monotonicity-M/}, \texttt{review-monotonicity-M/} & GPT-6: correct with corrections; serious gap in the Monte Carlo statistics (bias of $e_{\rm ref}$)\\
+Lean formalisation of CP$'$ (logical part) & \texttt{lean-pilot/} \S11 & verified by Lean, no \texttt{sorry}, standard axioms only; no model referee of the statements recorded; constant $0.018$ proved, $0.306$ only as hypothesis\\
+Criterion $K\le1.79$, ceiling $2s$ & \texttt{osare-astra-6/}, \texttt{review-continuum-dic14/} \S7 & folder not reviewed; ceiling checked by Claude Opus ($\proved$ for exact $L$)\\
+Two slices, rank-two doubling, threshold $0.0758$ & \texttt{osare-astra-5/}, \texttt{review-continuum-dic14/} \S1 & Claude Opus: correct with corrections of scope; table reproduced independently\\
+(K4), four points, zero-free regions & \texttt{osare-astra-4/}, \texttt{review-osare-astra-4/} & Claude Opus: correct with editorial corrections\\
+2D $SU(2)$, $U(1)$ Villain & \texttt{continuum-toy/}, \texttt{review-continuum-dic14/} \S3 & Claude Opus: correct with minor corrections\\
+Gaussian $(\mathrm H^+)$, counterexample & \texttt{continuum-hplus/}, \texttt{review-continuum-dic14/} \S4 & Claude Opus: correct\\
+Monotonicity at the extremes & \texttt{monotonicity-cert/}, \texttt{review-continuum-dic14/} \S2 & Claude Opus: correct; $\cert$ reproduced byte for byte\\
+Ising 2D & \texttt{monotonicity-M/}, \texttt{review-monotonicity-M/} & GPT-6: counterexample \proved; universal sublevel statement grid only\\
+Coverage map \S\S4--7 & \texttt{coverage-map/}, \texttt{review-coverage-map/} & \S\S4--7 not reviewed; early sections refereed by GPT as a map of scenarios\\
+Plan v2 (592 jobs) & \texttt{seed-v2-analysis/}, \texttt{review-seed-v2/} & analysis not reviewed as a folder; Claude Opus: all eight verdicts reproduced; conditions of the thresholds not verified; seed of the continuum undetermined for $t\lesssim1.8$\\
+Certified seeds $t=30/17$ & \texttt{seed-certified/}, \texttt{review-seed-certified/} & Claude Opus: correct ($n=2$), correct with corrections of exposition ($n=3$)\\
+Certified seeds $t=5/2$, $20/9$ & \texttt{seed-certified-t22/}, \texttt{review-seed-} \texttt{certified-t22/} & Claude Opus: $n=2,3$ correct; $n=4$ corrected values; factor $8837$ an artefact\\
+Bridge to $1.807$, one-sided bound & \texttt{tail-t25/}, \texttt{review-tail-t25/} & Claude Opus: correct; no point beyond $1.80725$; $K$ bound useless\\
+Perturbative increments (route B) & \texttt{uv-perturbative/} & not reviewed; sign contradicted by plan v2 data\\
+Fixed-$\beta$ theorems FB, AL & \cite{Francescato2026v2} & model referees only, certificate hypotheses not all discharged\\
+Manuscript of Sussman--Alp\"oge & \texttt{sa-3d/src/} & declared by its authors as LLM-written and not vetted; cited by statement and line\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

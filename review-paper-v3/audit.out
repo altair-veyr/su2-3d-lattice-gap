@@ -1,0 +1,77 @@
+n2: all 18 CELL lines, POINT lines and non-timing summaries identical
+ff: all 40 CELL lines, POINT lines and non-timing summaries identical
+Table low: all five counts, thresholds, maxima and margins match replays
+Appendix A 31/1000 maxima 0.000495915 0.002083821 0.009265584 first-step max total 0.015416886
+Appendix A 1/20 maxima 0.001025373 0.003393068 0.007582386 first-step max total 0.044267520
+delta_s 0.010256500167189 0.010256500167190
+all 9 archive a b c H max-argument 0.001316093000000000 0.005717093000000000 0.027568962000000000 0.044267520000000000 0.208349279000000000
+all 15 archive a b c H max-argument 0.001316092484622000 0.005717092091369000 0.027568960424529000 0.044267514545755000 0.208349277060613000
+all 18 log-series a b c H max-argument 0.001315227194025423 0.005700708858840520 0.027190469843438773 0.043852796337221505 0.208331163246891366
+low 9 archive a b c H max-argument 0.000315327000000000 0.001311390000000000 0.005695762000000000 0.009579850000000000 0.101137180760000000
+low 15 archive a b c H max-argument 0.000315326113054000 0.001311389577610000 0.005695761147853000 0.009579844755289000 0.101137178563718000
+low 18 log-series a b c H max-argument 0.000315276408223356 0.001310527779740393 0.005679487800334560 0.009561648992708770 0.101136217356187105
+BH log [0.0000,0.0500]: nearest-rounded field below its internal majorant e(4) -> 0.001977541283
+BH log [0.0500,0.1000]: nearest-rounded field below its internal majorant e(4) -> 0.001977537579
+BH log [0.1000,0.1500]: nearest-rounded field below its internal majorant e(4) -> 0.001985306847
+BH log [0.1500,0.2000]: nearest-rounded field below its internal majorant e(4) -> 0.002016666671, Delta(4) -> 0.003446508979
+BH log [0.2000,0.2500]: nearest-rounded field below its internal majorant e(4) -> 0.002096602660
+BH log [0.2500,0.3000]: nearest-rounded field below its internal majorant e(4) -> 0.002262527597, Delta(4) -> 0.003861297410
+BH log [0.3000,0.3500]: nearest-rounded field below its internal majorant e(4) -> 0.002571806202, Delta(4) -> 0.004381884886
+BH log [0.3500,0.4000]: nearest-rounded field below its internal majorant e(4) -> 0.003119125326
+BH log [0.4000,0.4500]: nearest-rounded field below its internal majorant e(4) -> 0.004069592734
+BH log [0.4500,0.5000]: nearest-rounded field below its internal majorant Delta(4) -> 0.009579844756
+BH log [0.5000,0.5250]: nearest-rounded field below its internal majorant e(4) -> 0.002654076905
+BH log [0.5250,0.5500]: nearest-rounded field below its internal majorant e(4) -> 0.003696644365, Delta(4) -> 0.006265235800
+BH log [0.5500,0.5750]: nearest-rounded field below its internal majorant e(4) -> 0.005155267119, Delta(4) -> 0.008687360656
+BH log [0.5750,0.6000]: nearest-rounded field below its internal majorant e(4) -> 0.007185430897, Delta(4) -> 0.012027111242
+BH log [0.6000,0.6250]: nearest-rounded field below its internal majorant e(4) -> 0.010014626275, Delta(4) -> 0.016630394524
+BH log [0.6250,0.6500]: nearest-rounded field below its internal majorant e(4) -> 0.013955161507, Delta(4) -> 0.022959730648
+BH log [0.6500,0.6750]: nearest-rounded field below its internal majorant e(4) -> 0.019453365193, Delta(4) -> 0.031658655108
+BH log [0.6750,0.7000]: nearest-rounded field below its internal majorant e(4) -> 0.027158765709, Delta(4) -> 0.043636055270
+low symmetric margin >= 0.000676655412189
+ordinary .009579844755 0.316774804475214 0.316774804475215
+ordinary .009670890603 0.314410049956713 0.314410049956714
+ordinary .010128943967 0.302840884971535 0.302840884971536
+ordinary .001531471807 0.775132841566460 0.775132841566461
+worst elementary tension 0.017073387039526 0.017073387039527
+hand seed 263/10000 0.049802397652585
+hand seed 119/10000 0.010195950080089
+new row 2 n=2 0.350589676128604 0.350589676128605
+row 3 n=2 0.153021938955431 0.153021938955432
+new row 2 n=4 0.175294838064302 0.175294838064303
+row 3 n=4 0.076510969477715 0.076510969477716
+L1123: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1124: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1125: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1126: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1127: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1128: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1129: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1130: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1131: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1132: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1133: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1134: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1135: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1136: old replay gap 0.3060, paper gap 0.3505, independently valid
+L1150: margin 0.009701037249 > lower bound from printed ceiling; from printed ceiling alone use 0.009701037248
+L1155: margin 0.009605627135 > lower bound from printed ceiling; from printed ceiling alone use 0.009605627134
+L1161: margin 0.009277224342 > lower bound from printed ceiling; from printed ceiling alone use 0.009277224341
+L1162: margin 0.009186368765 > lower bound from printed ceiling; from printed ceiling alone use 0.009186368764
+L1168: margin 0.008034107628 > lower bound from printed ceiling; from printed ceiling alone use 0.008034107627
+L1177: margin 0.000585609565 > lower bound from printed ceiling; from printed ceiling alone use 0.000585609564
+L1178: old replay gap 0.1530, paper gap 0.1752, independently valid
+L1179: old replay gap 0.1530, paper gap 0.1752, independently valid
+L1180: old replay gap 0.1530, paper gap 0.1752, independently valid
+Appendix C: matched 58 bounds, thresholds and margins, 58 independently verified gaps
+Appendix B: all 33 complete rows identical to v1 and both JSONL logs
+worked cell piece: 12 16  endpoints: 1.7475000 1.7481250
+worked cell upper 0.026787709613418333801712506674855989107426044722 <= .02679 True
+worked cell upper 0.026593792575778614529002650718193693831935151872 <= .02660 True
+worked cell upper 0.028241132366553820614013386158068047732804896114 <= .02825 True
+worked cell upper 0.067255386627460494729156377463562144858649877698 <= .06726 True
+worked cell upper 0.002035212853508977624244417988875398427804954492 <= .002036 True
+worked cell upper 0.000008583402922641192268095446775260581907589723 <= .00000859 True
+worked cell upper 0.015020439658929014222132569487772223726109154688 <= .01503 True
+worked cell upper 0.113508070866556151764279438643341730299790740878 <= .1136 True
+worked cell upper 0.000559392668677407255689837437509034109823231762 <= .000560 True

@@ -1,0 +1,89 @@
+(A) SU(2) 2D ESATTO.  e2(A;beta) = 2 log S_A - log S_2A;  raggio tau = A/beta, A = n^2, raffinamento n -> 2n (beta -> 4 beta).
+    kappa_2D = 1/2: tau_eff = A/(beta - 1/2).  eps = e2(4A;4beta) - e2(A;beta);  eps_1loop = e_inf(tau_eff(4A,4beta)) - e_inf(tau_eff(A,beta));
+    rho = e2 - e_inf(tau_eff)  (resto dopo lo spostamento a un loop);  [e-, e+] = forchetta rigorosa [D] valutata in binary64 [N].
+  tau = 0.25:  e_inf = 1.15196447
+      n     beta        e2          eps        eps_1loop   eps/eps_1l    rho*beta^2     e-          e+        R=e+(4A,4b)-e-(A,b)   R*beta
+      2     16.00  1.13766250  +1.015e-02  +1.322e-02     0.7679     +0.83330   1.091385  1.185637     +6.938e-02          1.1101   ok
+      3     36.00  1.14483564  +5.242e-03  +5.810e-03     0.9024     +0.78181   1.121044  1.167415     +3.487e-02          1.2552   ok
+      4     64.00  1.14781532  +3.080e-03  +3.255e-03     0.9462     +0.76339   1.133739  1.160763     +2.045e-02          1.3090   ok
+      6    144.00  1.15007809  +1.409e-03  +1.443e-03     0.9765     +0.75023   1.143594  1.155911     +9.363e-03          1.3482   ok
+      8    256.00  1.15089526  +8.000e-04  +8.106e-04     0.9868     +0.74563   1.147202  1.154192     +5.321e-03          1.3621   ok
+     12    576.00  1.15148672  +3.579e-04  +3.600e-04     0.9942     +0.74235   1.149831  1.152957     +2.382e-03          1.3721   ok
+     16   1024.00  1.15169524  +2.018e-04  +2.025e-04     0.9967     +0.74121   1.150761  1.152523     +1.343e-03          1.3756   ok
+     32   4096.00  1.15189705  +5.056e-05  +5.061e-05     0.9992     +0.74010   1.151663  1.152104     +3.367e-04          1.3790   ok
+     64  16384.00  1.15194761  +1.265e-05  +1.265e-05     0.9998     +0.73992   1.151889  1.151999     +8.422e-05          1.3799   ok
+  tau = 0.5:  e_inf = 0.76516735
+      n     beta        e2          eps        eps_1loop   eps/eps_1l    rho*beta^2     e-          e+        R=e+(4A,4b)-e-(A,b)   R*beta
+      2      8.00  0.73556161  +2.111e-02  +2.737e-02     0.7713     +0.42218   0.669727  0.811423     +1.085e-01          0.8676   ok
+      3     18.00  0.75048913  +1.083e-02  +1.189e-02     0.9107     +0.36499   0.711728  0.787520     +5.938e-02          1.0688   ok
+      4     32.00  0.75667032  +6.321e-03  +6.640e-03     0.9520     +0.34675   0.732684  0.778183     +3.586e-02          1.1474   ok
+      6     72.00  0.76132197  +2.874e-03  +2.935e-03     0.9794     +0.33437   0.749926  0.771106     +1.675e-02          1.2061   ok
+      8    128.00  0.76299153  +1.629e-03  +1.648e-03     0.9885     +0.33016   0.756432  0.768540     +9.587e-03          1.2271   ok
+     12    288.00  0.76419637  +7.277e-04  +7.314e-04     0.9949     +0.32720   0.761233  0.766677     +4.313e-03          1.2423   ok
+     16    512.00  0.76462041  +4.100e-04  +4.112e-04     0.9972     +0.32617   0.762944  0.766018     +2.437e-03          1.2476   ok
+     32   2048.00  0.76503043  +1.027e-04  +1.028e-04     0.9993     +0.32519   0.764609  0.765381     +6.117e-04          1.2528   ok
+     64   8192.00  0.76513311  +2.568e-05  +2.568e-05     0.9998     +0.32493   0.765028  0.765221     +1.531e-04          1.2541   ok
+  tau = 1.0:  e_inf = 0.38454696
+      n     beta        e2          eps        eps_1loop   eps/eps_1l    rho*beta^2     e-          e+        R=e+(4A,4b)-e-(A,b)   R*beta
+      2      4.00  0.33262957  +3.607e-02  +5.122e-02     0.7042     +0.25109   0.284668  0.422557     +1.106e-01          0.4425   ok
+      3      9.00  0.35712949  +2.027e-02  +2.213e-02     0.9160     +0.15854   0.315352  0.402534     +7.426e-02          0.6683   ok
+      4     16.00  0.36870132  +1.181e-02  +1.232e-02     0.9584     +0.13916   0.339301  0.395295     +4.816e-02          0.7706   ok
+      6     36.00  0.37740403  +5.345e-03  +5.438e-03     0.9829     +0.12780   0.362198  0.389611     +2.367e-02          0.8521   ok
+      8     64.00  0.38051229  +3.022e-03  +3.051e-03     0.9907     +0.12421   0.371508  0.387463     +1.379e-02          0.8823   ok
+     12    144.00  0.38274883  +1.348e-03  +1.353e-03     0.9959     +0.12175   0.378600  0.385866     +6.281e-03          0.9044   ok
+     16    256.00  0.38353457  +7.591e-04  +7.608e-04     0.9977     +0.12091   0.381171  0.385294     +3.564e-03          0.9123   ok
+     32   1024.00  0.38429364  +1.900e-04  +1.901e-04     0.9994     +0.12011   0.383696  0.384735     +8.983e-04          0.9199   ok
+     64   4096.00  0.38448362  +4.751e-05  +4.751e-05     0.9999     +0.11991   0.384334  0.384594     +2.251e-04          0.9218   ok
+  tau = 2.0:  e_inf = 0.09533849
+      n     beta        e2          eps        eps_1loop   eps/eps_1l    rho*beta^2     e-          e+        R=e+(4A,4b)-e-(A,b)   R*beta
+      2      2.00  0.06855895  +1.087e-02  +4.261e-02     0.2551     +0.13019   0.061101  0.121967     +3.727e-02          0.0745   ok
+      3      4.50  0.07007564  +1.785e-02  +2.143e-02     0.8327     +0.07524   0.056317  0.102280     +4.018e-02          0.1808   ok
+      4      8.00  0.07942870  +1.168e-02  +1.245e-02     0.9385     +0.05145   0.064713  0.098373     +3.125e-02          0.2500   ok
+      6     18.00  0.08792225  +5.521e-03  +5.643e-03     0.9783     +0.04197   0.077887  0.096492     +1.773e-02          0.3191   ok
+      8     32.00  0.09111081  +3.158e-03  +3.195e-03     0.9887     +0.03940   0.084607  0.095966     +1.089e-02          0.3484   ok
+     12     72.00  0.09344303  +1.419e-03  +1.426e-03     0.9952     +0.03773   0.090252  0.095614     +5.155e-03          0.3712   ok
+     16    128.00  0.09426918  +8.013e-04  +8.034e-04     0.9973     +0.03718   0.092412  0.095493     +2.965e-03          0.3796   ok
+     32    512.00  0.09507043  +2.010e-04  +2.011e-04     0.9993     +0.03665   0.094591  0.095377     +7.575e-04          0.3878   ok
+     64   2048.00  0.09527143  +5.029e-05  +5.030e-05     0.9998     +0.03652   0.095151  0.095348     +1.904e-04          0.3899   ok
+    violazioni della forchetta / della regola eps <= R: 0;   max |rho| beta^2 per beta >= 8: tau=0.25: 0.8333, tau=0.5: 0.4222, tau=1.0: 0.1585, tau=2.0: 0.0514
+    Regola migliorata (raggio spostato): e2(4A; 4beta - 3/2) contro e2(A; beta)  [stesso tau_eff con kappa = 1/2]
+      tau_eff = 0.5: n=3: -1.04e-03 (x beta^2 = -0.355)  n=4: -3.14e-04 (x beta^2 = -0.332)  n=6: -6.02e-05 (x beta^2 = -0.317)  n=8: -1.89e-05 (x beta^2 = -0.311)  n=16: -1.17e-06 (x beta^2 = -0.306)  n=32: -7.27e-08 (x beta^2 = -0.305)
+      tau_eff = 1.0: n=3: -1.77e-03 (x beta^2 = -0.160)  n=4: -5.03e-04 (x beta^2 = -0.137)  n=6: -9.21e-05 (x beta^2 = -0.123)  n=8: -2.84e-05 (x beta^2 = -0.118)  n=16: -1.73e-06 (x beta^2 = -0.114)  n=32: -1.07e-07 (x beta^2 = -0.113)
+      tau_eff = 2.0: n=3: -3.30e-03 (x beta^2 = -0.083)  n=4: -7.52e-04 (x beta^2 = -0.054)  n=6: -1.22e-04 (x beta^2 = -0.042)  n=8: -3.62e-05 (x beta^2 = -0.038)  n=16: -2.13e-06 (x beta^2 = -0.035)  n=32: -1.31e-07 (x beta^2 = -0.034)
+
+(B) GAUSSIANO MASSIVO 3D, massa fisica fissa: a m = M/n  [N].  eps_j = e(2n) - e(n)
+   M = 2.0: e_cont = 5.506947e-01, e(128) = 5.508038e-01;  2->4: -3.10e-01 (x n^2/4 = -1.242)  4->8: -1.25e-01 (x n^2/4 = -1.998)  8->16: -2.31e-02 (x n^2/4 = -1.477)  16->32: -5.35e-03 (x n^2/4 = -1.370)  32->64: -1.32e-03 (x n^2/4 = -1.348)  64->128: -3.28e-04 (x n^2/4 = -1.343);  passi con eps > 0: 0
+   M = 4.0: e_cont = 1.172120e-01, e(128) = 1.172721e-01;  2->4: -1.71e-01 (x n^2/4 = -0.682)  4->8: -7.24e-02 (x n^2/4 = -1.159)  8->16: -1.30e-02 (x n^2/4 = -0.829)  16->32: -2.96e-03 (x n^2/4 = -0.757)  32->64: -7.25e-04 (x n^2/4 = -0.743)  64->128: -1.80e-04 (x n^2/4 = -0.739);  passi con eps > 0: 0
+   M = 8.0: e_cont = 3.844265e-03, e(128) = 3.852608e-03;  2->4: -4.66e-02 (x n^2/4 = -0.186)  4->8: -1.50e-02 (x n^2/4 = -0.240)  8->16: -2.09e-03 (x n^2/4 = -0.134)  16->32: -4.26e-04 (x n^2/4 = -0.109)  32->64: -1.02e-04 (x n^2/4 = -0.104)  64->128: -2.51e-05 (x n^2/4 = -0.103);  passi con eps > 0: 0
+
+(C) FOTONE DEL VILLAIN U(1) 3D (modi non nulli, senza massa): dipende solo da n  [N];  flusso/olonomie: solo da n/beta [D] -> perdita 0
+   e_SB(128) = 0.472155 (>> 0.05: il seme non c'e' mai, come deve essere per una teoria senza gap a t fisso);  2->4: -4.13e-01  4->8: -1.55e-01  8->16: -2.89e-02  16->32: -6.73e-03  32->64: -1.66e-03  64->128: -4.13e-04;  passi con eps > 0: 0
+
+(D) NO-GO [D + N]: gaussiano con massa fisica dipendente dal cutoff, M_j = M0 * [1 - d * bump(j)], bump = 1 su J1 < j < J0.
+    Precisione Delta + (M_j/n_j)^2 su n_j = 4*2^j: locale, a primi vicini, ferromagnetico (positivo per riflessione), e >= 0, raddoppio a beta fisso valido.
+      j = 0  n =    4  M_j =  8.00   e = 2.150407e-02   < 0.05   semi (certificabili)
+      j = 1  n =    8  M_j =  8.00   e = 6.499809e-03   < 0.05   semi (certificabili)
+      j = 2  n =   16  M_j =  8.00   e = 4.405201e-03   < 0.05   semi (certificabili)
+      j = 3  n =   32  M_j =  2.00   e = 5.524480e-01   > 0.05   BANDA DI MEZZO
+      j = 4  n =   64  M_j =  2.00   e = 5.511316e-01   > 0.05   BANDA DI MEZZO
+      j = 5  n =  128  M_j =  8.00   e = 3.852608e-03   < 0.05   coda UV (controllo RG)
+    semi tutti < 0.05: True;  coda < 0.05: True;  banda di mezzo sopra soglia: True
+    => nessun insieme di strumenti soddisfatto da questo modello (RP, scacchiera, norme di traccia, convessita' con il fattore beta^r di continuum-hplus par. 3)
+       puo' dedurre il seme nella banda da semi finiti + controllo asintotico. La regola e' dinamica (usa che l'azione e' la stessa a ogni beta).
+
+(E) BILANCIO DELLA BANDA DI MEZZO (aritmetica).  Soglia SA: lato del cubo > 10^(1.42e11) siti (YM3_II.tex, Teor. C-361-5(7), r. 26250).
+    raddoppi da n ~ 8 alla soglia: J ~ 4.717e+11
+    perdita costante per passo ammessa con margine 0.01: eps < 2.12e-14
+    perdite ~ c/j (controesempio di continuum-hplus): somma = c * (ln J + 0.577) = 27.5 c  -> c < 3.64e-04
+    perdite geometriche eps_j = eps_0 2^-j (strada B, C g^2): somma <= 2 eps_0, indipendente da J;  eps_j = eps_0 4^-j (raggio spostato): 4/3 eps_0
+    margini dei semi n = 6 (seed-v2-analysis/out_final.txt, U(L+3sigma+q), [N] non certificato) e deriva attesa e_cont (sign-of-L/out_gas_model.txt, [S]):
+      t = 1.6202:  margine c - U = 0.0095;  deriva attesa <= e_cont = 1.68e-03;  scorta = margine/deriva =        6x
+      t = 1.7868:  margine c - U = 0.0360;  deriva attesa <= e_cont = 3.58e-04;  scorta = margine/deriva =      100x
+      t = 1.9482:  margine c - U = 0.0428;  deriva attesa <= e_cont = 9.54e-05;  scorta = margine/deriva =      448x
+      t = 2.1047:  margine c - U = 0.0462;  deriva attesa <= e_cont = 3.21e-05;  scorta = margine/deriva =     1438x
+    lettura come tolleranza sulla scala [S]: e_cont ~ t^-Lambda localmente; la regola equivale a beta_eff/beta <= scorta^(1/Lambda) su tutta la banda
+      t = 1.6202:  Lambda ~  14.9;  fattore di scala tollerato = 1.124;  spostamento a un loop al nodo n = 6: 1/(1 - kappa_1/beta) = 1.206;  al nodo n = 12: 1.094
+      t = 1.7868:  Lambda ~  15.8;  fattore di scala tollerato = 1.339;  spostamento a un loop al nodo n = 6: 1/(1 - kappa_1/beta) = 1.232;  al nodo n = 12: 1.104
+      t = 1.9482:  Lambda ~  15.3;  fattore di scala tollerato = 1.491;  spostamento a un loop al nodo n = 6: 1/(1 - kappa_1/beta) = 1.259;  al nodo n = 12: 1.115
+      t = 2.1047:  Lambda ~  14.1;  fattore di scala tollerato = 1.675;  spostamento a un loop al nodo n = 6: 1/(1 - kappa_1/beta) = 1.286;  al nodo n = 12: 1.125
+    soglie della trappola (Lean step_005): e(n;beta) <= 0.05 => e(2n;beta) <= 0.0271906;  perdita ammessa nel passo beta -> 2 beta a reticolo fisso: 0.05 - 0.0271906 = 0.0228094 per passo, NON sommata

@@ -1,0 +1,20 @@
+[D] rational checks
+node, interpolated 9257808834711/400000000000000 13757808834711/320000000000000
+[D] spike: F=log cosh(k*(b-mid)), fourth derivative of -F at midpoint
+k, fourth derivative 1 2
+k, fourth derivative 4 512
+k, fourth derivative 16 131072
+[N] SU2 2D: n beta coarse fine(4b) fine(4b-4) abs discrepancy max
+4 4 0.00123554166595 0.00204831115581 0.000239232927116 6.94e-18
+8 16 0.00204831115581 0.00236213755581 0.00157372568546 8.59e-17
+16 64 0.00236213755581 0.00244695896877 0.00222406662006 8.63e-17
+32 256 0.00244695896877 0.00246856132591 0.00241116503911 2.65e-16
+[N] cubic interpolation SU2 2D, b=sqrt(beta), n=2*(k+2), h=1
+4 midpoint, abs error, k^4 error 1.786383118e-05 7.609e-05 0.01948
+8 midpoint, abs error, k^4 error 0.0002335125027 1.371e-05 0.05615
+16 midpoint, abs error, k^4 error 0.0007817262959 8.648e-07 0.05668
+32 midpoint, abs error, k^4 error 0.001401209431 2.957e-08 0.03101
+[D] single square: r_half=3/10, g=5, e upper < 0.06
+[D] three-level excited spectrum: exp(e) = 7396/7141
+[N] independent interpolation, max absolute discrepancy in midpoint residual
+4.951e-16

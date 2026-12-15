@@ -1,0 +1,22 @@
+Rational upper bounds (proved given the ordinary doubling map)
+x=0.03100 H(x)<=0.01536899803534
+x=0.05000 H(x)<=0.04385284159972
+x=0.05540 H(x)<=0.05537318769892
+delta_SA <= 0.1401 Delta for Delta <= 0.05
+Delta <= 0.04528 suffices for delta_SA < 1/160
+The factor 0.1386 follows if the stronger map 16*x^2 is assumed at 0.05.
+
+Numerical sensitivity at all complete points in the target range
+n  ell_m     original   corrected H+Jacobian   simultaneous Gaussian
+4   11.00     0.77530      0.77701                1.15500
+4   10.00     0.47016      0.46949                0.81049
+4    9.00     0.52185      0.52138                0.74187
+6   11.00     0.41553      0.41477                0.64380
+6   10.00     0.58826      0.58796                0.97899
+6    9.00     0.67504      0.67578                0.94573
+8    9.00     0.85854      0.86188                nan
+
+Numerical diagnostics under independent Gaussian errors
+G3/G4: n=30 mean=+0.00105275 se=0.00032941 chi2=55.62752 p0=0.0030121 p_positive=0.00069713 p_residual=0.026809
+G3: n=15 mean=+0.00104400 se=0.00046994 chi2=24.34561 p0=0.059452 p_positive=0.013157 p_residual=0.14986
+G4: n=15 mean=+0.00106120 se=0.00046189 chi2=31.28191 p0=0.0080523 p_positive=0.010794 p_residual=0.025863

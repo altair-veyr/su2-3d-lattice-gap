@@ -1,0 +1,6 @@
+build/*.aux
+build/*.log
+build/*.out
+build/*.blg
+build/*.bbl
+build/*.toc

@@ -1,0 +1,35 @@
+DATI: seed-v2-analysis/data_final   lavori in lista: 592   completo: 592
+
+VERDETTI (soglie 0.05 e 0.0758; 3σ + |trapezi-spline|; numerico, non rivisto)
+ n   l_m    beta |         L     σ_L     quad  U(L+3σ+q) |     e dir     σ_e     quad   e+3σ+q   e-3σ-q | dimez.nodi | verdetto
+  n=4 via L: nodi 22/22 completi (prefisso contiguo), COMPLETA
+  n=4 via diretta: nodi 22/22 completi (prefisso contiguo), COMPLETA
+ 4     8  2.6585 |   0.21711 0.00739  0.00131   0.144578 |   0.01354 0.01469  0.00024  0.05785 -0.03076 |   -0.00109 | e < 0,0758 deciso
+      L: indeciso; dir: e < 0,0758 deciso
+ 4     9  2.4216 |   0.12698 0.00692  0.00033   0.050424 |   0.00907 0.01376  0.00018  0.05054 -0.03239 |   -0.00180 | e < 0,0758 deciso
+      L: e < 0,0758 deciso; dir: e < 0,0758 deciso
+ 4    10  2.2301 |   0.08359 0.00655  0.00011   0.023591 |   0.00198 0.01303  0.00053  0.04160 -0.03765 |   -0.00091 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ; dir: e < 0,05 deciso a 3σ
+ 4    11  2.0719 |   0.06065 0.00627 -0.00024   0.013722 |  -0.00224 0.01242  0.00007  0.03510 -0.03958 |   -0.00220 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ; dir: e < 0,05 deciso a 3σ
+  n=6 via L: nodi 30/30 completi (prefisso contiguo), COMPLETA
+ 6     8  3.7032 |   0.10836 0.00781  0.00180   0.040504 |         -       -        -        -        - |   -0.00075 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ
+ 6     9  3.3579 |   0.05720 0.00747  0.00096   0.014031 |         -       -        -        -        - |   -0.00499 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ
+ 6    10  3.0798 |   0.03641 0.00711  0.00068   0.007225 |         -       -        -        -        - |   -0.00631 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ
+ 6    11  2.8507 |   0.02166 0.00677  0.00098   0.003849 |         -       -        -        -        - |   -0.00477 | e < 0,05 deciso a 3σ
+      L: e < 0,05 deciso a 3σ
+
+RIEPILOGO
+  n=4 l_m=8: e < 0,0758 deciso
+  n=4 l_m=9: e < 0,0758 deciso
+  n=4 l_m=10: e < 0,05 deciso a 3σ
+  n=4 l_m=11: e < 0,05 deciso a 3σ
+  n=6 l_m=8: e < 0,05 deciso a 3σ
+  n=6 l_m=9: e < 0,05 deciso a 3σ
+  n=6 l_m=10: e < 0,05 deciso a 3σ
+  n=6 l_m=11: e < 0,05 deciso a 3σ
+
+ESITO GLOBALE: dati completi

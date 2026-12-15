@@ -1,4 +1,4 @@
-Queue snapshot: ven 11 dic 2026, 10:17:42, UTC
+Queue snapshot: sab 12 dic 2026, 08:41:18, UTC
  n l_m geo    beta  l=4n/b  torus/mode jobs started  sweeps done/planned rem. core-h
  8   7  G1  5.3093   6.027 (8, 8, 8)/m1   17      17                1.000         0.0
  8   7  G2  5.3093   6.027 (8, 16, 8)/m1   17      17                1.000         0.0

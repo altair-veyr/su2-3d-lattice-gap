@@ -1,0 +1,4 @@
+*.partial
+out_beta2/*.jsonl
+out_beta2/logs/
+out_beta2/ckpt/

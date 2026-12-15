@@ -1,0 +1,25 @@
+Reference: osare-astra-6/plan.py model (direct e, geometries (2n,n,2n) and (2n)^3, target 0.015):
+  n=4: sigma_e = 0.0150, cost = 8.4 core-h
+  n=6: sigma_e = 0.0150, cost = 157.6 core-h
+
+L route (geometries (2n,2n,n/2) and (2n)^3, prefactor 6 n^3):
+  target 0.0260: n=4: sigma_L=0.0254 cost=   0.2 core-h | n=6: sigma_L=0.0258 cost=   3.4 core-h
+  target 0.0150: n=4: sigma_L=0.0149 cost=   0.6 core-h | n=6: sigma_L=0.0150 cost=  10.0 core-h
+  target 0.0100: n=4: sigma_L=0.0100 cost=   1.2 core-h | n=6: sigma_L=0.0100 cost=  22.3 core-h
+  target 0.0075: n=4: sigma_L=0.0075 cost=   2.1 core-h | n=6: sigma_L=0.0075 cost=  39.5 core-h
+  target 0.0050: n=4: sigma_L=0.0050 cost=   4.7 core-h | n=6: sigma_L=0.0050 cost=  88.7 core-h
+
+Decision power at l_m = 9 (central L from osare-astra-6/out.txt: n=4 0.090402, n=6 0.073456; |trap-spline| 0.0027, 0.0070):
+  n=4 sigma_L=0.0262: U(L+2s)=0.0467  U(L+3s)=0.0669  U(L+3s+|q|)=0.0692
+  n=4 sigma_L=0.0150: U(L+2s)=0.0325  U(L+3s)=0.0417  U(L+3s+|q|)=0.0434
+  n=4 sigma_L=0.0100: U(L+2s)=0.0271  U(L+3s)=0.0325  U(L+3s+|q|)=0.0341
+  n=4 sigma_L=0.0075: U(L+2s)=0.0246  U(L+3s)=0.0284  U(L+3s+|q|)=0.0298
+  n=6 sigma_L=0.0277: U(L+2s)=0.0375  U(L+3s)=0.0568  U(L+3s+|q|)=0.0624
+  n=6 sigma_L=0.0150: U(L+2s)=0.0236  U(L+3s)=0.0314  U(L+3s+|q|)=0.0355
+  n=6 sigma_L=0.0100: U(L+2s)=0.0191  U(L+3s)=0.0236  U(L+3s+|q|)=0.0271
+  n=6 sigma_L=0.0075: U(L+2s)=0.0170  U(L+3s)=0.0202  U(L+3s+|q|)=0.0234
+  largest L with U(L) < 0.05: 0.1474
+
+At l_m = 8 (n=4 L=0.1797, n=6 L=0.1328): U(L) central = 0.0763 0.04
+
+jobs_v2.txt: 416 jobs, target sigma_L = 0.0075: n=4 0.0075 (2.1 core-h), n=6 0.0075 (39.5 core-h), total 41.6 core-h

@@ -80,6 +80,28 @@ Read `nucleus-state/README.md` first.
 |---|---|---|---|
 | `lean-pilot/` | Lean 4 + Mathlib: seed + doubling ⇒ gap for finite transfer matrices; tight map; seed threshold 0.0554 (no `sorry`) | [Lean] | `review-lean-seed/`, `review-lean-doubling/`, `review-lean-threshold/` |
 
+## 5. Update of 15 December 2026 (working material; many folders not reviewed)
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `seed-certified/`, `seed-certified-t22/` | first certified seeds at fixed physical size (rays t = 30/17 and t = 5/2; criterion by spectral purity) | [cert] | `review-seed-certified/`, `review-seed-certified-t22/` |
+| `tail-t25/` | bridge in β, size-change criterion, one-sided bound; no net gain beyond β ≈ 1.807 | [cert]/[D] | `review-tail-t25/` |
+| `seed-3x3/` | certified code for 3×3 slices; **β = 2 node closed** (e(3) ≤ 0.0551, e(5) ≤ 0.0339); large raw files omitted | [cert] | `review-seed-3x3/` |
+| `cells-to-2/` | code and plan for cells up to β = 2; cell [1.80, 1.81] closed; rest not finished (no `out/`) | [cert], partial | not reviewed |
+| `osare-astra/` … `osare-astra-6/`, `-12/`, `-13/`, `-14/` | exploratory proof attempts (propagation, uniqueness criteria, flux theorem, spectral criterion: gap > 0.391 for sides ≥ 8 on (0, 1.80]) | [D]/[N]/[cert] | `review-osare-astra/`, `-2/`, `-3/`, `-4/`, `-13/`, `-14/` (none for `-5/`, `-6/`, `-12/`) |
+| `continuum-push/`, `monotonicity-M/`, `monotonicity-cert/` | Theorems CP, CP′; monotonicity in the middle band open; no-go for Ising | [D given hypotheses] | `review-monotonicity-M/` (continuum-push: not reviewed) |
+| `continuum-toy/`, `continuum-hplus/` | toy models (SU(2) 2D, U(1) 3D); (H⁺) open for SU(2) 3D | [D]/[C] | `review-continuum-dic14/` |
+| `uv-perturbative/`, `sign-of-L/` | one-loop and Symanzik reading of the seed growth; sign of the trend of L | [D]/[N]/[S] | not reviewed |
+| `induction-rule/`, `middle-gap-map/` | weakest induction rule; size of the gap to Sussman–Alpöge thresholds | [D]/[K] | `review-middle-induction/` |
+| `sa-bridge/`, `sa-bridge-routes/` | bridge to the Sussman–Alpöge YM3 draft as a conditional implication; routes without (Hess) | [D] conditional | `review-sa-bridge/`, `review-sa-bridge-routes/`, `review-sa-bridge-routes-2/` |
+| `coverage-map/` (§5–§7), `seed-v2-analysis/`, `seed-n8/`, `center-twist/` | numerical analyses at fixed physical size; scripts and outputs only, no raw data | [N] | `review-seed-v2/` |
+| `bh-foundation/` | area law from the short self-contained part of the SA argument (Theorem AL) | [D given the seed] | `review-bh-foundation/` |
+| `full-band-corrected/`, `area-law-band/`, `area-law-band-opus/` | Theorem FB recomputed with corrected code; area law on (0, 1.80], two independent derivations | [cert] | `review-area-law-band/` |
+| `paper-2026-v3/` | source of the published version 2 (hexagon:2612.00919v2) | paper | `review-paper-v3/` |
+| `note-continuum-2026/`, `note-flux-2026/` | **drafts**: continuum programme; flux theorem (σ > 0.1278) | draft | `review-note-continuum/`, `review-note-flux/` |
+| `lit-novelty-fb-al/`, `lit-stato-dic14/` | novelty check of FB/AL; state of the literature on 14 Dec | [lit] | — |
+| `lean-pilot/` | new modules (CP, CP′, seed criteria, area law); see `README-2026-12-15.md` | [Lean] | — |
+
 ---
 
 ## Sintesi in italiano
@@ -90,3 +112,4 @@ Le cartelle restano dove sono, perché l'articolo e la nota le citano con il lor
 ai Lemmi U e N, certificati sul reticolo grosso, mappa numerica, strade dimostrative e dove si fermano); **4** la formalizzazione in Lean.
 Per ogni cartella: contenuto, etichetta (dimostrato, certificato, numerico, letteratura, Lean) e cartella del referee. Tutti i referee
 finora sono modelli linguistici.
+**5** (15 dicembre 2026): materiale di lavoro aggiunto: programma verso il continuo, semi a taglia fisica fissa e nodo β = 2, criterio spettrale, bozze di note, Lean; molte cartelle non sono riviste.

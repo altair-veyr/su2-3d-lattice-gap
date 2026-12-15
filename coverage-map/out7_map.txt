@@ -1,0 +1,72 @@
+SECTION 7 map  [numerico, non rivisto]; snapshot sab 12 dic 2026, 08:41:18, UTC
+
+(1) delta at l_m = 8 (official Simpson, 17 nodes)   [l_m(n=12, beta=6.7525) = 8.000]
+ n    beta  l=4n/b |               G1               G2               G3               G4 |              G1d              G2d   min blocks
+ 2  1.5644   5.114 |               --  0.14192±0.00243               --               --               --               --   20
+ 3  2.1215   5.656 |               --  0.02078±0.00052               --               --               --               --   1324
+ 4  2.6585   6.018 |  0.00453±0.00024  0.00749±0.00025 -0.00114±0.00173 -0.00086±0.00161  0.00633±0.00082  0.00756±0.00078   23
+ 6  3.7032   6.481 |  0.00285±0.00028  0.00573±0.00028  0.00190±0.00190 -0.00337±0.00193  0.00354±0.00091  0.00448±0.00092   26
+ 8  4.7283   6.768 |  0.00318±0.00108  0.00678±0.00100  0.00289±0.00204  0.00394±0.00242  0.00744±0.00232  0.00281±0.00195   21
+12  6.7525   7.108 |  0.00205±0.00105  0.00724±0.00107  0.00101±0.00232               --               --               --   199
+
+(2) kappa_eff = x'/x_fine with delta_coarse(x') = delta_fine (C = 1), at the fine point l_m = 8 (G2); coarse curve = measured points with delta > 2σ (log-linear); '--' = delta_fine outside the coarse data range (only a bound)
+    pair |          kappa (l_m scale)    kappa (l = 4n/beta scale) | delta_fine/delta_coarse at l_m = 8
+  4->6   |        1.023 [1.018,1.029]          0.945 [0.942,0.949] | 0.764
+  6->8   |        0.985 [0.975,0.993]          0.945 [0.937,0.952] | 1.185
+  4->8   |        1.008 [0.996,1.022]          0.895 [0.887,0.904] | 0.905
+  8->12  |        0.986 [0.972,0.996]          0.940 [0.930,0.948] | 1.067
+  6->12  |        0.980 [0.969,0.991]          0.896 [0.888,0.904] | 1.265
+  4->12  |        1.003 [0.990,1.017]          0.848 [0.840,0.857] | 0.966
+  3->12  |        1.182 [1.158,1.211]          0.904 [0.890,0.920] | 0.348
+  3->8   |        1.192 [1.169,1.221]          0.955 [0.941,0.973] | 0.326
+
+   slope d ln(delta_G2)/d l_m (n = 8, 7 -> 8) = 1.42; equivalent l_m shift of a relative change r in delta: -ln(1+r)/slope; e.g. delta_12/delta_8 -> shift = -0.046 in l_m
+
+(3) double twist at l_m = 8: delta_11 versus single twists (subadditivity delta_11 <= delta_10 + delta_01, delta_11 >= max)
+ n |   a_d/a (G1d/G1)  expected <= 2 |           b_d vs (b+c)          b_d/b
+ 4 |    1.40 ± 0.20                | 0.00756 vs 0.00635±0.00175     1.01 ± 0.11
+ 6 |    1.24 ± 0.34                | 0.00448 vs 0.00763±0.00192     0.78 ± 0.17
+ 8 |    2.34 ± 1.07                | 0.00281 vs 0.00967±0.00228     0.41 ± 0.29
+   (a_d/a = delta_11/delta_10 on the symmetric torus G1: independent sheets give 2(1 - delta/2); b_d/b: includes the unmeasured c in b + c.)
+
+(4) W at l_m = 8 with the double twist MEASURED (D1, D2 exact; D3 = 4d upper / 3d lower, G4d not measured) vs the subadditive bracket of Sections 2-3
+ n |      W old hi (4a,2(b+c),4d) |      W new hi (meas. mode 3) P(<=thr) |       W new lo (D3=3d) | D1_old/D1_meas
+ 4 |   0.0553 [0.0525,0.0586] |   0.0489 [0.0463,0.0518]     0.12 |   0.0484 [0.0460,0.0511] |   1.18,  1.06
+ 6 |   0.0406 [0.0368,0.0449] |   0.0327 [0.0297,0.0358]     1.00 |   0.0323 [0.0294,0.0353] |   1.23,  1.29
+ 8 |   0.0541 [0.0435,0.0647] |   0.0492 [0.0411,0.0572]     0.34 |   0.0471 [0.0395,0.0546] |   0.92,  1.54
+   central values (untruncated):
+   n=4: D1 = 0.01539 (old 4a = 0.01813), D2 = 0.01391 (old 2(b+c) = 0.01270); W_new(D3 = 4d) = 0.0431, parts 8nl(D1/4) = 0.0308, 4nl(D2/4) = 0.0139, 2nl(d) = -0.0017
+   n=6: D1 = 0.00925 (old 4a = 0.01142), D2 = 0.01211 (old 2(b+c) = 0.01526); W_new(D3 = 4d) = 0.0239, parts 8nl(D1/4) = 0.0185, 4nl(D2/4) = 0.0121, 2nl(d) = -0.0067
+   n=8: D1 = 0.01381 (old 4a = 0.01273), D2 = 0.01248 (old 2(b+c) = 0.01934); W_new(D3 = 4d) = 0.0481, parts 8nl(D1/4) = 0.0277, 4nl(D2/4) = 0.0125, 2nl(d) = 0.0079
+
+(5) W at n = 12, l_m = 8: G1, G2 measured; G1d, G2d, G3, G4 NOT measured -> scenarios  [S]
+   measured: delta_G1 = 0.00205 ± 0.00105, delta_G2 = 0.00724 ± 0.00107  (G1/G2 ratio rho = 3.53)
+   S0: q = n=8 ratios (a_d/a, b_d/b), G3 = G4 = 0 (string model)  W = 0.0281 [0.0195,0.0374]  P(W <= 0.0459) = 0.97
+   S1: q = mean n = 4, 6, 8 ratios, G3 = G4 = 0                   W = 0.0277 [0.0203,0.0355]  P(W <= 0.0459) = 0.99
+   S2: q = n=8 ratios, G3/G2 = 0.43, G4/G2 = 0.58 (n = 8 measured, noisy) W = 0.0397 [0.0306,0.0493]  P(W <= 0.0459) = 0.74
+   NEW: delta_G3(n = 12) = 0.00101 ± 0.00232 (measured, mode 2 on 12x24x12); G3/G2 = 0.14
+   S4: q = n=8 ratios, G3 MEASURED, G4 = 0                        W = 0.0304 [0.0216,0.0398]  P(W <= 0.0459) = 0.95
+   S5: q = mean n = 4, 6, 8, G3 MEASURED, G4 = 0                  W = 0.0299 [0.0224,0.0380]  P(W <= 0.0459) = 0.97
+   S6: q = 2 (full subadditive), G3 MEASURED, G4/G2 = 0.5         W = 0.0479 [0.0389,0.0573]  P(W <= 0.0459) = 0.42
+   S3: pessimistic: q = 2 (full subadditive), G3/G2 = G4/G2 = 0.5 W = 0.0492 [0.0401,0.0588]  P(W <= 0.0459) = 0.36
+
+(6) U edge (W <= 0.0459) with the double-twist ratios of l_m = 8 applied at all l_m (assumes q = delta_11/delta_10 independent of l_m near the edge); bracket of l_m = integer points; MC median [16,84]
+ n |     W_hi subadditive l_m                      l |    W with measured mode 3: l_m                      l
+ 4 |      8.155 [8.109,8.208]    6.110 [6.084,6.143] |            8.056 [8.022,8.096]    6.051 [6.032,6.075]
+ 6 |      7.916 [7.865,7.964]    6.423 [6.389,6.456] |            7.792 [7.753,7.835]    6.337 [6.310,6.368]
+ 8 |      8.235 [8.096,8.415]    6.938 [6.837,7.061] |            8.168 [8.062,8.313]    6.886 [6.811,6.988]
+
+   n = 12: only l_m = 8 measured -> edge estimated by extrapolation with the n = 8 slope d ln W/d l_m (7 -> 8, measured-mode-3 W) [S]
+   slope = 1.46 per unit l_m
+   S0: edge l_m = 8 + ln(W/0.0459)/slope = 7.67 [7.42, 7.86]
+   S1: edge l_m = 8 + ln(W/0.0459)/slope = 7.66 [7.44, 7.83]
+   S2: edge l_m = 8 + ln(W/0.0459)/slope = 7.90 [7.72, 8.05]
+   S4: edge l_m = 8 + ln(W/0.0459)/slope = 7.72 [7.49, 7.90]
+   S5: edge l_m = 8 + ln(W/0.0459)/slope = 7.71 [7.51, 7.87]
+   S6: edge l_m = 8 + ln(W/0.0459)/slope = 8.03 [7.89, 8.15]
+   S3: edge l_m = 8 + ln(W/0.0459)/slope = 8.05 [7.91, 8.17]
+   nominal l = 4n/beta at those l_m (n = 12): l_m = 7.70 -> l = 6.87, l_m = 7.80 -> l = 6.95, l_m = 7.90 -> l = 7.03, l_m = 8.00 -> l = 7.11
+
+   kappa(8->12) and kappa(6->12) from the slope (delta_12 is below the measured n = 8 and n = 6 curves, so a direct inversion is out of range): kappa = 1 + shift/8, shift = ln(delta_coarse/delta_12)/slope_coarse
+   8->12: delta ratio 1.07 ± 0.22; slope 1.42; shift -0.05 ± 0.15 l_m; kappa = 0.994 ± 0.018
+   6->12: delta ratio 1.26 ± 0.20; slope 1.57; shift -0.15 ± 0.10 l_m; kappa = 0.981 ± 0.012

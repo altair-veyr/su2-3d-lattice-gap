@@ -1,0 +1,65 @@
+DATI: seed-v2-analysis/data_partial   lavori in lista: 592   completo: 8  in corso: 5  mancante: 579
+LAVORI NON COMPLETI per (geometria, catena, stato):
+   8x4x8 c61 mancante: 22
+   8x4x8 c62 mancante: 22
+   8x4x8 c63 mancante: 22
+   8x4x8 c64 mancante: 22
+   8x8x2 c71 in corso: 2
+   8x8x2 c71 mancante: 18
+   8x8x2 c72 in corso: 1
+   8x8x2 c72 mancante: 19
+   8x8x2 c73 in corso: 1
+   8x8x2 c73 mancante: 19
+   8x8x2 c74 in corso: 1
+   8x8x2 c74 mancante: 19
+   8x8x8 c61 mancante: 22
+   8x8x8 c62 mancante: 22
+   8x8x8 c63 mancante: 22
+   8x8x8 c64 mancante: 22
+   8x8x8 c71 mancante: 22
+   8x8x8 c72 mancante: 22
+   8x8x8 c73 mancante: 22
+   8x8x8 c74 mancante: 22
+   12x12x3 c71 mancante: 30
+   12x12x3 c72 mancante: 30
+   12x12x3 c73 mancante: 30
+   12x12x3 c74 mancante: 30
+   12x12x12 c71 mancante: 30
+   12x12x12 c72 mancante: 30
+   12x12x12 c73 mancante: 30
+   12x12x12 c74 mancante: 30
+  (primi 10 di 584: osa6v2_4_2_2_71 osa6v2_4_2_2_72 osa6v2_4_2_2_73 osa6v2_4_2_2_74 osa6v2_4_3_2_71 osa6v2_4_3_2_72 osa6v2_4_3_2_73 osa6v2_4_3_2_74 osa6v2_4_4_2_71 osa6v2_4_4_2_72 ...; --list-missing per tutti)
+
+VERDETTI (soglie 0.05 e 0.0758; 3σ + |trapezi-spline|; numerico, non rivisto)
+ n   l_m    beta |         L     σ_L     quad  U(L+3σ+q) |     e dir     σ_e     quad   e+3σ+q   e-3σ-q | dimez.nodi | verdetto
+  n=4 via L: nodi 0/22 completi (prefisso contiguo), INCOMPLETA: fino a beta=0.0000
+  n=4 via diretta: nodi 0/22 completi (prefisso contiguo), INCOMPLETA: fino a beta=0.0000
+ 4     8  2.6585 |       n/d                             |       n/d                                    |          - | parziale (nessun dato utile)
+      L: parziale; dir: parziale
+ 4     9  2.4216 |       n/d                             |       n/d                                    |          - | parziale (nessun dato utile)
+      L: parziale; dir: parziale
+ 4    10  2.2301 |       n/d                             |       n/d                                    |          - | parziale (nessun dato utile)
+      L: parziale; dir: parziale
+ 4    11  2.0719 |       n/d                             |       n/d                                    |          - | parziale (nessun dato utile)
+      L: parziale; dir: parziale
+  n=6 via L: nodi 0/30 completi (prefisso contiguo), INCOMPLETA: fino a beta=0.0000
+ 6     8  3.7032 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 6     9  3.3579 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 6    10  3.0798 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+ 6    11  2.8507 |       n/d                             |         -       -        -        -        - |          - | parziale (nessun dato utile)
+      L: parziale
+
+RIEPILOGO
+  n=4 l_m=8: parziale (nessun dato utile)
+  n=4 l_m=9: parziale (nessun dato utile)
+  n=4 l_m=10: parziale (nessun dato utile)
+  n=4 l_m=11: parziale (nessun dato utile)
+  n=6 l_m=8: parziale (nessun dato utile)
+  n=6 l_m=9: parziale (nessun dato utile)
+  n=6 l_m=10: parziale (nessun dato utile)
+  n=6 l_m=11: parziale (nessun dato utile)
+
+ESITO GLOBALE: PARZIALE (mancano lavori: nessun verdetto vale come definitivo)

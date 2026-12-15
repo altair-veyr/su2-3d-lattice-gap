@@ -1,0 +1,23 @@
+[N] Gaussian 3D, t=1, L=2
+continuum x(1)=6.2131575901, image sums R=32 vs 48 differ by 3.55e-15
+  j    N      x(fixed m)   N^2(x-limit)     x(osc m)       inc(osc m)
+  0    2      7.81603306      6.41150189      5.37118100              --
+  1    4      6.72219587      8.14461248      9.33605995     +3.96487896
+  2    8      6.30880218      6.12125379      4.97162636     -4.36443359
+  3   16      6.23543395      5.70274715      7.64677550     +2.67514914
+  4   32      6.21864145      5.61546781      5.28624802     -2.36052748
+  5   64      6.21452340      5.59436272      7.18283759     +1.89658956
+  6  128      6.21349872      5.58911700      5.49737971     -1.68545787
+largest difference, cycle determinant vs direct 3D spectrum: 2.33e-10
+
+[N] Periodic SU(2) D_2, paired at exact N/beta, quadrature indicators are not bounds
+t=1    2->4, scan/scan            +0.030206 +/- 0.068206 stat, sum quad indicators 0.011289
+t=1.5  3->6, scan/MC2             +0.106224 +/- 0.077882 stat, sum quad indicators 0.012289
+t=2    4->8, scan/MC3             -0.123501 +/- 0.064814 stat, sum quad indicators 0.010584
+t=1    2->4, gauge/scan           +0.055298 +/- 0.066717 stat, sum quad indicators 0.010447
+t=1.5  3->6, scan/flux rep2 -0.104581 +/- 0.077380 stat, coarse-only quad indicator 0.001292
+t=2    4->8, scan/flux rep2 -0.000357 +/- 0.104139 stat, coarse-only quad indicator 0.003010
+
+[N] G2 twist observable (different from D_2), at bare t=1.6
+linear     G2(4)=0.003767, G2(8)=0.017401, increment=+0.013634 +/- 0.000761 (input stat+quad in quadrature, independence assumed)
+log-linear G2(4)=0.002911, G2(8)=0.013755, increment=+0.010843 +/- 0.001091 (input stat+quad in quadrature, independence assumed)

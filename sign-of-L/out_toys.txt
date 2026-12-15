@@ -1,0 +1,56 @@
+(a) GAUSSIANO MASSIVO 3D [D+N]: a m = 6.333 t / n (stessa massa fisica del 0++: N_t a m = 3.166 t)
+   controllo: log-det diretto 1.498237117903  =  somma termica 1.498237117903
+   t = 1.6202:  continuo L = 0.09252
+      n      a m      L_gauss    N_eff = sum_k exp(-N_t (w_k - w_0))    e_gauss
+      4   2.5652    0.446888      31.87 di     64 modi        6.947e-03
+      6   1.7101    0.307322      32.10 di    144 modi        2.301e-03   (cala)
+      8   1.2826    0.211117      26.43 di    256 modi        1.253e-03   (cala)
+     12   0.8551    0.135379      19.78 di    576 modi        7.706e-04   (cala)
+     16   0.6413    0.114056      17.70 di   1024 modi        6.425e-04   (cala)
+     24   0.4275    0.101426      16.48 di   2304 modi        5.611e-04   (cala)
+     32   0.3206    0.097399      16.09 di   4096 modi        5.345e-04   (cala)
+     64   0.1603    0.093668      15.73 di  16384 modi        5.096e-04   (cala)
+    128   0.0802    0.092757      15.64 di  65536 modi        5.036e-04   (cala)
+   t = 2.1047:  continuo L = 0.02492
+      n      a m      L_gauss    N_eff = sum_k exp(-N_t (w_k - w_0))    e_gauss
+      4   3.3323    0.230409      39.03 di     64 modi        1.752e-03
+      6   2.2215    0.142367      44.49 di    144 modi        3.986e-04   (cala)
+      8   1.6661    0.088219      38.01 di    256 modi        1.554e-04   (cala)
+     12   1.1108    0.046716      27.06 di    576 modi        6.676e-05   (cala)
+     16   0.8331    0.035498      23.26 di   1024 modi        4.780e-05   (cala)
+     24   0.5554    0.029189      21.06 di   2304 modi        3.696e-05   (cala)
+     32   0.4165    0.027243      20.37 di   4096 modi        3.363e-05   (cala)
+     64   0.2083    0.025470      19.73 di  16384 modi        3.063e-05   (cala)
+    128   0.1041    0.025041      19.57 di  65536 modi        2.991e-05   (cala)
+
+(b) SENZA MASSA (fotone del Villain U(1) 3D, modo zero escluso) [D+N]: dipende solo da n
+      n    L_SB(n)     e_SB(n)
+      2    3.020075    1.078201
+      4    3.275158    0.665076
+      6    2.749698    0.544602
+      8    2.414782    0.509889
+     10    2.250534    0.495548
+     12    2.169002    0.488125
+     16    2.098007    0.480958
+     24    2.053394    0.475955
+     32    2.038687    0.474226
+     64    2.024866    0.472568
+    128    2.021462    0.472155
+   continuo: 2.020332;  L_SB strettamente decrescente sui valori calcolati: False
+   settori di flusso del Villain (monopoli esclusi): Theta(t) = log th(pi^2/4t) + 2 log th(4 pi^2/t) - 3/4 log th(pi^2/t), indipendente da n a t fisso [D]
+      t = 0.5:  Theta = 0.014281
+      t = 1.0:  Theta = 0.156681
+      t = 1.62:  Theta = 0.361676
+      t = 2.1:  Theta = 0.478678
+
+(c) SU(2) 2D ESATTO [D+N]: Z(A) = sum_j (I_{2j+1}(beta)/I_1(beta))^A,  L2 = log Z(n^2) - 1/4 log Z(4 n^2),  beta = n^2/tau
+   tau = 1.0: continuo 0.216108;  n: L2 = 2: 0.183375  3: 0.198825  4: 0.206108  6: 0.211595  8: 0.213558  16: 0.215468  32: 0.215948
+   tau = 2.0: continuo 0.048906;  n: L2 = 2: 0.034898  3: 0.035690  4: 0.040561  6: 0.045006  8: 0.046681  16: 0.048342  32: 0.048764
+
+(d) SOLA CONVESSITA' [D]: se 0 <= delta(N^3; b) <= D per b in [beta-h, beta+h], F_N e P convesse, allora
+    beta N^3 (e_N - e_inf)(beta) <= beta N^3 [e_inf(beta-h) - e_inf(beta)] + beta D/(3h);  con e_inf' ~ -c2/beta^2 e h ottimo: K_conv = 2 sqrt(c2 N^3 D/3)
+    N =  12, D = 1/560, c2 = 1:  K_conv =    2.03;  3 K_conv/N =  0.507  (margine disponibile 1/160 - 1/560 = 0.00446)
+    N =  16, D = 1/560, c2 = 1:  K_conv =    3.12;  3 K_conv/N =  0.586  (margine disponibile 1/160 - 1/560 = 0.00446)
+    N =  20, D = 1/560, c2 = 1:  K_conv =    4.36;  3 K_conv/N =  0.655  (margine disponibile 1/160 - 1/560 = 0.00446)
+    N =  32, D = 1/560, c2 = 1:  K_conv =    8.83;  3 K_conv/N =  0.828  (margine disponibile 1/160 - 1/560 = 0.00446)
+    N =  64, D = 1/560, c2 = 1:  K_conv =   24.98;  3 K_conv/N =  1.171  (margine disponibile 1/160 - 1/560 = 0.00446)

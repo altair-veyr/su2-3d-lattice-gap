@@ -1,0 +1,50 @@
+== K. 2D SU(2) Wilson torus ==
+ tau = 1.0:  delta_inf = 0.216727   xi = L^2 delta_inf(tau) - delta_inf(L^2 tau) = 1.950542   (L = 3)
+   j = 0  N =     2  beta =        4.00  delta = 0.183683  x_j = D_L = 1.653151   (x_j - xi) * beta = -1.1896
+   j = 1  N =     6  beta =       36.00  delta = 0.212165  x_j = D_L = 1.909481   (x_j - xi) * beta = -1.4782  x_j - x_(j-1) = +2.563e-01
+   j = 2  N =    18  beta =      324.00  delta = 0.216215  x_j = D_L = 1.945938   (x_j - xi) * beta = -1.4918  x_j - x_(j-1) = +3.646e-02
+   j = 3  N =    54  beta =     2916.00  delta = 0.216670  x_j = D_L = 1.950030   (x_j - xi) * beta = -1.4932  x_j - x_(j-1) = +4.092e-03
+   j = 4  N =   162  beta =    26244.00  delta = 0.216721  x_j = D_L = 1.950485   (x_j - xi) * beta = -1.4934  x_j - x_(j-1) = +4.552e-04
+   j = 5  N =   486  beta =   236196.00  delta = 0.216726  x_j = D_L = 1.950536   (x_j - xi) * beta = -1.4934  x_j - x_(j-1) = +5.058e-05
+ tau = 2.0:  delta_inf = 0.048907   xi = L^2 delta_inf(tau) - delta_inf(L^2 tau) = 0.440164   (L = 3)
+   j = 0  N =     2  beta =        2.00  delta = 0.034898  x_j = D_L = 0.314086   (x_j - xi) * beta = -0.2522
+   j = 1  N =     6  beta =       18.00  delta = 0.045007  x_j = D_L = 0.405065   (x_j - xi) * beta = -0.6318  x_j - x_(j-1) = +9.098e-02
+   j = 2  N =    18  beta =      162.00  delta = 0.048462  x_j = D_L = 0.436155   (x_j - xi) * beta = -0.6495  x_j - x_(j-1) = +3.109e-02
+   j = 3  N =    54  beta =     1458.00  delta = 0.048858  x_j = D_L = 0.439718   (x_j - xi) * beta = -0.6513  x_j - x_(j-1) = +3.563e-03
+   j = 4  N =   162  beta =    13122.00  delta = 0.048902  x_j = D_L = 0.440115   (x_j - xi) * beta = -0.6515  x_j - x_(j-1) = +3.971e-04
+   j = 5  N =   486  beta =   118098.00  delta = 0.048907  x_j = D_L = 0.440159   (x_j - xi) * beta = -0.6516  x_j - x_(j-1) = +4.414e-05
+ tau = 3.0:  delta_inf = 0.011054   xi = L^2 delta_inf(tau) - delta_inf(L^2 tau) = 0.099484   (L = 3)
+   j = 0  N =     2  beta =        1.33  delta = 0.009342  x_j = D_L = 0.084082   (x_j - xi) * beta = -0.0205
+   j = 1  N =     6  beta =       12.00  delta = 0.009148  x_j = D_L = 0.082329   (x_j - xi) * beta = -0.2059  x_j - x_(j-1) = -1.753e-03
+   j = 2  N =    18  beta =      108.00  delta = 0.010826  x_j = D_L = 0.097438   (x_j - xi) * beta = -0.2210  x_j - x_(j-1) = +1.511e-02
+   j = 3  N =    54  beta =      972.00  delta = 0.011028  x_j = D_L = 0.099255   (x_j - xi) * beta = -0.2226  x_j - x_(j-1) = +1.817e-03
+   j = 4  N =   162  beta =     8748.00  delta = 0.011051  x_j = D_L = 0.099459   (x_j - xi) * beta = -0.2228  x_j - x_(j-1) = +2.036e-04
+   j = 5  N =   486  beta =    78732.00  delta = 0.011054  x_j = D_L = 0.099482   (x_j - xi) * beta = -0.2228  x_j - x_(j-1) = +2.264e-05
+ tau = 4.0:  delta_inf = 0.002476   xi = L^2 delta_inf(tau) - delta_inf(L^2 tau) = 0.022282   (L = 3)
+   j = 0  N =     2  beta =        1.00  delta = 0.003325  x_j = D_L = 0.029928   (x_j - xi) * beta = +0.0076
+   j = 1  N =     6  beta =        9.00  delta = 0.001766  x_j = D_L = 0.015897   (x_j - xi) * beta = -0.0575  x_j - x_(j-1) = -1.403e-02
+   j = 2  N =    18  beta =       81.00  delta = 0.002386  x_j = D_L = 0.021471   (x_j - xi) * beta = -0.0657  x_j - x_(j-1) = +5.573e-03
+   j = 3  N =    54  beta =      729.00  delta = 0.002466  x_j = D_L = 0.022191   (x_j - xi) * beta = -0.0667  x_j - x_(j-1) = +7.202e-04
+   j = 4  N =   162  beta =     6561.00  delta = 0.002475  x_j = D_L = 0.022272   (x_j - xi) * beta = -0.0668  x_j - x_(j-1) = +8.126e-05
+   j = 5  N =   486  beta =    59049.00  delta = 0.002476  x_j = D_L = 0.022281   (x_j - xi) * beta = -0.0668  x_j - x_(j-1) = +9.044e-06
+ monotonicity in beta at fixed N (N = 6, L = 3): D_L(N; beta)
+   0.00000  0.00000  0.00687  0.08233  0.40507  1.13810  1.90948  3.27572  4.81963   increasing: True
+ shifted label: is there c with x_j(beta_j = A/tau + c) - xi = O(1/beta^2)?  (tau = 2)
+   c = 0.00:  (x_j - xi) * beta = -0.64953  -0.65134  -0.65154  -0.65156
+   c = 0.50:  (x_j - xi) * beta = +0.00108  +0.00012  +0.00001  +0.00000
+   c = 0.75:  (x_j - xi) * beta = +0.32861  +0.32609  +0.32582  +0.32579
+   c = 1.00:  (x_j - xi) * beta = +0.65763  +0.65224  +0.65164  +0.65157
+
+== L. margin with the refereed threshold (RR1): W + Delta0 <= 0.04528 ==
+ Delta_hi = W_hi + Delta0 (Delta0 = 8e-4 [S]);  sig = statistical error of W (linear propagation);  z = (TH - Delta_hi)/sig
+  n  l_m    t      Delta_hi   sig     Delta_hi+2sig  ratio(2sig)/TH   z
+  4  11.00  1.931  0.0211    0.0075   0.0361         0.80         +3.2
+  4  10.00  1.794  0.0071    0.0077   0.0225         0.50         +5.0
+  4   9.00  1.652  0.0152    0.0048   0.0248         0.55         +6.2
+  4   8.00  1.505  0.0522    0.0051   0.0624         1.38         -1.3
+  6  11.00  2.105  0.0030    0.0085   0.0200         0.44         +5.0
+  6  10.00  1.948  0.0107    0.0086   0.0278         0.61         +4.0
+  6   9.00  1.787  0.0204    0.0057   0.0317         0.70         +4.4
+  6   8.00  1.620  0.0389    0.0059   0.0508         1.12         +1.1
+  8   9.00  1.872  0.0182    0.0107   0.0396         0.88         +2.5
+  8   8.00  1.692  0.0536    0.0109   0.0753         1.66         -0.8

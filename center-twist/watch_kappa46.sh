@@ -3,7 +3,7 @@
 # Writes partial results each pass; when every tw_n4l*G2 job (4x8x4, mode 1) has its .done marker, writes the final
 # files and KAPPA46_DONE, then exits.  Read-only on the job queue.  Launch: nohup ./watch_kappa46.sh > watch_kappa46.log 2>&1 &
 cd "$(dirname "$0")" || exit 1
-PY=./.venv/bin/python3
+PY=$HOME/workstation-project/.venv/bin/python3
 OUT=out_prod; R=kappa46
 mkdir -p $R
 NEED=$(grep -c '^tw_n4l[0-9]*G2' jobs_prod.txt)

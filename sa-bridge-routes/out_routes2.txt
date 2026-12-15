@@ -1,0 +1,48 @@
+== G. offset of G3, G4 ==
+ all                          n_pts = 30  mean = +0.00105 +- 0.00033  (+3.2 sigma)  chi2 about the mean =  45.4
+ G3                           n_pts = 15  mean = +0.00104 +- 0.00047  (+2.2 sigma)  chi2 about the mean =  19.4
+ G4                           n_pts = 15  mean = +0.00106 +- 0.00046  (+2.3 sigma)  chi2 about the mean =  26.0
+ n = 4                        n_pts = 12  mean = +0.00149 +- 0.00047  (+3.2 sigma)  chi2 about the mean =  10.6
+ n = 6                        n_pts = 12  mean = +0.00006 +- 0.00054  (+0.1 sigma)  chi2 about the mean =  25.0
+ n = 8                        n_pts =  6  mean = +0.00208 +- 0.00087  (+2.4 sigma)  chi2 about the mean =   4.2
+ l_m in (5.5, 7.5)            n_pts = 10  mean = +0.00093 +- 0.00064  (+1.5 sigma)  chi2 about the mean =  12.8
+ l_m in (7.5, 8.5)            n_pts =  6  mean = +0.00016 +- 0.00077  (+0.2 sigma)  chi2 about the mean =   9.4
+ l_m in (8.5, 11.5)           n_pts = 14  mean = +0.00140 +- 0.00044  (+3.2 sigma)  chi2 about the mean =  21.3
+ l_m >= 9 only                n_pts = 14  mean = +0.00140 +- 0.00044  (+3.2 sigma)  chi2 about the mean =  21.3
+ if G3 = G4 = 0.00105 (mean) at every size: floor of W = 0.00421 = 9 % of the budget 0.04556
+ if G3 = G4 = 0.00171 (mean + 2 sigma) at every size: floor of W = 0.00685 = 15 % of the budget 0.04556
+ if G3 = G4 = 0.00204 (mean + 3 sigma) at every size: floor of W = 0.00817 = 18 % of the budget 0.04556
+
+== H. P3-delta in measured variables ==
+ Delta* (delta_SA-bound = 1/160) = 0.045562
+  with Delta0 <= 0.004:  W <= 0.04156
+  with Delta0 <= 0.0008:  W <= 0.04476
+ simplest sufficient form in twist variables (all D_i <= 4 delta_max): 14 nl(delta_max) <= W-budget:
+  Delta0 <= 0.004: delta_max <= 0.00296
+  Delta0 <= 0.0008: delta_max <= 0.00319
+
+== I. constants of Lemma A / R1.b ==
+ L = 3: 3L^2-3L+1 = 19;  (L-1)^3 = 8;  L^3-(3L^2-3L+1) = 8 (= (L-1)^3)
+   tail after S = 1:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 3.750e-01 * B
+   tail after S = 2:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 1.250e-01 * B
+   tail after S = 3:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 4.167e-02 * B
+   tail after S = 5:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 4.630e-03 * B
+ L = 13: 3L^2-3L+1 = 469;  (L-1)^3 = 1728;  L^3-(3L^2-3L+1) = 1728 (= (L-1)^3)
+   tail after S = 1:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 2.894e-04 * B
+   tail after S = 2:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 2.226e-05 * B
+   tail after S = 3:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 1.712e-06 * B
+   tail after S = 5:  2 * sum_(s>S) 3 L^(1-s) / (L-1)^3 * B = 1.013e-08 * B
+
+== J. sanity check of the area-growth argument (Lemma A) in its 2D form, on the 2D Ising torus [N, double] ==
+ 2D analogue proved by the same steps: delta(qN,qN) <= (2q-1) delta(N,N);  also D_q >= 0 and delta >= 0
+ validation 2x2, K = 0.3: Kaufman - enumeration = -8.88e-16
+ validation 2x3, K = 0.7: Kaufman - enumeration = +1.78e-15
+ validation 3x3, K = 0.44: Kaufman - enumeration = +5.33e-15
+ validation 3x4, K = 0.2: Kaufman - enumeration = +3.55e-15
+ validation 4x4, K = 0.6: Kaufman - enumeration = +6.64e-13
+ K = 0.20: d(2)=0.16691  d(3)=0.05897  d(4)=0.01898  d(6)=0.00184  d(8)=0.00018  d(9)=0.00005  d(12)=0.00000  d(16)=0.00000
+ K = 0.35: d(2)=0.48683  d(3)=0.37756  d(4)=0.28412  d(6)=0.15280  d(8)=0.07816  d(9)=0.05520  d(12)=0.01890  d(16)=0.00439
+ K = 0.44: d(2)=0.66245  d(3)=0.65170  d(4)=0.64507  d(6)=0.63985  d(8)=0.63768  d(9)=0.63690  d(12)=0.63498  d(16)=0.63274
+ K = 0.60: d(2)=0.70088  d(3)=0.69650  d(4)=0.69441  d(6)=0.69334  d(8)=0.69318  d(9)=0.69316  d(12)=0.69315  d(16)=0.69315
+ K = 1.00: d(2)=0.69376  d(3)=0.69319  d(4)=0.69315  d(6)=0.69315  d(8)=0.69315  d(9)=0.69315  d(12)=0.69315  d(16)=0.69315
+ least delta = 1.32e-08 (must be >= 0);  largest delta(qN,qN) / ((2q-1) delta(N,N)) over 5 couplings x 12 pairs = 0.3333  (must be <= 1)

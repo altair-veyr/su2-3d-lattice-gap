@@ -1,0 +1,61 @@
+==============================================================================
+A. rank-two doubling map, own implementation (rounding up to multiples of 2^-64)
+  step(1.01): exp e <= 1.000837900862 (<=1.01: True), exp Delta <= 1.001444701930 (<=1.022: True)
+  e(l) <= 0.05     -> factor q = 4
+  e(l) <= 0.069    -> factor q = 16
+  e(l) <= 0.075    -> factor q = 64
+  e(l) <= 0.0758   -> factor q = 512
+  e(l) <= 0.07583  -> factor q = 4096
+  e(l) <= 0.07584  -> factor q = None
+  e(l) <= 0.0759   -> factor q = None
+  [N] basin threshold of the rank-two iteration: x* = 0.07583328 (the README's 0.07583 is 3.28e-06 below)
+  interpolated bound 9/8*8*1.01*0.022/7 + 3*0.6/128 = 119367/2800000 = 0.04263107142857143 ; log(1.022) < 0.022: True
+==============================================================================
+B. massive lattice Gaussian (RP, positive transfer matrix in every direction): test of the Sec.1 inequalities [N]
+  m2=0.50 l=1 e=1.9274 outside W domain
+  m2=0.50 l=2 e=1.3817 outside W domain
+  m2=0.50 l=3 e=0.7786 outside W domain
+  m2=0.50 l=4 B outside domain
+  m2=1.00 l=1 e=1.5764 outside W domain
+  m2=1.00 l=2 e=1.0162 outside W domain
+  m2=1.00 l=3 B outside domain
+  m2=1.00 l=4 C outside domain
+  m2=2.00 l=1 e=1.2284 outside W domain
+  m2=2.00 l=2 B outside domain
+  m2=2.00 l=3 C outside domain
+  m2=2.00 l=4  e=0.07777  identity err=0.0e+00  e(2l)=6.000e-04 <= 8.103e-02  Delta(2l)=1.809e-03 <= 1.240e-01  ok=True
+  m2=4.00 l=1 e=0.8959 outside W domain
+  m2=4.00 l=2 C outside domain
+  m2=4.00 l=3  e=0.09869  identity err=5.7e-14  e(2l)=8.312e-04 <= 1.570e-01  Delta(2l)=2.500e-03 <= 2.297e-01  ok=True
+  m2=4.00 l=4  e=0.02150  identity err=0.0e+00  e(2l)=2.929e-05 <= 4.186e-03  Delta(2l)=8.790e-05 <= 7.085e-03  ok=True
+  all inequalities hold: True
+==============================================================================
+C. interpolation constants (exact) [D]
+  max positive-weight sum on grid: 9/8 (<= 9/8) True ; max node product: 9/16 (<= 9/16) True
+  3*0.6/128 = 0.6*(9/16)/24: True
+==============================================================================
+D. two-section reduction on random nonnegative PSD kernels [N]
+  400 kernels: violations of e <= 2log(1+r) <= 2D_1/2 <= 2I : 0
+  ratio I/e: min 0.941  median 1.116  max 6.614
+  largest e/I found on 20000 small kernels: 1.2505 at (n, e, I) = (3, 0.1624129870912602, 0.12988139086169886)  (theorem: e/I <= 2)
+  brute-force H(P2,Q2) = 0.793949458085210 ; Tr A^4/(Tr A^2)^2 = 0.793949458085211
+==============================================================================
+E. Gaussian (oscillator) kernel: I_J = e exactly [D], grid check [N]
+  analytic: q = exp(-omega*l); e = log((1+q)/(1-q)); rho = 1/cosh(omega*l/2); I = -1/2 log(1-rho^2) = log((1+q)/(1-q))
+  omega*l=0.5  e=1.4068291137  I=1.4068291137  2log(1+r)=1.865504
+  omega*l=1.0  e=0.7719368329  I=0.7719368329  2log(1+r)=0.917350
+  omega*l=2.0  e=0.2723414689  I=0.2723414689  2log(1+r)=0.290827
+  omega*l=3.0  e=0.0996565325  I=0.0996565325  2log(1+r)=0.102138
+  omega*l=4.0  e=0.0366353747  I=0.0366353747  2log(1+r)=0.036971
+  grid w0=0.8 l=4: e=0.08834681  I=0.08834681  I/e=1.000000  log(1+r)=0.045149  D_1/2=0.047013
+  grid w0=0.8 l=8: e=0.00389751  I=0.00389751  I/e=1.000000  log(1+r)=0.001951  D_1/2=0.001954
+  grid w0=1.5 l=4: e=0.00781254  I=0.00781254  I/e=1.000000  log(1+r)=0.003914  D_1/2=0.003929
+==============================================================================
+F. small items
+  l=beta=4 degree 31: N_p*eps = 0.000610, -N_p*log(1-eps) = 0.000610 (<=0.001), degree 30 gives 0.002467
+  l=beta=6 degree 43: N_p*eps = 0.000810, -N_p*log(1-eps) = 0.000810 (<=0.001), degree 42 gives 0.002997
+  d kappa_4/d eps at 0+ (finite difference, eps=1e-5): -23.9799 (claim -24)
+  Nc'=1 n=4: beta^4 Delta^(4) = 8*3*d_n - 3*d_2n = -42 (claim -42N = -42)
+  Nc'=1 n=6: beta^4 Delta^(4) = 8*3*d_n - 3*d_2n = -42 (claim -42N = -42)
+  Nc'=3 n=4: beta^4 Delta^(4) = 8*3*d_n - 3*d_2n = -126 (claim -42N = -126)
+  Nc'=3 n=6: beta^4 Delta^(4) = 8*3*d_n - 3*d_2n = -126 (claim -42N = -126)

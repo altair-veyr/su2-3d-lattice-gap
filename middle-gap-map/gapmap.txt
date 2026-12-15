@@ -1,0 +1,60 @@
+== 1. Fattore di blocco L (YM3_II r.26250, r.27108; r.7592, r.9603) ==
+48*4096^2*e^24 = 21331858733892671081.7
+minimo L dispari ammesso da BM(7): 21331858733892671083 (SA r.26250: 21331858733892671083)
+96*4096^2*e^24 = 42663717467785342163.4  -> log10 = 19.6300
+  (r.7592/9603 dichiarano 'L > 4*10^19': incoerenza di un fattore 2 con BM(7))
+
+== 2. Soglia di accoppiamento gamma^-2 >= (2L)^1602 (YM3_II r.27108) ==
+  L=13 (non ammesso)     log10 gamma^-2 >= 2266.7
+  L=L_BM7                log10 gamma^-2 >= 31447.3
+  L=96 C_E^2 e^24        log10 gamma^-2 >= 31929.6
+
+== 3. Profondita' di cutoff K*-z (YM3_II r.27108-27110) ==
+4096 e^16 = 36397508693
+criterio (2): log10 L^{K-z} > 142265134619  (SA: 10^{1.4226e11})
+criterio (3): log10 L^{K-z} > 632289487198  (SA: lato l > 10^{6.3228e11})
+beta di Wilson al cutoff K: beta = L^{K-z} * L^z b >= L^{K-z} gamma^-2, quindi
+  criterio (2): log10 beta > 142265166067
+  criterio (3): log10 beta > 632289518645
+
+== 4. Pavimento del margine eta_K, indipendente dalle costanti salvo L (BM(7), r.26250) ==
+  L=13: k_flat=136, lato del cubo piccolo 2L^(1+k) = 10^152.9
+  L=33: k_flat=103, lato del cubo piccolo 2L^(1+k) = 10^158.2
+  L=101: k_flat=83, lato del cubo piccolo 2L^(1+k) = 10^168.7
+  L=1e+04: k_flat=53, lato del cubo piccolo 2L^(1+k) = 10^216.3
+  L=2.133e+19: k_flat=34, lato del cubo piccolo 2L^(1+k) = 10^676.8
+
+== 5. [S] Raggio di piccolo campo eps(x)=A0 x^-1/2 (log x)^p0 (YM3_I r.70702) ==
+   minimo log10 x (= beta efficace) con eps(x) <= eps0, nel ramo decrescente log x > 2 p0
+  A0=1       eps<=1     p0=1:      0.9  p0=2:      3.7  p0=6:     19.9  p0=13:     54.6
+  A0=1       eps<=1/40  p0=1:      5.4  p0=2:      8.3  p0=6:     24.1  p0=13:     58.6
+  A0=1       eps<=L^-7  p0=1:    276.2  p0=2:    281.9  p0=6:    304.8  p0=13:    346.0
+  A0=256L^5  eps<=1     p0=1:    203.4  p0=2:    208.8  p0=6:    230.8  p0=13:    270.8
+  A0=256L^5  eps<=1/40  p0=1:    206.7  p0=2:    212.1  p0=6:    234.1  p0=13:    274.1
+  A0=256L^5  eps<=L^-7  p0=1:    474.8  p0=2:    480.9  p0=6:    505.5  p0=13:    549.4
+
+== 6. Nostri certificati nella scala t, l_m (review-continuum-dic14 par.7; coverage-map r.28) ==
+   t = n/beta (lato base l=n, scatola n x 2n x 2n); t_SA = l0/b = 2n/beta; l_m = 3.972 t (1+0.9/beta)
+  beta=1.80 n=4: t=2.222  t_SA=4.444  l_m=13.24   [fascia FB, n0=4 (Delta(4))]
+  beta=1.81 n=3: t=1.657  t_SA=3.315  l_m=9.86   [seed-3x3 e(3)]
+  beta=1.81 n=5: t=2.762  t_SA=5.525  l_m=16.43   [seed-3x3 e(5)]
+  beta=2.00 n=3: t=1.500  t_SA=3.000  l_m=8.64   [nodo beta=2 (aperto)]
+
+== 7. Il buco in ordini di grandezza (log10 beta) ==
+  certificati: log10 1.81 = 0.258
+  Teorema D applicabile (beta >= gamma^-2)             log10 beta >= 3.145e+04   buco = 3.145e+04 ordini
+  BM criterio (2)                                      log10 beta >= 1.423e+11   buco = 1.423e+11 ordini
+  BM criterio (3)                                      log10 beta >= 6.323e+11   buco = 6.323e+11 ordini
+  solo margine eta, L=13, t_SA=4 (beta ~ lato/t_SA)    log10 beta >= 152.3   buco = 152.1 ordini
+
+== 8. Seme analitico di SA, BN(1): e(l) <= x0 se beta <= x0/(24 l^3) (r.26254 sgg.) ==
+  l=3: beta <= 1.065e-04
+  l=4: beta <= 4.492e-05
+
+== 9. [S] Controfattuale: tasso L^{-rK} al posto di L^{-K/10}, stesso prefattore 48 s L^6 k^{5/2} ==
+  L=3 r=0.1: k=323, lato 2L^(1+k) = 10^154.9
+  L=3 r=0.5: k=47, lato 2L^(1+k) = 10^23.2
+  L=3 r=1.0: k=20, lato 2L^(1+k) = 10^10.3
+  L=13 r=0.1: k=136, lato 2L^(1+k) = 10^152.9
+  L=13 r=0.5: k=20, lato 2L^(1+k) = 10^23.7
+  L=13 r=1.0: k=9, lato 2L^(1+k) = 10^11.4

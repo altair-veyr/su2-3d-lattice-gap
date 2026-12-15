@@ -1,0 +1,18 @@
+A. link-even plaquette subsets of the periodic 2^3 torus
+  plaquettes: 24 (3V = 24)
+  number of link-even subsets by size: {1: 0, 2: 0, 3: 0, 4: 6, 5: 0, 6: 8} (README: 6 planes at size 4, 8 cubes at size 6, none else)
+B. polymer constants and Cauchy tails, own code (exact Fractions)
+  t(1+b)^12 <= b : True 0.04882438136687674 ; (1-s)(b-t-12t^2-210t^3) <= s : True 0.00799343694974957 vs s = 0.008
+  max_{|z|=1/41} |c(z)-1| = 7.436e-05 <= q = 7.622e-05 : True
+  N=2: tail radius on delta'/beta^3 = 3.9567e-02 <= 3/64 = 4.6875e-02 : True
+  N=4: tail radius on delta'/beta^15 = 5.9744e-08 <= 15/2^27 = 1.1176e-07 : True
+     (N=2 with B0 = 1/2000: False)
+     (N=2 with B0 = 1/3000: False)
+     (N=2 with B0 = 1/4000: False)
+  leading coefficients: 16*15/2^30 = 15/2^26 = True ; 4*3/128 = 3/32 : True
+C. Fuss-Catalan c_k = C(12k,k)/(11k+1): [1, 12, 210]
+D. MC consistency (continuum-push/mc/out_M.txt) [N]
+  beta=0.5: MC delta'_2 ~ 24(e12-e2) = 0.0096 +- 0.0026 ; series 4(3/128)b^3 - 6(1/256)b^5 = 0.0110 (outside the certified disk, heuristic)
+            MC delta'_4 ~ 192(e12-e4) = -0.0136 +- 0.0102 ; series ~ 6.8e-12
+  N=2: beta N^3 (e12-eN) at beta=5,6.5,9,14: [0.619 0.541 0.481 0.43 ] ; fit a+b/beta: a = 0.321 +- 0.003 ; a+b/beta+c/beta^2: a = 0.359 +- 0.010 ; [D] limit (1-N^3/1728)/3 = 0.3318
+  N=4: beta N^3 (e12-eN) at beta=5,6.5,9,14: [0.754 0.663 0.577 0.473] ; fit a+b/beta: a = 0.324 +- 0.012 ; a+b/beta+c/beta^2: a = 0.265 +- 0.038 ; [D] limit (1-N^3/1728)/3 = 0.3210

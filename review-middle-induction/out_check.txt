@@ -1,0 +1,33 @@
+gapmap-rerun.txt: byte-identical to middle-gap-map/gapmap.txt
+rule-toys-rerun.txt: byte-identical to induction-rule/out_rule_toys.txt
+
+Exact rational enclosures (conditional on the draft floors):
+L floor BM(7): [21331858733892671081.701836, 21331858733892671081.701837]
+L floor extended: [42663717467785342163.403672, 42663717467785342163.403673]
+log10 gamma^-2 floor (counterfactual L=13): [2266.787303, 2266.787304]
+first odd integer above BM(7): 21331858733892671083
+log10 gamma^-2 floor (BM(7)): [31447.354028, 31447.354029]
+first odd integer above extended floor alone: 42663717467785342165
+log10 gamma^-2 floor (extended floor alone): [31929.604081, 31929.604082]
+log10 ratio to beta=1.81 (BM(7) D floor): [31447.096350, 31447.096351]
+alt floor: log10 beta: [2049.768588, 2049.768589]
+alt floor: log10 ratio to beta=1.81: [2049.510910, 2049.510911]
+BM(2) floor: log10 L^(K-z): [142265134619.652168, 142265134619.652169]
+BM(2) floor: log10 beta: [142265166067.006197, 142265166067.006198]
+BM(3) floor: log10 L^(K-z): [632289487198.454083, 632289487198.454084]
+BM(3) floor: log10 beta: [632289518645.808111, 632289518645.808112]
+BN(1) sufficient beta ceiling at l=3: [0.0001064814, 0.0001064815]
+BN(1) sufficient beta ceiling at l=4: [0.0000449218, 0.0000449219]
+trap slack: [0.0228094, 0.0228094]
+L=13: first eligible depth from eta floor = 136
+log10 small cube side floor: [152.911269, 152.911270]
+L=33: first eligible depth from eta floor = 103
+log10 small cube side floor: [158.226479, 158.226480]
+L=101: first eligible depth from eta floor = 83
+log10 small cube side floor: [168.664025, 168.664026]
+L=10001: first eligible depth from eta floor = 53
+log10 small cube side floor: [216.303375, 216.303376]
+L=21331858733892671083: first eligible depth from eta floor = 34
+log10 small cube side floor: [676.817034, 676.817035]
+L=42663717467785342165: first eligible depth from eta floor = 34
+log10 small cube side floor: [687.353084, 687.353085]
