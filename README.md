@@ -2,7 +2,7 @@
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14 and 15 December 2026).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15 and 16 December 2026).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
@@ -54,13 +54,26 @@ reviewed results (Theorems FB and AL for 0 < β ≤ 1.80) remain in the clean re
   `seed-n8/` contains plan and scripts only, no data. Raw Monte Carlo data are not included (regenerate with the scripts and job lists).
 - **Notes and drafts:** `bh-foundation/` (area law from a short self-contained part of the Sussman–Alpöge argument, [D given the seed], reviewed), `full-band-corrected/`
   (Theorem FB recomputed with the referee-corrected code; same upper bounds to 12 digits; the `ray44_*.json` files, identical to those of `full-band/out/`, are not repeated),
-  `area-law-band/`, `area-law-band-opus/`, `paper-2026-v3/` (source of the published version 2), `note-continuum-2026/` and `note-flux-2026/` (**drafts**, with
-  `review-note-continuum/`, `review-note-flux/`), `lit-novelty-fb-al/`, `lit-stato-dic14/` (literature checks).
+  `area-law-band/`, `area-law-band-opus/`, `paper-2026-v3/` (source of the published version 2), `note-continuum-2026/` (source of the preprint **hexagon:2612.02333**) and `note-flux-2026/` (source of the preprint **hexagon:2612.02790**), with
+  `review-note-continuum/`, `review-note-flux/`, `lit-novelty-fb-al/`, `lit-stato-dic14/` (literature checks).
 - **Lean** (`lean-pilot/`): new files for Theorems CP and CP′, the seed criteria and the area-law model (no `sorry`, standard axioms only, as checked by the author's
   coordinator at the time). `lean-pilot/README.md` and `LeanPilot.lean` are hashed in `archive-2026/MANIFEST.sha256` and are left unchanged; the current versions are
   `lean-pilot/README-2026-12-15.md` and `lean-pilot/LeanPilot-2026-12-15.lean.txt` (rename them to build the new modules).
 - All referee work is by language models; no human expert has checked this material. Files were privacy-filtered (paths, workstation name, links to
   non-public folders); `sa-3d/src`, outreach material and logs are not included.
+
+## Update, 16 December 2026: two companion preprints
+
+- **hexagon:2612.02333** (https://hexagonmath.org/2612.02333) — *Uniform lattice bounds towards the continuum for three-dimensional Wilson SU(2)
+  gauge theory: a single seed statement at fixed physical size — conditional theorems, reductions, no-go results and numerical evidence.*
+  Source: `note-continuum-2026/` (version 1, with the n = 8 data, not reviewed). The continuum statement is **not** proved.
+- **hexagon:2612.02790** (https://hexagonmath.org/2612.02790; deposited 16 December 2026) — *The flux cost and a strengthened area law for
+  three-dimensional Wilson SU(2) lattice gauge theory at 0 ≤ β ≤ 1.80.* Given the certified seed Δ(4) ≤ 0.0449 of version 2, an area law with
+  string tension σ > 0.127823 uniformly on 0 < β ≤ 1.80 (version 2: σ > 0.0170 at worst). Source: `note-flux-2026/`; proof `osare-astra-3/`,
+  referees `review-osare-astra-3/` and `review-note-flux/`.
+
+Both are complements to hexagon:2612.00919v2, AI-assisted and reviewed by language models only. The `note.tex` and `note.pdf` files in the two
+folders are the deposited versions; the folder READMEs describe the drafting history.
 
 ## Update, 14 December 2026: version 2 published; clean repository
 
