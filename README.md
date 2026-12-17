@@ -1,8 +1,8 @@
 # su2-3d-lattice-gap — Vega / mass_gap_YM public release
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
-**DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.2.0: DOI to be added; release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16 and 17 December 2026; release 1.2.0 prepared 17 December 2026, **DOI of release 1.2: to be added**).
+**DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.2.0: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280); release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16 and 17 December 2026; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
@@ -64,7 +64,7 @@ reviewed results (Theorems FB and AL for 0 < β ≤ 1.80) remain in the clean re
 
 ## Update, 17 December 2026 (release 1.2.0): published version 3, new article (version 1), cells up to β = 2, n = 12, priority check
 
-All items below are labelled; every referee is a language model (no human expert). The stable, reproducible part is in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law (release 1.2.0; **DOI of release 1.2: to be added**).
+All items below are labelled; every referee is a language model (no human expert). The stable, reproducible part is in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law (release 1.2.0: [10.5281/zenodo.25320308](https://doi.org/10.5281/zenodo.25320308)).
 
 - **Published paper, version 3: hexagon:2612.00919v3** (16 December 2026). Source `paper-2026-v4/` (48 pp.); no result, constant, statement or proof changes with respect to version 2, only date, abstract (one sentence), attributions (OpenAI Haldane gap, Grover arXiv:2611.07400, rStation), pointers to the companion notes, five bibliography entries (`paper-2026-v4/CHANGES.md`). Version 2 (`paper-2026-v3/`) and version 1 (`paper-2026/`) stay as history.
 - **New article, version 1** (`paper-new-2026/`, 27 pp., **not yet deposited**; it needs the DOI of release 1.2 in its appendix): spectral criterion with the common estimate, gap on every rectangle with sides ≥ 8 (> 0.391332 on (0, 1.80]), unique limit along all periodic tori, tensions, extension to β ≤ 2. Referees: `review-paper-new/` (GPT Sol: publishable with substantial corrections, 8 substantial + 5 editorial; all applied) and `review-paper-new-2/` (GPT Sol, final: no mathematical error [D given the seed]; 3 substantial + 3 editorial corrections, applied; constants recomputed: 0.385981 from 0.061199, 0.348530 from 0.067, 0.391332).
