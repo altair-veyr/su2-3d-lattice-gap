@@ -1,5 +1,10 @@
 # OSA11 · Celle fino a 2
 
+**Stato al 17 dic 2026: COVERED, rivisto da Claude Opus 5.5 (`../review-cells-to-2/README.md`).** Il verdetto valido è [`out/SUMMARY_final2.txt`](out/SUMMARY_final2.txt) (il primo `SUMMARY_final.txt` dice INCOMPLETE solo perché sulla workstation mancava il file del nodo 2000, poi copiato, hash identico). Su tutto [1,80; 2] e(3) ≤ 0,061199; margine minimo 0,005801 su [1,986; 2]. Uso nell'articolo nuovo: criterio spettrale con s = 3, gap > 0,385981 sulle fette con lati ≥ 6 (Teorema `thm:cells` di `paper-new-2026/`); la via con M ≥ 20 descritta sotto è superata. Il testo che segue è quello del 15 dic.
+
+*Status on 17 Dec 2026: COVERED, reviewed by Claude Opus 5.5 (`../review-cells-to-2/README.md`); valid verdict `out/SUMMARY_final2.txt`; e(3) ≤ 0.061199 on [1.80, 2], minimum margin 0.005801; used in `paper-new-2026/` (gap > 0.385981 for sides ≥ 6). The text below dates from 15 Dec.*
+
+
 **Parziale, non rivisto.** [D] dimostrato, [C] certificato con ipotesi, [N] numerico, [S] scenario. [C] Chiusa **[1.80,1.81]** con e(3) ≤ 0.053459634238 e margine ≥ 0.013540365762. Restano nove celle, nessuna estrapolazione dal punto 2. [Stato](status.txt). I tetti puntuali ricalcolati a 1.80, 1.81 e 2 sono 0.045620049587, 0.050653566119 e **0.055111183994** (a sei decimali 0.055112, margine ≥ 0.011888). Ingressi [OSA10, referee Claude Opus 5.5 §§1–6](../review-seed-3x3/README.md), [uscita a 2](../seed-3x3/out_beta2/ref.json). Il ponte simmetrico [OSA9 §1](../tail-t25/README.md) pagherebbe già due volte il tetto puntuale.
 
 ## Cella [D]

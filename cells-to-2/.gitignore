@@ -1,2 +1,3 @@
 *.partial
-out/
+*.jsonl
+out/logs/

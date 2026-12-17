@@ -6,7 +6,7 @@ Agente: Claude Sonnet 5.5, 14 dicembre 2026. Scritto solo in questa cartella; ne
 **Stato di review: non rivista** (nessun referee, nessun umano). È una **bozza**. Aggiornata il 14 dicembre sera.
 
 ## Consegna
-- `note.tex`, `refs.bib`, `note.pdf` (24 pagine, dopo l'aggiornamento del 15 dicembre; `pdflatex` + `bibtex` + `pdflatex` ×2, senza errori né riferimenti non risolti né overfull).
+- `note.tex`, `refs.bib`, `note.pdf` (25 pagine, dopo l'aggiornamento n = 8; `pdflatex` + `bibtex` + `pdflatex` ×2, senza errori né riferimenti non risolti né overfull).
 - Preambolo e macro di stato ripresi da `paper-2026-v3/paper.tex` (`\proved`, `\pcert`, `\cert`, `\numer`, `\conj`, `\asserted`, `\status`), più `\heur` (stima senza prova), `\unrev` (non rivisto), `\todo{}` e `\todonum{}` (segnaposto visibili in rosso/blu).
 - Ricostruzione: `pdflatex note && bibtex note && pdflatex note && pdflatex note`.
 
@@ -31,10 +31,13 @@ Applicate tutte e 20, con il testo sostitutivo dove dato: (1) unità in 3D β = 
 ## Aggiornamento del 15 dicembre (nota a sé su Hexagon, dopo il via del committente)
 Aggiunti, ciascuno con stato e referee: (1) nodo β = 2 certificato (`seed-3x3/`, `review-seed-3x3/` §6, Claude Opus): e(3; 2) ≤ 0,055111183994 < 0,067 e e(5; 2) ≤ 0,033876918202 < 0,05, primo nodo oltre il muro β ≈ 1,81 sulla semiretta t\* = 5/2, **margini sottili** (V: margine 0,00045; e(3): 0,0119); controllati provenienza, fusione e aritmetica, non le 31558 righe una per una; aggiornate la sezione dei semi certificati («OSA10») e «che cosa manca»; (2) mappa del buco centrale (`middle-gap-map/`, `review-middle-induction/` §1, GPT: corretto con correzioni): certificati fino a β ≈ 2 (isolati), Teorema D di SA da β ≥ 10^31447 (minorante), YM3_alt da 10^2049, «un cutoff decide» da 10^(1,42·10^11); il buco è nella risoluzione e il confronto in t è nominale; lo scenario ottimizzato 10²–10⁸ è presentato come euristico; (3) regola d'induzione (R_G), Lemma 1 (corretto sotto ipotesi), Prop. 3 (no-go, con la portata stretta del referee: insufficienza degli input invarianti per riparametrizzazione; l'interpretazione «legge di fissazione della scala» è condizionale), Prop. 4 (SU(2) 2D, corretta con un completamento); (4) segnaposto `\todonum{n = 8}` nella sezione del piano v2, con la previsione pre-registrata di `sign-of-L/` (sha256 ac6ae5fb…), il suo criterio di falsificazione e il meccanismo «gas di glueball + flusso» dichiarato non rivisto. Data della bozza: 15 dicembre; 24 pagine.
 
-**Segnaposto residuo (uno solo):** `\todonum{n = 8}` (valori di L(8), tetti, esito del criterio di falsificazione).
+**Segnaposto residui:** nessuno (n = 8 riempito).
+
+## Aggiornamento n = 8 (15 dic)
+`\todonum{n = 8}` riempito con `seed-n8/out_final.txt` (tutto [N], non rivisto, dichiarato): tabella delle 8 semirette (L(4), L(6), L(8), U(L(8)+3σ+q), banda prevista, verdetto: sotto 0,05 a 3σ su 7 su 8; t = 1,5046 indeciso); previsione pre-registrata di `sign-of-L/` (sha256 ac6ae5fb…): tutti i valori nelle bande, criterio di falsificazione non soddisfatto, segno della tendenza 6→8 dipendente da t (risale a t = 1,62 e 1,65, continua a calare a t ≥ 1,79 più dei valori centrali); significato: evidenza numerica a t ≥ 1,8 fino a n = 8, non una prova, regola e no-go non toccati. Aggiornati abstract, sezione numerica, «che cosa manca», tabella di review; aggiunto il rinvio al criterio spettrale (OSA13/14, rivisti, Lean §13: soglie migliori, es. 0,1301; no-go intatto). Nota di 25 pagine; **nessun `\todo` né `\todonum` residuo**.
 
 ## Segnaposto
-**Nessun `\todo` residuo; un solo `\todonum` (n = 8).** (Il Lean di CP′ non ha un referee di modello registrato: è dichiarato nel testo.)
+**Nessun `\todo` né `\todonum` residuo.** (Il Lean di CP′ non ha un referee di modello registrato: è dichiarato nel testo.)
 
 ## Limiti (onesti)
 - Nessun risultato nuovo: la nota riunisce risultati dei filoni, ciascuno con il suo stato dichiarato. Le costanti ricalcolate qui: 103,2/160 = 0,645; log(1/0,645)/32 = 0,01370; /2 = 0,2192; criterio K ≤ 1,79 (1,22³ > 1,79; 1,158⁴ > 1,79(1+0,22⁴); 2·0,158² < 0,05); U(0,147) = 0,0496 e i due valori U(L+2σ) = 0,0467 e 0,0376 di OSA6.
@@ -53,7 +56,7 @@ Agent: Claude Sonnet 5.5, 14 December 2026. Written only in this folder; no comm
 **Review status: not reviewed** (no referee, no human). This is a **draft**.
 
 ## Deliverables
-- `note.tex`, `refs.bib`, `note.pdf` (24 pages after the 15 December update; `pdflatex` + `bibtex` + `pdflatex` ×2, no errors, no unresolved references, no overfull boxes).
+- `note.tex`, `refs.bib`, `note.pdf` (25 pages after the n = 8 update; `pdflatex` + `bibtex` + `pdflatex` ×2, no errors, no unresolved references, no overfull boxes).
 - Preamble and status macros taken from `paper-2026-v3/paper.tex` (`\proved`, `\pcert`, `\cert`, `\numer`, `\conj`, `\asserted`, `\status`), plus `\heur` (estimate without proof), `\unrev` (not reviewed), `\todo{}` and `\todonum{}` (visible placeholders, red/blue).
 - Rebuild: `pdflatex note && bibtex note && pdflatex note && pdflatex note`.
 
@@ -78,10 +81,13 @@ All 20 applied, with the replacement text where given: (1) 3D units β = 4/(a g�
 ## Update of 15 December (stand-alone note on Hexagon, after the committente's go-ahead)
 Added, each with its status and referee: (1) the certified node β = 2 (`seed-3x3/`, `review-seed-3x3/` §6, Claude Opus): e(3; 2) ≤ 0.055111183994 < 0.067 and e(5; 2) ≤ 0.033876918202 < 0.05, the first node beyond the wall β ≈ 1.81 on the ray t\* = 5/2, **thin margins** (V: margin 0.00045; e(3): 0.0119); provenance, merge and arithmetic checked, not the 31558 rows one by one; the certified-seeds section ("OSA10") and "what is missing" updated; (2) the map of the central gap (`middle-gap-map/`, `review-middle-induction/` §1, GPT: correct with corrections): certificates up to β ≈ 2 (isolated), SA's Theorem D from β ≥ 10^31447 (lower bound), YM3_alt from 10^2049, "one cutoff decides" from 10^(1.42·10^11); the gap is in the resolution and the comparison in t is nominal; the optimised 10²–10⁸ scenario is presented as heuristic; (3) the induction rule (R_G), Lemma 1 (correct under hypotheses), Prop. 3 (no-go, with the referee's narrow scope: insufficiency of inputs invariant under reparametrisation; the "scale-fixing law" interpretation is conditional), Prop. 4 (SU(2) 2D, correct with a completion); (4) the placeholder `\todonum{n = 8}` in the plan-v2 section, with the pre-registered prediction of `sign-of-L/` (sha256 ac6ae5fb…), its falsification criterion and the "glueball gas + flux" mechanism declared not reviewed. Draft date: 15 December; 24 pages.
 
-**Remaining placeholder (only one):** `\todonum{n = 8}` (values of L(8), ceilings, outcome of the falsification criterion).
+**Remaining placeholders:** none (n = 8 filled).
+
+## n = 8 update (15 Dec)
+`\todonum{n = 8}` filled from `seed-n8/out_final.txt` (all [N], not reviewed, declared): table of the 8 rays (L(4), L(6), L(8), U(L(8)+3σ+q), predicted band, verdict: below 0.05 at 3σ on 7 of 8; t = 1.5046 undecided); the pre-registered prediction of `sign-of-L/` (sha256 ac6ae5fb…): all values within the bands, falsification criterion not met, sign of the 6→8 trend depends on t (rises at t = 1.62 and 1.65, keeps falling at t ≥ 1.79 more than the central values); meaning: numerical evidence at t ≥ 1.8 up to n = 8, not a proof, rule and no-go untouched. Abstract, numerical section, "what is missing" and the review table updated; pointer added to the spectral criterion (OSA13/14, refereed, Lean §13: better thresholds, e.g. 0.1301; no-go intact). 25-page note; **no `\todo` or `\todonum` remains**.
 
 ## Placeholders
-**No `\todo` remains; a single `\todonum` (n = 8).** (The Lean formalisation of CP′ has no recorded model referee: stated in the text.)
+**No `\todo` or `\todonum` remains.** (The Lean formalisation of CP′ has no recorded model referee: stated in the text.)
 
 ## Limits (honest)
 - No new result: the note gathers results of the project folders, each with its declared status. Constants recomputed here: 103.2/160 = 0.645; log(1/0.645)/32 = 0.01370; /2 = 0.2192; criterion K ≤ 1.79 (1.22³ > 1.79; 1.158⁴ > 1.79(1+0.22⁴); 2·0.158² < 0.05); U(0.147) = 0.0496 and the two values U(L+2σ) = 0.0467 and 0.0376 of OSA6.

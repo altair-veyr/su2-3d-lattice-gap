@@ -87,7 +87,7 @@ Read `nucleus-state/README.md` first.
 | `seed-certified/`, `seed-certified-t22/` | first certified seeds at fixed physical size (rays t = 30/17 and t = 5/2; criterion by spectral purity) | [cert] | `review-seed-certified/`, `review-seed-certified-t22/` |
 | `tail-t25/` | bridge in β, size-change criterion, one-sided bound; no net gain beyond β ≈ 1.807 | [cert]/[D] | `review-tail-t25/` |
 | `seed-3x3/` | certified code for 3×3 slices; **β = 2 node closed** (e(3) ≤ 0.0551, e(5) ≤ 0.0339); large raw files omitted | [cert] | `review-seed-3x3/` |
-| `cells-to-2/` | code and plan for cells up to β = 2; cell [1.80, 1.81] closed; rest not finished (no `out/`) | [cert], partial | not reviewed |
+| `cells-to-2/` | code and plan for cells up to β = 2; state of 15 Dec: cell [1.80, 1.81] closed, rest not finished (superseded: see section 6, COVERED) | [cert], partial | not reviewed |
 | `osare-astra/` … `osare-astra-6/`, `-12/`, `-13/`, `-14/` | exploratory proof attempts (propagation, uniqueness criteria, flux theorem, spectral criterion: gap > 0.391 for sides ≥ 8 on (0, 1.80]) | [D]/[N]/[cert] | `review-osare-astra/`, `-2/`, `-3/`, `-4/`, `-13/`, `-14/` (none for `-5/`, `-6/`, `-12/`) |
 | `continuum-push/`, `monotonicity-M/`, `monotonicity-cert/` | Theorems CP, CP′; monotonicity in the middle band open; no-go for Ising | [D given hypotheses] | `review-monotonicity-M/` (continuum-push: not reviewed) |
 | `continuum-toy/`, `continuum-hplus/` | toy models (SU(2) 2D, U(1) 3D); (H⁺) open for SU(2) 3D | [D]/[C] | `review-continuum-dic14/` |
@@ -102,6 +102,20 @@ Read `nucleus-state/README.md` first.
 | `lit-novelty-fb-al/`, `lit-stato-dic14/` | novelty check of FB/AL; state of the literature on 14 Dec | [lit] | — |
 | `lean-pilot/` | new modules (CP, CP′, seed criteria, area law); see `README-2026-12-15.md` | [Lean] | — |
 
+## 6. Update of 17 December 2026 (release 1.2.0)
+
+| Folder | Content | Status | Review |
+|---|---|---|---|
+| `paper-2026-v4/` | source of the published **version 3** (hexagon:2612.00919v3); only date, abstract sentence, attributions, pointers, bibliography change | paper | `review-priority-purity/` (priority), `review-paper-v3/` (version 2 text) |
+| `paper-new-2026/` | **new article, version 1** (27 pp.; spectral criterion, rectangles, all tori, tensions, β ≤ 2); not yet deposited | draft, [D given the seed] | `review-paper-new/`, `review-paper-new-2/` (GPT Sol) |
+| `cells-to-2/` | cells on (1.80, 2] finished: **COVERED**, e(3) ≤ 0.061199; verdict `out/SUMMARY_final2.txt`; raw `.jsonl` not included | [cert] | `review-cells-to-2/` (Claude Opus: COVERED confirmed) |
+| `review-sigma-small-beta/` | small β: gap > 1.038376 / 0.918745 / 0.651140 for sides ≥ 4, σ > 0.228103 on (0, 0.70] | [D given the seed] | itself a referee folder (GPT Sol) |
+| `review-priority-purity/` | priority check: Grover, rStation, Sussman–Alpöge §18, OpenAI | [lit]/[D] | itself a referee folder (GPT Sol) |
+| `lit-scoperte-dic16/` | literature survey of 16 Dec (13 entries, announcements not verified) | [lit] | — |
+| `coverage-map/` (§8), `seed-n8/` | n = 12 torus twist at ℓ_m = 9 (no growth of δ; anomaly G3/G4 undecided); final n = 8 analysis; raw data omitted | [N] | not reviewed |
+| `note-continuum-2026/`, `note-flux-2026/` | both **published** (hexagon:2612.02333, hexagon:2612.02790) | notes | `review-note-continuum/`, `review-note-flux/` |
+| `lean-pilot/` | `SpectralGap*.lean` (spectral criterion, instance m ≥ 0.42791 for sides ≥ 6 at β = 2); see `README-2026-12-17.md` | [Lean] | — |
+
 ---
 
 ## Sintesi in italiano
@@ -113,3 +127,5 @@ ai Lemmi U e N, certificati sul reticolo grosso, mappa numerica, strade dimostra
 Per ogni cartella: contenuto, etichetta (dimostrato, certificato, numerico, letteratura, Lean) e cartella del referee. Tutti i referee
 finora sono modelli linguistici.
 **5** (15 dicembre 2026): materiale di lavoro aggiunto: programma verso il continuo, semi a taglia fisica fissa e nodo β = 2, criterio spettrale, bozze di note, Lean; molte cartelle non sono riviste.
+
+**Aggiornamento del 17 dic 2026 (release 1.2.0):** v3 dell'articolo pubblicato (`paper-2026-v4/`), articolo nuovo versione 1 (`paper-new-2026/`, non ancora depositato), celle fino a β = 2 (`cells-to-2/`, COVERED, rivedute da Opus in `review-cells-to-2/`), tensione su piccolo β, controllo di priorità, n = 12 (`coverage-map/` §8): vedi la sezione 6.

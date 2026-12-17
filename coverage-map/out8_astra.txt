@@ -1,0 +1,46 @@
+(1) n E_1^0 per slice (lattice energies x n; first NEUTRAL excited level = min(0++ measured, 2 x torelon measured; 0++*, 2+- from the model above them)).  '*' = 2-point effective mass (an upper limit of E_0: NOT a valid lower bound)
+ n  l_m |         slice 1x1 (n E_1^0, level) |         slice 2x1 (n E_1^0, level) |         slice 2x2 (n E_1^0, level) |   g = min over slices
+ 4    8 |              11.67 ± 0.12 0++      |              11.66 ± 0.07 0++    * |              11.59 ± 0.07 0++      |  11.59 ± 0.07
+ 4    9 |              12.69 ± 0.27 0++    * |              12.35 ± 0.07 0++      |              12.38 ± 0.07 0++    * |  12.35 ± 0.07
+ 4   10 |              13.20 ± 0.09 0++    * |              13.19 ± 0.09 0++    * |              13.17 ± 0.08 0++      |  13.17 ± 0.08
+ 4   11 |              13.95 ± 0.13 0++    * |              13.87 ± 0.10 0++    * |              14.08 ± 0.11 0++    * |  13.87 ± 0.10 *
+ 6    8 |              12.89 ± 0.04 0++      |              12.96 ± 0.33 0++      |              12.84 ± 0.45 0++      |  12.84 ± 0.45
+ 6    9 |              14.29 ± 0.06 0++      |              14.40 ± 0.05 0++      |              15.43 ± 0.06 0++      |  14.29 ± 0.06
+ 6   10 |              16.05 ± 0.04 0++      |              16.01 ± 0.05 0++      |              15.73 ± 0.07 0++      |  15.73 ± 0.07
+ 6   11 |              16.67 ± 0.04 0++      |              16.80 ± 0.08 0++    * |              16.79 ± 0.04 0++      |  16.67 ± 0.04
+   n = 8: no spectrum jobs. Model-only [S] (gf = sf = 1): n E_G = 14.2, 2 n E_F(n x n) = 17.1 at l_m = 9 (a sqrt(sigma) = 0.377)
+
+(2) Astra criterion P3 with OUR data: Y (twists), L_i (half-time traces n_S), g_* (U(g_*) = 0.05) at the centre and at +2 (Y and all L_i raised by 2 published errors), against g = min_S n E_1^0
+ n  l_m |            Y ± s mode                     | L_i (n x n, 2n x n, 2n x 2n)       |    g_*  g_* +2 |  Astra table g_*, +2 |     g measured | U(g) centre  U(g-2s) at +2 | P3 ?
+ 4    8 |  0.0430 ± 0.0042 mode 3 measured          | 0.222±0.028, 0.269±0.028, 0.180±0.027 |  12.64     inf |        12.64,    inf |   11.59 ± 0.07 |      0.0545         0.0673 | NO
+ 6    8 |  0.0239 ± 0.0049 mode 3 measured          | 0.200±0.031, 0.214±0.028, 0.133±0.029 |   9.51   11.08 |         9.52,  11.09 |   12.84 ± 0.45 |      0.0289         0.0444 | YES
+ 8    8 |  0.0480 ± 0.0085 mode 3 measured          | 0.191±0.029, 0.164±0.030, 0.113±0.029 |  15.03     inf |        15.04,    inf |            n/a |         nan            nan | g not measured (n = 8)
+ 4    9 |  0.0143 ± 0.0048 subadditive (no mode 3)  | 0.103±0.026, 0.146±0.027, 0.090±0.025 |   7.72    9.18 |         7.73,   9.19 |   12.35 ± 0.07 |      0.0179         0.0298 | YES
+ 6    9 |  0.0195 ± 0.0057 subadditive (no mode 3)  | 0.086±0.030, 0.105±0.028, 0.073±0.028 |   7.53    9.54 |         7.53,   9.55 |   14.29 ± 0.06 |      0.0207         0.0330 | YES
+ 8    9 |  0.0155 ± 0.0107 subadditive (no mode 3)  | 0.084±0.029, 0.068±0.030, 0.068±0.029 |   6.96   10.12 |         6.96,  10.13 |            n/a |         nan            nan | g not measured (n = 8)
+ 4   10 |  0.0059 ± 0.0077 subadditive (no mode 3)  | 0.038±0.026, 0.076±0.027, 0.047±0.024 |   5.59    7.92 |                      |   13.17 ± 0.08 |      0.0069         0.0236 | YES
+ 6   10 |  0.0083 ± 0.0086 subadditive (no mode 3)  | 0.043±0.029, 0.064±0.027, 0.037±0.027 |   5.63    8.30 |                      |   15.73 ± 0.07 |      0.0086         0.0263 | YES
+ 4   11 |  0.0203 ± 0.0075 subadditive (no mode 3)  | 0.006±0.025, 0.038±0.026, 0.019±0.023 |   4.16    8.42 |                      |   13.87 ± 0.10 |      0.0206         0.0366 | YES (unverified fit)
+ 6   11 | -0.0049 ± 0.0085 subadditive (no mode 3)  | 0.031±0.028, 0.048±0.026, 0.026±0.026 |   4.42    7.09 |                      |   16.67 ± 0.04 |     -0.0047         0.0125 | YES
+
+   thresholds: g_*(+2) at l_m = 9 are 9.19 / 9.55 / 10.13 for n = 4 / 6 / 8 (Astra); 'next lemma' n E_1^0 >= 11.
+   margin of each slice at l_m = 9 against 9.19 / 9.55 / 11 (n = 4, 6):
+     n=4 slice 4x4: n E_1^0 = 12.69 ± 0.27 (0++, 2-point fit): margin to 9.19: +3.50; to 11: +1.69
+     n=4 slice 8x4: n E_1^0 = 12.35 ± 0.07 (0++): margin to 9.19: +3.16; to 11: +1.35
+     n=4 slice 8x8: n E_1^0 = 12.38 ± 0.07 (0++, 2-point fit): margin to 9.19: +3.19; to 11: +1.38
+     n=6 slice 6x6: n E_1^0 = 14.29 ± 0.06 (0++): margin to 9.55: +4.74; to 11: +3.29
+     n=6 slice 12x6: n E_1^0 = 14.40 ± 0.05 (0++): margin to 9.55: +4.85; to 11: +3.40
+     n=6 slice 12x12: n E_1^0 = 15.43 ± 0.06 (0++): margin to 9.55: +5.88; to 11: +4.43
+
+(3) n = 12, l_m = 9 (beta = 6.0803): twist term from the COMPLETE single-twist data (17 nodes, all chains pooled); gap term and L_i NOT measured at n = 12 -> proxies [S]
+   delta_G1 = -0.00034 ± 0.00114   (min blocks 70)
+   delta_G2 = +0.00096 ± 0.00117   (min blocks 1388)
+   delta_G3 = -0.00138 ± 0.00255   (min blocks 174)
+   delta_G4 = +0.00153 ± 0.00228   (min blocks 347)
+   subadditive Y = 8a+2b+2c+2d (untruncated central) = -0.0005 ± 0.0116;  +2 sigma = 0.0228 (twist term 0.0229 of the budget 0.05)
+   with delta >= 0 [D] (truncated normals): median Y = 0.0167, 84% = 0.0241, 97.7% = 0.0330, 99.9% = 0.0433   [twist term alone: 0.0332 at 97.7%]
+   (the same Y at l_m = 8 gave 0.033 ± 0.010 with G4 = 0 assumed, i.e. +2 sigma 0.053 > 0.05: at l_m = 9 the twist budget is no longer the bottleneck, but the error of Y (dominated by G3, G4: 2-3e-3 each, weight 2, and 8 x G1) is 0.012, larger than at l_m = 8 because G4 is now measured and noisy)
+   proxy L_i (n = 8, l_m = 9) = 0.084±0.029, 0.068±0.030, 0.068±0.029:  g_*(Y centre = max(Y,0)) = 6.21;  g_*(+2: Y + 2 sY, L + 2 err) = 8.63;  g_*(+2, Y at 97.7 % truncated = 0.0330) = 9.59
+   proxy L_i (n = 6, l_m = 9) = 0.086±0.030, 0.105±0.028, 0.073±0.028:  g_*(Y centre = max(Y,0)) = 6.53;  g_*(+2: Y + 2 sY, L + 2 err) = 8.83;  g_*(+2, Y at 97.7 % truncated = 0.0330) = 9.78
+   Astra thresholds (+2) for comparison: 9.19 / 9.55 / 10.13 (n = 4, 6, 8, l_m = 9); next lemma 11.  n E_1^0 measured: n = 4: 12.35 ± 0.07, n = 6: 14.29 ± 0.06 (l_m = 9, Section 6); n = 12: NOT measured (model [S] 14.2).
+   => n = 12, l_m = 9: the twist part of P3 is satisfied numerically at +2 sigma (twist term <= 0.023 <= 0.05) but g (neutral gap) and L_i are not measured at n = 12: P3 is NOT verifiable at n = 12; it is a prediction with n = 6/8 proxies.

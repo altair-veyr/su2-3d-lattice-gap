@@ -36,3 +36,8 @@ fi
 # refresh the data (read-only on the workstation):
 #   rsync -a --exclude ckpt --exclude logs workstation:<project root>/center-twist/out_prod/ $C/data/out_prod/ ; date -u > $C/data/SNAPSHOT_TIME.txt
 #   scp workstation:<project root>/center-twist/jobs_n8.txt $C/data/
+# SECTION 8 (17 Dec 2026): n = 12 complete at l_m = 9 (data: center-twist/out_prod_17dic)
+nice -n 10 $PY $C/map8.py > $C/out8_map.txt
+nice -n 10 $PY $C/astra8.py > $C/out8_astra.txt
+nice -n 10 $PY $C/anom8.py > $C/out8_anom.txt
+nice -n 10 $PY center-twist/twist_analyze.py $C/data8_out_prod > $C/out8_twist_analyze.txt
