@@ -1,0 +1,25 @@
+[D] tree + reconstruction (3, 3, 3) v, faces = (27, 52)
+[D] tree + reconstruction (3, 4, 5) v, faces = (60, 118)
+[D] tree + reconstruction (5, 3, 4) v, faces = (60, 118)
+[D] tree + reconstruction (4, 6, 3) v, faces = (72, 142)
+[D] tree + reconstruction (8, 16, 16) v, faces = (2048, 4094)
+[D] tree + reconstruction (16, 16, 16) v, faces = (4096, 8190)
+[N] (3, 4, 5): max |1-U_p| all return links = 4.62e-16; only axis links = 1.615
+[N] (4, 3, 3): max |1-U_p| all return links = 2.22e-16; only axis links = 1.994
+[N] (3, 3, 3): max lhs/rhs commutator-Stokes = 0.3980 (<=1); max | |[Hi,Hj]| - 2|xi x xj| | = 1.4e-16
+[N] (3, 4, 5): max lhs/rhs commutator-Stokes = 0.2761 (<=1); max | |[Hi,Hj]| - 2|xi x xj| | = 2.0e-16
+[N] Haar chord density total mass = 1.000000
+[N] gauss b=1.0: integral / (4/sqrt(pi) b^-1.5) = 1.000000
+[N] gauss b=3.7: integral / (4/sqrt(pi) b^-1.5) = 1.000000
+[N] gauss b=100.0: integral / (4/sqrt(pi) b^-1.5) = 1.000000
+[N] max over a<=1/2 of (a^3/8)/ball mass  (<1 needed) = 0.600436
+[N] cap fraction / (rho^2/4) = 1.000000
+[N] int r^-2 dH = 2.000000
+[N] max I(c,r)/(2/(cr)) on grid (<=1 needed) = 0.459659
+[N] MC: max_s |P(|y|<=s) - s^2| = 0.001125
+[D] log2C_bits = 85039
+[D] log2_B_over_C_at_least = 7975
+[D] ln_B_over_C_at_least = 5527.8487649655635
+[D] G_lower_64 = 7.1264
+[D] G_lower_56 = 7.4856
+[D] G_lower_cell = 7.48624916544

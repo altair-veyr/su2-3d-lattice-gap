@@ -1,6 +1,14 @@
 # note-continuum-2026 — Bozza di nota sul programma verso il gap nel continuo (SU(2), 3D, Wilson)
 
 *English version below: [English version](#english-version)*
+> **Versione 2 (17 dic 2026), pubblicata su Hexagon come hexagon:2612.02333v2 (18 dic 2026):** cambia solo la sezione numerica, dopo n = 12 a ℓ_m = 9 (`coverage-map/` §8, non rivisto): «δ_G2 piatto» → «nessuna crescita con n a ℓ_m = 8» (χ² 22,9/3 su n = 4–12, 2,7/2 su n = 6–12); dati n = 12 a ℓ_m = 9 e limite superiore misurato del bordo a n = 12; anomalia G3/G4 «indecisa» (23 valori, χ² = 41,6/23). 26 pp. Nessun teorema cambia. La v1 è nella storia git di questo repository (release 1.2.0).
+>
+> **Aggiunta del 21 dic 2026:** un no-go rafforzato sulla regola d'induzione della nota (sezione «The induction rule and its no-go») (GPT Astra, rivisto da Opus, *corretto con correzioni*) è in `osare-astra-15/` e `review-osare-astra-15/`; non è incluso nella nota.
+>
+> *Version 2 (17 Dec 2026), published on Hexagon as hexagon:2612.02333v2 (18 Dec 2026): numerical section only, after n = 12 at ℓ_m = 9 (`coverage-map/` §8, not reviewed): "flat δ_G2" → "no sustained growth with n at ℓ_m = 8"; n = 12 data at ℓ_m = 9 and a measured upper limit for the edge at n = 12; G3/G4 anomaly "undecided". 26 pp. No theorem changes. Version 1 is in this repository's git history (release 1.2.0).*
+>
+> *Added 21 Dec 2026: a strengthened no-go for the induction rule of the note (section "The induction rule and its no-go") (GPT Astra, reviewed by Opus, correct with corrections) is in `osare-astra-15/` and `review-osare-astra-15/`; it is not part of the note.*
+
 
 Agente: Claude Sonnet 5.5, 14 dicembre 2026. Scritto solo in questa cartella; nessun commit, nessuna installazione, nessun ssh, nessun calcolo.
 **Stato di review: non rivista** (nessun referee, nessun umano). È una **bozza**. Aggiornata il 14 dicembre sera.

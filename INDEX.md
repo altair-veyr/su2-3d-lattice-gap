@@ -116,6 +116,14 @@ Read `nucleus-state/README.md` first.
 | `note-continuum-2026/`, `note-flux-2026/` | both **published** (hexagon:2612.02333, hexagon:2612.02790) | notes | `review-note-continuum/`, `review-note-flux/` |
 | `lean-pilot/` | `SpectralGap*.lean` (spectral criterion, instance m ≥ 0.42791 for sides ≥ 6 at β = 2); see `README-2026-12-17.md` | [Lean] | — |
 
+
+## 7. Update of 21 December 2026 (not a release)
+
+| Folder | What | Status | Referee |
+|---|---|---|---|
+| `osare-astra-15/` | strengthened no-go for the induction rule (R_G): a reparametrisation of β, identity outside (2, 5·10^28000), breaks (R_G) at the step from the seed (n = 4, β ∈ (1.76, 1.80]); narrow | [D], [D given the seed] | `review-osare-astra-15/` (Claude Opus: correct with corrections, applied) |
+| `note-continuum-2026/` | now **version 2** (hexagon:2612.02333v2, published 18 Dec 2026); version 1 in the git history | note | `review-note-continuum/` |
+
 ---
 
 ## Sintesi in italiano
@@ -129,3 +137,5 @@ finora sono modelli linguistici.
 **5** (15 dicembre 2026): materiale di lavoro aggiunto: programma verso il continuo, semi a taglia fisica fissa e nodo β = 2, criterio spettrale, bozze di note, Lean; molte cartelle non sono riviste.
 
 **Aggiornamento del 17 dic 2026 (release 1.2.0):** v3 dell'articolo pubblicato (`paper-2026-v4/`), articolo nuovo versione 1 (`paper-new-2026/`, non ancora depositato), celle fino a β = 2 (`cells-to-2/`, COVERED, rivedute da Opus in `review-cells-to-2/`), tensione su piccolo β, controllo di priorità, n = 12 (`coverage-map/` §8): vedi la sezione 6.
+
+**Aggiornamento del 21 dic 2026 (non è una release):** no-go rafforzato sulla regola d'induzione (`osare-astra-15/`, GPT Astra; referee Opus in `review-osare-astra-15/`, corretto con correzioni, applicate): stretto, vale solo per soglie ultraviolette ≥ 5·10^28000; `note-continuum-2026/` portata alla versione 2 (hexagon:2612.02333v2): vedi la sezione 7.

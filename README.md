@@ -2,7 +2,7 @@
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.2.0: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280); release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16 and 17 December 2026; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16, 17 and 21 December 2026; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
@@ -33,6 +33,19 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 - **Numerical / estimates**: the map of Δ, the scaling at fixed physical size, the flux-tube reading. These are *not* proofs.
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
+
+## Update, 21 December 2026 (not a release): a strengthened no-go for the induction rule; continuum note version 2
+- **`osare-astra-15/`** (GPT Astra), referee **`review-osare-astra-15/`** (Claude Opus: *correct with corrections*; the 9 corrections are applied).
+  It strengthens the no-go of the continuum note (section "The induction rule and its no-go"). There is a smooth increasing reparametrisation φ of
+  the coupling, equal to the identity for x ≤ 2 and for x ≥ 5·10^28000, such that for Wilson theory evaluated at φ(β), on the whole window n = 4,
+  β ∈ (1.76, 1.80]: e_φ(8; 2β) > 10 [D, no hypotheses], and, given the certified seed, e_φ(4; β) < 0.05 and G_φ > 4454/625 [D given the seed],
+  so the rule (R_G) fails at the step from the seed. Hence (R_G) cannot be proved from the properties that such a reparametrisation preserves.
+  It says nothing about proofs that use linearity of the action in β, analyticity, Lipschitz bounds in β or e ≤ 24βl³, and it settles the
+  question of the note only for ultraviolet thresholds ≥ 5·10^28000 (the lower floor 10^2049.77 stays open): a real but narrow result.
+  Checks: `check.py` (arithmetic only) and `indep.py` (the referee's independent check of combinatorics and numerics; needs numpy),
+  expected outputs in `check.txt` and `indep.txt`. Not part of any preprint.
+- **`note-continuum-2026/`** now holds version 2 of the note, the source of **hexagon:2612.02333v2** (published 18 December 2026): only the
+  numerical section changes, no theorem changes; version 1 is in the git history of this repository (release 1.2.0).
 
 ## Update, 15 December 2026: continuum programme, seeds at fixed physical size, β = 2 node, new spectral criterion
 This update adds the exploratory work of 12–15 December, each folder with its status label and (where it exists) its model-referee folder.
