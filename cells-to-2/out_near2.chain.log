@@ -1,0 +1,4 @@
+2026-12-22 08:10:23 queue start (103 jobs, MAXJOBS=24)
+2026-12-22 14:18:03 merge 19945 and 19990
+2026-12-22 14:18:57 collect_near2
+2026-12-22 14:19:08 collect exit 0: NEAR2 COVERED (all sub-cells of [1.986,2.000] have both edges <= 55202157913/1000000000000)

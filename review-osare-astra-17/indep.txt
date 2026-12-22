@@ -1,0 +1,24 @@
+A [D] Z_A and p_A = brute force over all link configurations on 13 tori (q<=5, sides >=1): OK
+B [D] e: 8s planes of area 2s^2 minus 4s of area 4s^2; Delta: 24s of s^2 minus 6s of 4s^2; volume cancels; s=1,2,3,4,8: OK
+C [D] rank(coboundary)=2v-2 mod 2,3,1048583 => P(flat)=q^(2-2v) per component; q^(6-6v) lam^(1-3v)=q^(12v): OK
+D [N] Z(1,2,2) from two time directions: 14977.0000000000 = 14977.0000000000; Z(1,1,2) likewise; min eigenvalues -1.3e-14, -2.0e-12 (>=0 up to rounding)
+E [D] direct rational intervals on the whole window (1.76,1.80]:
+  OSA17 q=32 c=7/4: r in [0.393461,0.411073], Delta(4)<=0.001983616, e(4)<=0.000005151, e(8)<=0.000041199, G(8)>=0.449274965
+  e(2),e(3),e(4),e(5) of the model <= [('1.76', ['0.2823169', '0.0000402', '0.0000051', '0.0000099']), ('1.8', ['0.3992264', '0.0000858', '0.0000052', '0.0000101']), ('2.0', ['1.8500172', '0.0029338', '0.0000060', '0.0000112'])]
+  the certified *inequality* e(3;2)<=0.0551112 (OSA10) also holds in the model: the failure is only beyond 2
+F [D] constants: slope error 0.001299508, (2c/3)(5/6)+2err<1, tail mean<0.06, Var<= 11907.029 / 11022.481 < 12100
+  [N] actual max of (2c/3)(p_2A-p_A) on a grid: 0.5381 (bound used 0.9723)
+  [N] actual max Var_(3,6,6) in model 0: 259.9 at b=2.62
+G [N] |[H,K]-1| = 2|x_H x x_K|: max error 4.4e-16
+H [D] for every b in [6,1e5] the model has e(8;b)>= 108.601 (plateau 32 log 32=110.904); Wilson-like log b starts only when lam*b is large, lam=2^-30
+  [N] correlation area 1/(-log r): 1.072 -> 15.258, factor 14.23 for b=1.76->3.52 (canonical 3D scaling a~1/b: 4)
+  [N] correlation area 1/(-log r): 1.125 -> 17.482, factor 15.54 for b=1.8->3.6 (canonical 3D scaling a~1/b: 4)
+I [D] simpler variants, no lambda term, c<=3/2 (then |e'|<=24s^3 is immediate: (2c/3)p<1):
+  q=13 c=3/2: r in [0.500253,0.516365], Delta(4)<=0.029427323, e(4)<=0.000000251, e(8)<=0.000000001, G(8)>=0.201151295
+  q=10 c=7/5: r in [0.518112,0.533334], Delta(4)<=0.037025468, e(4)<=0.000000529, e(8)<=0.000000001, G(8)>=0.070244644
+  q=13 c=3/2 WITH lambda=13^-6: r in [0.500253,0.516365], Delta(4)<=0.030572925, e(4)<=0.001145853, e(8)<=0.009164813, G(8)>=0.173656857
+    slope ratio <= 0.933705072, Var_(3,6,6) <= 7659.50
+  connected group U(1)^3: face cost c(1-g(theta_i)), g=((1+cos theta)/2)^N, N=100, c=19/10
+  Delta(4)<=0.007607954, e(4)<=0.000000024, e(8)<=0.000000001, G(8)>=0.198380130 on the whole window
+  [N] max |e'|/(24 s^3) for this variant on a grid: 0.473 (b=1.4, A=2)
+ALL OK

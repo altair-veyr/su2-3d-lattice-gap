@@ -7,8 +7,8 @@ authors:
     affiliation: "Independent researcher"
     email: altair_veyr@proton.me
     orcid: "https://orcid.org/0009-0002-5126-9256"
-date-released: 2026-12-17
-version: "1.2.0"
+date-released: 2026-12-22
+version: "1.3.0"
 license: MIT
 doi: "10.5281/zenodo.25188355"
 repository-code: "https://github.com/altair-veyr/su2-3d-lattice-gap"
@@ -28,6 +28,12 @@ identifiers:
   - type: url
     value: "https://hexagonmath.org/2612.00919"
     description: "Hexagon preprint of the paper (hexagon:2612.00919, version 3)"
+  - type: url
+    value: "https://hexagonmath.org/2612.03348"
+    description: "Hexagon preprint of the new article (hexagon:2612.03348)"
+  - type: url
+    value: "https://hexagonmath.org/2612.02333"
+    description: "Hexagon preprint of the continuum note (hexagon:2612.02333)"
   - type: url
     value: "https://github.com/altair-veyr/su2-3d-gap-area-law"
     description: "Clean, reproducible repository of the stable results (Theorems FB and AL)"

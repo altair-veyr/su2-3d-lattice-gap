@@ -1,0 +1,105 @@
+# Near-2 refinement of [1.986,2.000]: new nodes 19945 (1.9945) and 19990 (1.9990) in full (bridge, ray, 48 classes) + three cell centres (k=6).
+# Coordinates in ten-thousandths. Cells: [19860,19945] [19945,19990] [19990,20000]. 103 jobs. Launch with run_near2.sh.
+osa11x_19945_bridge|../cells-to-2/run_par_near2.py OUT 19945 19990 bridge
+osa11x_19945_ray|../cells-to-2/run_par_near2.py OUT 19945 19990 ray
+osa11x_19990_bridge|../cells-to-2/run_par_near2.py OUT 19990 20000 bridge
+osa11x_19990_ray|../cells-to-2/run_par_near2.py OUT 19990 20000 ray
+osa11x_19860_mid|../cells-to-2/run_par_near2.py OUT 19860 19945 mid
+osa11x_19945_mid|../cells-to-2/run_par_near2.py OUT 19945 19990 mid
+osa11x_19990_mid|../cells-to-2/run_par_near2.py OUT 19990 20000 mid
+osa11x_19945_c0|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 0
+osa11x_19990_c0|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 0
+osa11x_19945_c1|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 1
+osa11x_19990_c1|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 1
+osa11x_19945_c2|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 2
+osa11x_19990_c2|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 2
+osa11x_19945_c3|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 3
+osa11x_19990_c3|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 3
+osa11x_19945_c4|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 4
+osa11x_19990_c4|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 4
+osa11x_19945_c5|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 5
+osa11x_19990_c5|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 5
+osa11x_19945_c6|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 6
+osa11x_19990_c6|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 6
+osa11x_19945_c7|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 7
+osa11x_19990_c7|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 7
+osa11x_19945_c8|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 8
+osa11x_19990_c8|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 8
+osa11x_19945_c9|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 9
+osa11x_19990_c9|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 9
+osa11x_19945_c10|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 10
+osa11x_19990_c10|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 10
+osa11x_19945_c11|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 11
+osa11x_19990_c11|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 11
+osa11x_19945_c12|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 12
+osa11x_19990_c12|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 12
+osa11x_19945_c13|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 13
+osa11x_19990_c13|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 13
+osa11x_19945_c14|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 14
+osa11x_19990_c14|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 14
+osa11x_19945_c15|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 15
+osa11x_19990_c15|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 15
+osa11x_19945_c16|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 16
+osa11x_19990_c16|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 16
+osa11x_19945_c17|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 17
+osa11x_19990_c17|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 17
+osa11x_19945_c18|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 18
+osa11x_19990_c18|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 18
+osa11x_19945_c19|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 19
+osa11x_19990_c19|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 19
+osa11x_19945_c20|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 20
+osa11x_19990_c20|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 20
+osa11x_19945_c21|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 21
+osa11x_19990_c21|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 21
+osa11x_19945_c22|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 22
+osa11x_19990_c22|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 22
+osa11x_19945_c23|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 23
+osa11x_19990_c23|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 23
+osa11x_19945_c24|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 24
+osa11x_19990_c24|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 24
+osa11x_19945_c25|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 25
+osa11x_19990_c25|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 25
+osa11x_19945_c26|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 26
+osa11x_19990_c26|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 26
+osa11x_19945_c27|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 27
+osa11x_19990_c27|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 27
+osa11x_19945_c28|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 28
+osa11x_19990_c28|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 28
+osa11x_19945_c29|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 29
+osa11x_19990_c29|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 29
+osa11x_19945_c30|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 30
+osa11x_19990_c30|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 30
+osa11x_19945_c31|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 31
+osa11x_19990_c31|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 31
+osa11x_19945_c32|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 32
+osa11x_19990_c32|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 32
+osa11x_19945_c33|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 33
+osa11x_19990_c33|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 33
+osa11x_19945_c34|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 34
+osa11x_19990_c34|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 34
+osa11x_19945_c35|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 35
+osa11x_19990_c35|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 35
+osa11x_19945_c36|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 36
+osa11x_19990_c36|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 36
+osa11x_19945_c37|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 37
+osa11x_19990_c37|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 37
+osa11x_19945_c38|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 38
+osa11x_19990_c38|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 38
+osa11x_19945_c39|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 39
+osa11x_19990_c39|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 39
+osa11x_19945_c40|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 40
+osa11x_19990_c40|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 40
+osa11x_19945_c41|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 41
+osa11x_19990_c41|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 41
+osa11x_19945_c42|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 42
+osa11x_19990_c42|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 42
+osa11x_19945_c43|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 43
+osa11x_19990_c43|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 43
+osa11x_19945_c44|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 44
+osa11x_19990_c44|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 44
+osa11x_19945_c45|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 45
+osa11x_19990_c45|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 45
+osa11x_19945_c46|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 46
+osa11x_19990_c46|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 46
+osa11x_19945_c47|../cells-to-2/run_par_near2.py OUT 19945 19990 cls 47
+osa11x_19990_c47|../cells-to-2/run_par_near2.py OUT 19990 20000 cls 47

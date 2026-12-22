@@ -1,0 +1,52 @@
+# Node 1810 recomputed with the current pipeline (P=8 R=16, as nodes 1827..1986), 17 Dec 2026. Replaces the archive node 1810 (plus181/ray181) only in collect_n1810.py.
+osa11n_1810_bridge|../cells-to-2/run_par_n1810.py OUT 1810 1827 bridge
+osa11n_1810_ray|../cells-to-2/run_par_n1810.py OUT 1810 1827 ray
+osa11n_1810_mid|../cells-to-2/run_par_n1810.py OUT 1810 1827 mid
+osa11n_1810_c0|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 0
+osa11n_1810_c1|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 1
+osa11n_1810_c2|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 2
+osa11n_1810_c3|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 3
+osa11n_1810_c4|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 4
+osa11n_1810_c5|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 5
+osa11n_1810_c6|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 6
+osa11n_1810_c7|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 7
+osa11n_1810_c8|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 8
+osa11n_1810_c9|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 9
+osa11n_1810_c10|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 10
+osa11n_1810_c11|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 11
+osa11n_1810_c12|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 12
+osa11n_1810_c13|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 13
+osa11n_1810_c14|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 14
+osa11n_1810_c15|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 15
+osa11n_1810_c16|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 16
+osa11n_1810_c17|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 17
+osa11n_1810_c18|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 18
+osa11n_1810_c19|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 19
+osa11n_1810_c20|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 20
+osa11n_1810_c21|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 21
+osa11n_1810_c22|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 22
+osa11n_1810_c23|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 23
+osa11n_1810_c24|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 24
+osa11n_1810_c25|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 25
+osa11n_1810_c26|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 26
+osa11n_1810_c27|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 27
+osa11n_1810_c28|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 28
+osa11n_1810_c29|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 29
+osa11n_1810_c30|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 30
+osa11n_1810_c31|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 31
+osa11n_1810_c32|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 32
+osa11n_1810_c33|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 33
+osa11n_1810_c34|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 34
+osa11n_1810_c35|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 35
+osa11n_1810_c36|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 36
+osa11n_1810_c37|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 37
+osa11n_1810_c38|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 38
+osa11n_1810_c39|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 39
+osa11n_1810_c40|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 40
+osa11n_1810_c41|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 41
+osa11n_1810_c42|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 42
+osa11n_1810_c43|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 43
+osa11n_1810_c44|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 44
+osa11n_1810_c45|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 45
+osa11n_1810_c46|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 46
+osa11n_1810_c47|../cells-to-2/run_par_n1810.py OUT 1810 1827 cls 47

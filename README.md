@@ -2,7 +2,7 @@
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
 **DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.2.0: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280); release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16, 17 and 21 December 2026; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16, 17, 21 and 22 December 2026; release 1.3.0 of 22 December 2026, DOI to be added after the release; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
@@ -33,6 +33,19 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
 - **Numerical / estimates**: the map of Δ, the scaling at fixed physical size, the flux-tube reading. These are *not* proofs.
 - **Not claimed**: a mass gap at every β, in the continuum, or in 4D. The middle band (β above 1.80) is reduced to one open
   non-perturbative statement, (A) in the note.
+
+## Update, 22 December 2026 (release 1.3.0): string tension on (0, 2], two no-go results for the induction rule
+- **String tension and gap up to β = 2** ([cert with hypotheses]; `cells-to-2/out_n1810/`, `cells-to-2/out_near2/`, `tension-to-2/`; referees
+  `review-tension-to-2/`, `review-near2/`, both GPT Sol: confirmed, with corrections). The node β = 1.81 is recomputed and the last cell [1.986, 2] is split at
+  1.9945 and 1.9990. Uniform ceiling e(3; β) ≤ 0.055126704135 on [1.80, 2] (was 0.061199). Hence on (1.80, 2] a gap > 0.427831 for sides ≥ 6 and σ > 0.101379, and
+  σ > 0.101379 on all of (0, 2]. The margin near β = 2 is thin (0.000075 on the seed). `tension-to-2/near2_check.py` recomputes gap and tension on all twelve cells.
+- **Articles.** `paper-new-2026-v2/` is the source of **hexagon:2612.03348v2** (published 21 December 2026); `paper-new-2026-v3/` is the source prepared for version 3.
+  `note-continuum-2026-v3/` is the source prepared for version 3 of the continuum note (version 2 stays in `note-continuum-2026/`).
+- **A no-go with a linear action** (`osare-astra-17/`, GPT Astra; referee `review-osare-astra-17/`, Claude Opus: correct with corrections, applied) [D]. A gauge model on SU(2) × (Z/32)³ with an
+  action linear in the coupling, reflection positive, with the same soft bounds in β and the same starting inequalities, violates the induction rule (R_G) by a factor > 19. So these
+  inputs together do not imply (R_G). It says nothing about whether (R_G) holds for Wilson SU(2). `review-note-continuum-v3/` (GPT Sol) reviews the new text of the note.
+- **`osare-astra-16/`** (GPT Astra, *not reviewed*): one step of (R_G) near β = 1 that uses a certified seed at the arrival coupling, hence not an induction; useful for its variance bound.
+- Not included: raw rows `.jsonl` of the cells (about 100 MB; the `audit`, `merge`, `rows` modes of `review-near2/check.py` need them), task briefs, logs, `sa-3d/src`. Continuum statement: still **not proved**.
 
 ## Update, 21 December 2026 (not a release): a strengthened no-go for the induction rule; continuum note version 2
 - **`osare-astra-15/`** (GPT Astra), referee **`review-osare-astra-15/`** (Claude Opus: *correct with corrections*; the 9 corrections are applied).

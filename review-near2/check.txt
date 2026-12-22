@@ -1,0 +1,46 @@
+RN2 — Trascrizione dei controlli / Check transcript
+Dalla radice del repository, in serie / From the repository root, sequentially.
+I tempi sono diagnostici / Timings are diagnostic.
+
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+nice .venv/bin/python -Bu review-near2/check.py audit
+nice .venv/bin/python -Bu review-near2/check.py merge 19945
+nice .venv/bin/python -Bu review-near2/check.py merge 19990
+nice .venv/bin/python -Bu review-near2/check.py rows 19945
+nice .venv/bin/python -Bu review-near2/check.py rows 19990
+nice .venv/bin/python -Bu review-near2/check.py centre
+
+[19860,19945] centre 7961/4000; rational edges <= 0.046264325717 0.052382055020 margin >= 0.002820102893
+[19945,19990] centre 7987/4000; rational edges <= 0.050937156334 0.054746179215 margin >= 0.000455978698
+[19990,20000] centre 3999/2000; rational edges <= 0.054218596658 0.055126704132 margin >= 0.000075453781
+Last cell: using slope endpoints costs < 2e-14
+12 closed cells; uniform cap 11025340827/200000000000
+Tube inequalities passed; lower log(1/p), /64, /36: 3.649658740960 0.057025917827 0.101379409471
+seed 0.055126704135 mu, 6mu lower 0.427831600937 2.566989605622 r3,r6,r12 upper 0.028360037023 0.009269196253 0.000757778872 limiting n 49
+seed 0.055202157913 mu, 6mu lower 0.427291805962 2.563750835773 r3,r6,r12 upper 0.028400000000 0.009298383219 0.000762694239 limiting n 49
+SA conditional Prop. 18.7 and BH(b) sigma > 0.018938540017 0.065327428906
+Previously reviewed source hashes matched: 12 ; beta=2 and legacy archive inputs matched
+19945 stage 4a1be1c23a8eeb2d5beb57bffe3084a930a3cf26a38fb22e35f81d391dc34321 shards 351b7f84508b848f83b2 Ritz 34 rows/sign 15779
+19945 input/output bundle SHA256 9cd86676988e08fc38356532cbe8b62699f96e07efd2abedfb68b7c73480d1da
+19990 stage 5360f9765d48410e151ce348ee7af11b422110e132fc326071f3c94d2f811819 shards 24af164af51fdc43cf95 Ritz 34 rows/sign 15779
+19990 input/output bundle SHA256 134367db43fd07c1239616642234058b144a44a059be43478277d2e039753340
+
+Merge and refinement / Fusione e raffinamento
+19945 merge raw/ref exact except seconds/rss
+H [20.454649600336, 20.454649600337] e3 [0.050202573488, 0.050202573489] passes True
+19990 merge raw/ref exact except seconds/rss
+H [21.148191218056, 21.148191218057] e3 [0.054169393487, 0.054169393488] passes True
+
+Selected rows / Righe campionate
+19945 sign 0 row 98 exact match; 33.3 s
+19945 sign 1 row 8000 exact match; 37.5 s
+19945 sign 0 row 15812 exact match; 47.3 s
+19945 sign 1 row 15800 exact match; 31.1 s
+19990 sign 0 row 98 exact match; 17.3 s
+19990 sign 1 row 8000 exact match; 39.6 s
+19990 sign 0 row 15812 exact match; 51.5 s
+19990 sign 1 row 15800 exact match; 37.8 s
+
+Critical centre / Centro critico
+{'slope': [32.735157506659334, 32.735157506664386], 'num_lo': 2.8183384874396964, 'beta': '3999/2000', 'degree': 6, 'L': 6, 'orbits': 62219, 'count': {0: 1, 4: 36, 8: 990, 6: 72, 12: 27744, 10: 3888, 16: 658539, 14: 129384, 20: 7875252, 18: 2519952, 24: 15110040, 22: 14254416}, 'gamma': ['1', '785476751042/884430642577', '375849776373/887904496960', '101340935284/730479118673', '6142969677/177246839689', '2319263091/331674022862', '917853447/775988123474'], 'num': '[2.81833848743969, 2.81833848743992]', 'den': '[1.02718793711620, 1.02718793711724]', 'mu_lo': 2.743741807705856, 'seconds': 305.706818246, 'rss': 1018824}
+19990 centre ray and derivative exact except seconds/rss

@@ -1,0 +1,5 @@
+2026-12-17 15:59:57 queue start (51 jobs)
+2026-12-17 18:45:01 merge 1810
+2026-12-17 18:45:54 collect_n1810
+2026-12-17 18:46:05 collect exit 0: COVERED
+2026-12-17 18:46:05 mid.json DIFFERS from out/1810/mid.json

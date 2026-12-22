@@ -1,0 +1,14 @@
+r in 1967/5000 4111/10000
+Delta(4) <= 0.001985730600
+e(4) <= 0.000005150281
+e(6) <= 0.000017380715
+e(8) <= 0.000041198731
+perturbation of G (absolute) <= 0.000123596192
+G(8) >= 0.447477860409
+margin over budget >= 0.424668460409
+independent G(8) >= 0.182726975815
+slope error per plaquette [0,4] <= 0.001299507669
+variance [0,4] <= 11907.028743425853
+variance [4,infinity) <= 11022.480011731983
+plane recurrence: OK, y=22, A=1..256
+OK

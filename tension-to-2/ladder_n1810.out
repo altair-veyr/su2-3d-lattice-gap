@@ -1,0 +1,171 @@
+sha256(osare-astra-14/check.py) = d654f5bcc6fcab1e1c5e39902894ec08738f5fcc1933186d8fa2bbd122029db7
+
+=== seed e(3) <= 49515183329/1000000000000  [cell [1.800, 1.810] ceiling]
+rho_n (upper): 3:0.025398 4:0.017205 5:0.011274 6:0.007259 8:0.002931 10:0.001165 12:0.000460 16:0.000071 24:0.000002
+gap mu >= 0.469637 ; mu*6 = 2.8178, mu*8 = 3.7570
+AL  : e(4) <= d(rho_4) <= 0.033821 ; theta=12.9*x0 <= 0.436287 ; Lambda >= 0.829456 ; sigma_AL = Lambda/32 >= 0.025920
+TUBE L= 6: mu*L=2.8178>=2.562 True ; rho_3=0.02540<=.0284 True ; rho_6=0.00726<=.01 True ; rho_12=0.000460<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=3.7570>=2.562 True ; rho_4=0.01721<=.0284 True ; rho_8=0.00294<=.01 True ; rho_16=0.000071<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=4.6963>=2.562 True ; rho_5=0.01128<=.0284 True ; rho_10=0.00117<=.01 True ; rho_20=0.000011<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=5.6356>=2.562 True ; rho_6=0.00726<=.0284 True ; rho_12=0.00046<=.01 True ; rho_24=0.000002<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.100888  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.064474  no  sigma >= s'/n^2 = -
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.040913  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.025846  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.016280  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.006426  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 16529556551/1000000000000  [cell [1.810, 1.827] ceiling]
+rho_n (upper): 3:0.008335 4:0.003719 5:0.001617 6:0.000695 8:0.000127 10:0.000023 12:0.000005 16:0.000001 24:0.000001
+gap mu >= 0.863559 ; mu*6 = 5.1813, mu*8 = 6.9084
+AL  : e(4) <= d(rho_4) <= 0.007410 ; theta=12.9*x0 <= 0.095585 ; Lambda >= 2.347742 ; sigma_AL = Lambda/32 >= 0.073366
+TUBE L= 6: mu*L=5.1813>=2.562 True ; rho_3=0.00834<=.0284 True ; rho_6=0.00070<=.01 True ; rho_12=0.000005<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=6.9084>=2.562 True ; rho_4=0.00372<=.0284 True ; rho_8=0.00013<=.01 True ; rho_16=0.000001<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=8.6355>=2.562 True ; rho_5=0.00162<=.0284 True ; rho_10=0.00003<=.01 True ; rho_20=0.000001<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=10.3627>=2.562 True ; rho_6=0.00070<=.0284 True ; rho_12=0.00001<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.009714  OK  sigma >= s'/n^2 = 0.056666
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.004149  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.001765  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.000749  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.000318  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.000057  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 1381011849/40000000000  [cell [1.827, 1.855] ceiling]
+rho_n (upper): 3:0.017570 4:0.010303 5:0.005856 6:0.003278 8:0.001005 10:0.000305 12:0.000092 16:0.000009 24:0.000001
+gap mu >= 0.604080 ; mu*6 = 3.6244, mu*8 = 4.8326
+AL  : e(4) <= d(rho_4) <= 0.020394 ; theta=12.9*x0 <= 0.263074 ; Lambda >= 1.335322 ; sigma_AL = Lambda/32 >= 0.041728
+TUBE L= 6: mu*L=3.6244>=2.562 True ; rho_3=0.01757<=.0284 True ; rho_6=0.00328<=.01 True ; rho_12=0.000092<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.8326>=2.562 True ; rho_4=0.01031<=.0284 True ; rho_8=0.00101<=.01 True ; rho_16=0.000009<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=6.0408>=2.562 True ; rho_5=0.00586<=.0284 True ; rho_10=0.00031<=.01 True ; rho_20=0.000001<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=7.2489>=2.562 True ; rho_6=0.00328<=.0284 True ; rho_12=0.00010<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.045733  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.025420  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.014052  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.007742  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.004257  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.001282  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 17504266713/500000000000  [cell [1.855, 1.882] ceiling]
+rho_n (upper): 3:0.017820 4:0.010506 5:0.006004 6:0.003378 8:0.001047 10:0.000320 12:0.000098 16:0.000009 24:0.000001
+gap mu >= 0.599025 ; mu*6 = 3.5941, mu*8 = 4.7922
+AL  : e(4) <= d(rho_4) <= 0.020792 ; theta=12.9*x0 <= 0.268212 ; Lambda >= 1.315980 ; sigma_AL = Lambda/32 >= 0.041124
+TUBE L= 6: mu*L=3.5941>=2.562 True ; rho_3=0.01782<=.0284 True ; rho_6=0.00338<=.01 True ; rho_12=0.000098<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.7922>=2.562 True ; rho_4=0.01051<=.0284 True ; rho_8=0.00105<=.01 True ; rho_16=0.000009<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=5.9902>=2.562 True ; rho_5=0.00601<=.0284 True ; rho_10=0.00032<=.01 True ; rho_20=0.000001<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=7.1883>=2.562 True ; rho_6=0.00338<=.0284 True ; rho_12=0.00010<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.047124  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.026330  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.014630  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.008102  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.004477  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.001362  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 7072215007/200000000000  [cell [1.882, 1.907] ceiling]
+rho_n (upper): 3:0.018003 4:0.010655 5:0.006112 6:0.003452 8:0.001077 10:0.000332 12:0.000102 16:0.000010 24:0.000001
+gap mu >= 0.595375 ; mu*6 = 3.5722, mu*8 = 4.7630
+AL  : e(4) <= d(rho_4) <= 0.021084 ; theta=12.9*x0 <= 0.271980 ; Lambda >= 1.302029 ; sigma_AL = Lambda/32 >= 0.040688
+TUBE L= 6: mu*L=3.5722>=2.562 True ; rho_3=0.01801<=.0284 True ; rho_6=0.00346<=.01 True ; rho_12=0.000102<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.7630>=2.562 True ; rho_4=0.01066<=.0284 True ; rho_8=0.00108<=.01 True ; rho_16=0.000010<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=5.9537>=2.562 True ; rho_5=0.00612<=.0284 True ; rho_10=0.00034<=.01 True ; rho_20=0.000001<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=7.1445>=2.562 True ; rho_6=0.00346<=.0284 True ; rho_12=0.00011<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.048154  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.027006  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.015062  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.008372  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.004643  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.001423  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 37053249729/1000000000000  [cell [1.907, 1.930] ceiling]
+rho_n (upper): 3:0.018881 4:0.011381 5:0.006647 6:0.003821 8:0.001235 10:0.000394 12:0.000125 16:0.000013 24:0.000001
+gap mu >= 0.578291 ; mu*6 = 3.4697, mu*8 = 4.6263
+AL  : e(4) <= d(rho_4) <= 0.022504 ; theta=12.9*x0 <= 0.290292 ; Lambda >= 1.236870 ; sigma_AL = Lambda/32 >= 0.038652
+TUBE L= 6: mu*L=3.4697>=2.562 True ; rho_3=0.01889<=.0284 True ; rho_6=0.00383<=.01 True ; rho_12=0.000125<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.6263>=2.562 True ; rho_4=0.01139<=.0284 True ; rho_8=0.00124<=.01 True ; rho_16=0.000013<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=5.7829>=2.562 True ; rho_5=0.00665<=.0284 True ; rho_10=0.00040<=.01 True ; rho_20=0.000002<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=6.9394>=2.562 True ; rho_6=0.00383<=.0284 True ; rho_12=0.00013<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.053279  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.030410  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.017258  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.009760  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.005507  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.001747  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 8075898927/200000000000  [cell [1.930, 1.951] ceiling]
+rho_n (upper): 3:0.020612 4:0.012854 5:0.007761 6:0.004611 8:0.001590 10:0.000541 12:0.000183 16:0.000021 24:0.000001
+gap mu >= 0.546597 ; mu*6 = 3.2795, mu*8 = 4.3727
+AL  : e(4) <= d(rho_4) <= 0.025378 ; theta=12.9*x0 <= 0.327365 ; Lambda >= 1.116681 ; sigma_AL = Lambda/32 >= 0.034896
+TUBE L= 6: mu*L=3.2795>=2.562 True ; rho_3=0.02062<=.0284 True ; rho_6=0.00462<=.01 True ; rho_12=0.000183<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.3727>=2.562 True ; rho_4=0.01286<=.0284 True ; rho_8=0.00159<=.01 True ; rho_16=0.000021<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=5.4659>=2.562 True ; rho_5=0.00777<=.0284 True ; rho_10=0.00055<=.01 True ; rho_20=0.000003<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=6.5591>=2.562 True ; rho_6=0.00462<=.0284 True ; rho_12=0.00019<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.064246  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.037891  OK  sigma >= s'/n^2 = 0.041632
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.022212  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.012972  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.007557  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.002555  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 45707628981/1000000000000  [cell [1.951, 1.970] ceiling]
+rho_n (upper): 3:0.023397 4:0.015337 5:0.009728 6:0.006066 8:0.002300 10:0.000859 12:0.000319 16:0.000044 24:0.000001
+gap mu >= 0.500166 ; mu*6 = 3.0009, mu*8 = 4.0013
+AL  : e(4) <= d(rho_4) <= 0.030206 ; theta=12.9*x0 <= 0.389648 ; Lambda >= 0.942511 ; sigma_AL = Lambda/32 >= 0.029453
+TUBE L= 6: mu*L=3.0009>=2.562 True ; rho_3=0.02340<=.0284 True ; rho_6=0.00607<=.01 True ; rho_12=0.000319<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=4.0013>=2.562 True ; rho_4=0.01534<=.0284 True ; rho_8=0.00230<=.01 True ; rho_16=0.000044<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=5.0016>=2.562 True ; rho_5=0.00973<=.0284 True ; rho_10=0.00086<=.01 True ; rho_20=0.000006<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=6.0019>=2.562 True ; rho_6=0.00607<=.0284 True ; rho_12=0.00032<=.01 True ; rho_24=0.000001<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.084406  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.052243  no  sigma >= s'/n^2 = -
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.032121  OK  sigma >= s'/n^2 = 0.031875
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.019668  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.012010  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.004457  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 51720087083/1000000000000  [cell [1.970, 1.986] ceiling]
+rho_n (upper): 3:0.026560 4:0.018322 5:0.012225 6:0.008012 8:0.003350 10:0.001377 12:0.000562 16:0.000093 24:0.000003
+gap mu >= 0.452798 ; mu*6 = 2.7167, mu*8 = 3.6223
+AL  : e(4) <= d(rho_4) <= 0.035976 ; theta=12.9*x0 <= 0.464090 ; Lambda >= 0.767677 ; sigma_AL = Lambda/32 >= 0.023989
+TUBE L= 6: mu*L=2.7167>=2.562 True ; rho_3=0.02656<=.0284 True ; rho_6=0.00802<=.01 True ; rho_12=0.000562<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=3.6223>=2.562 True ; rho_4=0.01833<=.0284 True ; rho_8=0.00335<=.01 True ; rho_16=0.000093<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=4.5279>=2.562 True ; rho_5=0.01223<=.0284 True ; rho_10=0.00138<=.01 True ; rho_20=0.000016<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=5.4335>=2.562 True ; rho_6=0.00802<=.0284 True ; rho_12=0.00057<=.01 True ; rho_24=0.000003<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.111269  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.072379  no  sigma >= s'/n^2 = -
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.046740  no  sigma >= s'/n^2 = -
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.030043  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.019252  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.007862  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 30599352919/500000000000  [cell [1.986, 2.000] ceiling]
+rho_n (upper): 3:0.031587 4:0.023418 5:0.016789 6:0.011814 8:0.005679 10:0.002677 12:0.001251 16:0.000270 24:0.000013
+gap mu >= 0.385983 ; mu*6 = 2.3159, mu*8 = 3.0878
+AL  : e(4) <= d(rho_4) <= 0.045747 ; theta=12.9*x0 <= 0.590128 ; Lambda >= 0.527416 ; sigma_AL = Lambda/32 >= 0.016481
+TUBE L= 6: mu*L=2.3159>=2.562 False ; rho_3=0.03159<=.0284 False ; rho_6=0.01182<=.01 False ; rho_12=0.001251<=.005 True  => NO sigma>=-
+TUBE L= 8: mu*L=3.0878>=2.562 True ; rho_4=0.02342<=.0284 True ; rho_8=0.00568<=.01 True ; rho_16=0.000270<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=3.8598>=2.562 True ; rho_5=0.01679<=.0284 True ; rho_10=0.00268<=.01 True ; rho_20=0.000058<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=4.6318>=2.562 True ; rho_6=0.01182<=.0284 True ; rho_12=0.00126<=.01 True ; rho_24=0.000013<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.163442  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.114135  no  sigma >= s'/n^2 = -
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.079053  no  sigma >= s'/n^2 = -
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.054457  no  sigma >= s'/n^2 = -
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.037376  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.017486  OK  sigma >= s'/n^2 = 0.014166
+
+=== seed e(3) <= 27555591997/500000000000  [node beta=2 (pointwise)]
+rho_n (upper): 3:0.028352 4:0.020090 5:0.013767 6:0.009264 8:0.004079 10:0.001764 12:0.000757 16:0.000138 24:0.000005
+gap mu >= 0.427942 ; mu*6 = 2.5676, mu*8 = 3.4235
+AL  : e(4) <= d(rho_4) <= 0.039378 ; theta=12.9*x0 <= 0.507975 ; Lambda >= 0.677323 ; sigma_AL = Lambda/32 >= 0.021166
+TUBE L= 6: mu*L=2.5676>=2.562 True ; rho_3=0.02836<=.0284 True ; rho_6=0.00927<=.01 True ; rho_12=0.000757<=.005 True  => OK sigma>=0.101379
+TUBE L= 8: mu*L=3.4235>=2.562 True ; rho_4=0.02009<=.0284 True ; rho_8=0.00408<=.01 True ; rho_16=0.000138<=.005 True  => OK sigma>=0.057025
+TUBE L=10: mu*L=4.2794>=2.562 True ; rho_5=0.01377<=.0284 True ; rho_10=0.00177<=.01 True ; rho_20=0.000026<=.005 True  => OK sigma>=0.036496
+TUBE L=12: mu*L=5.1353>=2.562 True ; rho_6=0.00927<=.0284 True ; rho_12=0.00076<=.01 True ; rho_24=0.000005<=.005 True  => OK sigma>=0.025344
+FLUX n= 6: Delta(n) <= 7d(rho_n) <= 0.128488  no  sigma >= s'/n^2 = -
+FLUX n= 7: Delta(n) <= 7d(rho_n) <= 0.085805  no  sigma >= s'/n^2 = -
+FLUX n= 8: Delta(n) <= 7d(rho_n) <= 0.056866  no  sigma >= s'/n^2 = -
+FLUX n= 9: Delta(n) <= 7d(rho_n) <= 0.037501  OK  sigma >= s'/n^2 = 0.025185
+FLUX n=10: Delta(n) <= 7d(rho_n) <= 0.024650  OK  sigma >= s'/n^2 = 0.020400
+FLUX n=12: Delta(n) <= 7d(rho_n) <= 0.010587  OK  sigma >= s'/n^2 = 0.014166
+
+largest seed x (3 decimals, bisection, conditions exact-rational) for the TUBE route:
+  L=6: x* >= 0.05519
+  L=8: x* >= 0.06970
+  L=10: x* >= 0.08002

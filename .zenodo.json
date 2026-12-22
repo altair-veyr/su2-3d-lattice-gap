@@ -1,9 +1,9 @@
 {
   "title": "Vega / mass_gap_YM working archive: certified seed and doubling for 3D SU(2) Wilson lattice gauge theory (full history)",
-  "version": "1.2.0",
-  "publication_date": "2026-12-17",
+  "version": "1.3.0",
+  "publication_date": "2026-12-22",
   "upload_type": "software",
-  "description": "Full working archive (version 1.2.0, 17 December 2026) of the project behind hexagon:2612.00919 (versions 1 and 2) and the note hexagon:2612.01028: certificates, code, numerical studies, closed lines of work, the continuum programme, seeds at fixed physical size and model-referee reports (many folders not reviewed). The stable results (Theorems FB and AL for 0 ≤ β ≤ 1.80) are collected in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law, which should be cited for them. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
+  "description": "Full working archive (version 1.3.0, 22 December 2026) of the project behind hexagon:2612.00919, hexagon:2612.03348 and the notes hexagon:2612.01028, hexagon:2612.02333 and hexagon:2612.02790: certificates, code, numerical studies, closed lines of work, the continuum programme, seeds at fixed physical size and model-referee reports (many folders not reviewed). The stable results (Theorems FB and AL for 0 ≤ β ≤ 1.80) are collected in the clean repository https://github.com/altair-veyr/su2-3d-gap-area-law, which should be cited for them. Produced with substantial assistance from language models; checked by model referees only; no human expert review yet.",
   "creators": [
     {"name": "Francescato, Alberto", "affiliation": "Independent researcher", "orcid": "0009-0002-5126-9256"}
   ],
@@ -12,6 +12,9 @@
   "related_identifiers": [
     {"identifier": "https://hexagonmath.org/2612.00919", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "https://hexagonmath.org/2612.01028", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
+    {"identifier": "https://hexagonmath.org/2612.03348", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
+    {"identifier": "https://hexagonmath.org/2612.02333", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
+    {"identifier": "https://hexagonmath.org/2612.02790", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "https://github.com/altair-veyr/su2-3d-gap-area-law", "relation": "isSourceOf", "resource_type": "software"}
   ],
   "notes": "Code under MIT (LICENSE); text and data under CC BY 4.0 (LICENSE-DATA)."

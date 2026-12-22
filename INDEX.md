@@ -124,6 +124,18 @@ Read `nucleus-state/README.md` first.
 | `osare-astra-15/` | strengthened no-go for the induction rule (R_G): a reparametrisation of β, identity outside (2, 5·10^28000), breaks (R_G) at the step from the seed (n = 4, β ∈ (1.76, 1.80]); narrow | [D], [D given the seed] | `review-osare-astra-15/` (Claude Opus: correct with corrections, applied) |
 | `note-continuum-2026/` | now **version 2** (hexagon:2612.02333v2, published 18 Dec 2026); version 1 in the git history | note | `review-note-continuum/` |
 
+
+## 8. Update of 22 December 2026 (release 1.3.0)
+
+| Folder | What | Status | Referee |
+|---|---|---|---|
+| `cells-to-2/out_n1810/`, `cells-to-2/out_near2/` | node 1.81 recomputed; last cell split at 1.9945, 1.9990: e(3) ≤ 0.055126704135 on [1.80, 2] | [cert] | `review-tension-to-2/`, `review-near2/` (GPT Sol: confirmed) |
+| `tension-to-2/` | string tension on (1.80, 2]: σ > 0.101379 (tubes of side 6), gap > 0.427831 for sides ≥ 6 | [D given the seed] | as above |
+| `paper-new-2026-v2/`, `paper-new-2026-v3/` | new article: version 2 (hexagon:2612.03348v2); version 3 prepared | paper | `review-tension-to-2/`, `review-near2/` |
+| `note-continuum-2026-v3/` | continuum note, version 3 prepared: two no-go results added | note | `review-note-continuum-v3/` (GPT Sol: ready with corrections, applied) |
+| `osare-astra-17/` | no-go with a linear action: SU(2) × (Z/32)³ violates (R_G) by a factor > 19 | [D] | `review-osare-astra-17/` (Claude Opus: correct with corrections, applied) |
+| `osare-astra-16/` | one step of (R_G) using a seed at arrival; variance bound from linearity | [cert] | not reviewed |
+
 ---
 
 ## Sintesi in italiano
@@ -137,5 +149,7 @@ finora sono modelli linguistici.
 **5** (15 dicembre 2026): materiale di lavoro aggiunto: programma verso il continuo, semi a taglia fisica fissa e nodo β = 2, criterio spettrale, bozze di note, Lean; molte cartelle non sono riviste.
 
 **Aggiornamento del 17 dic 2026 (release 1.2.0):** v3 dell'articolo pubblicato (`paper-2026-v4/`), articolo nuovo versione 1 (`paper-new-2026/`, non ancora depositato), celle fino a β = 2 (`cells-to-2/`, COVERED, rivedute da Opus in `review-cells-to-2/`), tensione su piccolo β, controllo di priorità, n = 12 (`coverage-map/` §8): vedi la sezione 6.
+
+**Aggiornamento del 22 dic 2026 (release 1.3.0):** tensione di stringa σ > 0,101379 su tutto (0; 2] e gap > 0,427831 (lati ≥ 6) su (1,80; 2], certificati con ipotesi e confermati da GPT Sol; articolo nuovo v2 e v3; nota sul continuo v3; no-go con azione lineare (`osare-astra-17/`): vedi la sezione 8.
 
 **Aggiornamento del 21 dic 2026 (non è una release):** no-go rafforzato sulla regola d'induzione (`osare-astra-15/`, GPT Astra; referee Opus in `review-osare-astra-15/`, corretto con correzioni, applicate): stretto, vale solo per soglie ultraviolette ≥ 5·10^28000; `note-continuum-2026/` portata alla versione 2 (hexagon:2612.02333v2): vedi la sezione 7.
