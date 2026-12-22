@@ -1,8 +1,8 @@
 # su2-3d-lattice-gap — Vega / mass_gap_YM public release
 
 **Author:** Alberto Francescato, independent researcher (ORCID [0009-0002-5126-9256](https://orcid.org/0009-0002-5126-9256); contact: altair_veyr@proton.me).
-**DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.2.0: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280); release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
-**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16, 17, 21 and 22 December 2026; release 1.3.0 of 22 December 2026, DOI to be added after the release; release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
+**DOI (Zenodo):** [10.5281/zenodo.25188355](https://doi.org/10.5281/zenodo.25188355) (all versions; release v1.3.0: [10.5281/zenodo.25531906](https://doi.org/10.5281/zenodo.25531906); release v1.2.0: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280); release v1.1.0: [10.5281/zenodo.25230302](https://doi.org/10.5281/zenodo.25230302); v1.0.0: [10.5281/zenodo.25188356](https://doi.org/10.5281/zenodo.25188356)).
+**Repository:** https://github.com/altair-veyr/su2-3d-lattice-gap — a curated snapshot of the private working repository (9 December 2026; updated 11, 13, 14, 15, 16, 17, 21 and 22 December 2026; release 1.3.0 of 22 December 2026: [10.5281/zenodo.25531906](https://doi.org/10.5281/zenodo.25531906); release 1.2.0 of 17 December 2026: [10.5281/zenodo.25320280](https://doi.org/10.5281/zenodo.25320280)).
 Licences: MIT for code, CC BY 4.0 for text and data (confirmed by the author, 14 December 2026).
 
 ## Reading path
