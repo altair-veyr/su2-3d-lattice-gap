@@ -39,8 +39,9 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
   `review-tension-to-2/`, `review-near2/`, both GPT Sol: confirmed, with corrections). The node β = 1.81 is recomputed and the last cell [1.986, 2] is split at
   1.9945 and 1.9990. Uniform ceiling e(3; β) ≤ 0.055126704135 on [1.80, 2] (was 0.061199). Hence on (1.80, 2] a gap > 0.427831 for sides ≥ 6 and σ > 0.101379, and
   σ > 0.101379 on all of (0, 2]. The margin near β = 2 is thin (0.000075 on the seed). `tension-to-2/near2_check.py` recomputes gap and tension on all twelve cells.
-- **Articles.** `paper-new-2026-v2/` is the source of **hexagon:2612.03348v2** (published 21 December 2026); `paper-new-2026-v3/` is the source prepared for version 3.
-  `note-continuum-2026-v3/` is the source prepared for version 3 of the continuum note (version 2 stays in `note-continuum-2026/`).
+- **Articles.** `paper-new-2026-v2/` is the source of **hexagon:2612.03348v2** (published 21 December 2026); `paper-new-2026-v3/` is the source of **hexagon:2612.03348v3** (deposited 22 December 2026,
+  published 23 December), except that the deposited text also gives the DOI of release 1.3.0 in the data paragraph.
+  `note-continuum-2026-v3/` is the source of **hexagon:2612.02333v3**, version 3 of the continuum note (deposited and published 23 December 2026; version 2 stays in `note-continuum-2026/`).
 - **A no-go with a linear action** (`osare-astra-17/`, GPT Astra; referee `review-osare-astra-17/`, Claude Opus: correct with corrections, applied) [D]. A gauge model on SU(2) × (Z/32)³ with an
   action linear in the coupling, reflection positive, with the same soft bounds in β and the same starting inequalities, violates the induction rule (R_G) by a factor > 19. So these
   inputs together do not imply (R_G). It says nothing about whether (R_G) holds for Wilson SU(2). `review-note-continuum-v3/` (GPT Sol) reviews the new text of the note. `review-note-continuum-v3b/` (DeepSeek, 23 Dec 2026) reads the corrected text again.
@@ -80,7 +81,7 @@ reviewed results (Theorems FB and AL for 0 < β ≤ 1.80) remain in the clean re
   `seed-n8/` then contained plan and scripts only (the n = 8 analysis is now in `seed-n8/out_final.txt`). Raw Monte Carlo data are not included (regenerate with the scripts and job lists).
 - **Notes and drafts:** `bh-foundation/` (area law from a short self-contained part of the Sussman–Alpöge argument, [D given the seed], reviewed), `full-band-corrected/`
   (Theorem FB recomputed with the referee-corrected code; same upper bounds to 12 digits; the `ray44_*.json` files, identical to those of `full-band/out/`, are not repeated),
-  `area-law-band/`, `area-law-band-opus/`, `paper-2026-v3/` (source of the published version 2), `note-continuum-2026/` (source of the preprint **hexagon:2612.02333**) and `note-flux-2026/` (source of the preprint **hexagon:2612.02790**), with
+  `area-law-band/`, `area-law-band-opus/`, `paper-2026-v3/` (source of the published version 2), `note-continuum-2026/` (source of version 2 of the preprint **hexagon:2612.02333**; version 3 is in `note-continuum-2026-v3/`) and `note-flux-2026/` (source of the preprint **hexagon:2612.02790**), with
   `review-note-continuum/`, `review-note-flux/`, `lit-novelty-fb-al/`, `lit-stato-dic14/` (literature checks).
 - **Lean** (`lean-pilot/`): new files for Theorems CP and CP′, the seed criteria and the area-law model (no `sorry`, standard axioms only, as checked by the author's
   coordinator at the time). `lean-pilot/README.md` and `LeanPilot.lean` are hashed in `archive-2026/MANIFEST.sha256` and are left unchanged; the current versions are
@@ -105,13 +106,13 @@ All items below are labelled; every referee is a language model (no human expert
 
 - **hexagon:2612.02333** (https://hexagonmath.org/2612.02333) — *Uniform lattice bounds towards the continuum for three-dimensional Wilson SU(2)
   gauge theory: a single seed statement at fixed physical size — conditional theorems, reductions, no-go results and numerical evidence.*
-  Source: `note-continuum-2026/` (version 1, with the n = 8 data, not reviewed). The continuum statement is **not** proved.
+  Current version: 3 (23 December 2026), source `note-continuum-2026-v3/`; version 2 is in `note-continuum-2026/`, version 1 in the git history (release 1.2.0). The continuum statement is **not** proved.
 - **hexagon:2612.02790** (https://hexagonmath.org/2612.02790; deposited 16 December 2026, now published) — *The flux cost and a strengthened area law for
   three-dimensional Wilson SU(2) lattice gauge theory at 0 ≤ β ≤ 1.80.* Given the certified seed Δ(4) ≤ 0.0449 of version 2, an area law with
   string tension σ > 0.127823 uniformly on 0 < β ≤ 1.80 (version 2: σ > 0.0170 at worst). Source: `note-flux-2026/`; proof `osare-astra-3/`,
   referees `review-osare-astra-3/` and `review-note-flux/`.
 
-Both are complements to hexagon:2612.00919v2, AI-assisted and reviewed by language models only. The `note.tex` and `note.pdf` files in the two
+Both are complements to hexagon:2612.00919v2, AI-assisted and reviewed by language models only. The `note.tex` and `note.pdf` files in these
 folders are the deposited versions; the folder READMEs describe the drafting history.
 
 ## Update, 14 December 2026: version 2 published; clean repository
