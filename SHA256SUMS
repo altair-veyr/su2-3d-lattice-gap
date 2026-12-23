@@ -3,7 +3,7 @@ db7abb858e6c87abac1be4c6f6c45c19dc0d55c8be6a0e196f5c3d7011a26a86  ./.zenodo.json
 c177bc499926374477770a3dd941924e355ce5ae6e8050d4db00318d6ac75537  ./INDEX.md
 08fa3a75d8b9940e8e6b9e0b01b374923f9f211e73088c1e31d7aab191a8e33f  ./LICENSE
 0cb3ac1281e944aade7689fe87bb4f4310fc1a20ec8dd16b2bdd2e18ec62d6b5  ./LICENSE-DATA
-63f9c63a397289f71e718850b7d5a48806034df6476c588d602a6ae3f1827a14  ./README.md
+b59e5ba8de18eeb89d45c2bf95e821c62d2ae352392cf968099f8c45c6c8ff63  ./README.md
 13c3d8b38b53f7f38c46d5408e757beb1515511758ab2bfd1e1624aa4b330f6c  ./RELEASE-CHECKLIST.md
 9dc9f909ce2dc2a980fae1a2a3dc86ed4eba233aaaea044d9bfeb5cc5724fa55  ./SOURCE_COMMIT
 191dee45ac00b86905137efa5188dcd9e83e3aadd31d7bbc6362744a8d2316a5  ./alt-formulations/README.md
@@ -2605,10 +2605,10 @@ e4a468421ed3e9e7831b6e7dfe2206c7c66ba2d6ed303bcbab70a0fe99ad7a84  ./monotonicity
 c889df49a07fd50b47310fa7317cfa70070633ad65b8c0308b94257196e73003  ./monotonicity-cert/certificate.py
 cc1089951412a10e8b5d1c10ca7e05dd39464a49618c48339f930ff810c56bc3  ./monotonicity-cert/inputs.sha256
 8049ba2043d3c8af4c3da6096dbd4674d479a3008a09e1289dc13f55e6b243dd  ./monotonicity-cert/output.txt
-c222b427df794dec742dbec924ce23da6ef83ab9321c3dbf4834d154e03d1f39  ./note-continuum-2026-v3/README.md
-cc897d1fe487c8c65c9365a7df038de68bdd63d8a9443886139ae0bd78ec2887  ./note-continuum-2026-v3/note.pdf
-f50ee69d623220f8952176b12e53dd590e3ab6e545050f28fb31088bddec3b63  ./note-continuum-2026-v3/note.tex
-c361ac037734f439d2b7e5f4f1b08c36c6b39f23a7580975e6836f74ddd48621  ./note-continuum-2026-v3/refs.bib
+37e4aa2479e325903719f8b6be23fe2d5503e668ba9f2c626a6bb3f3e2de28d1  ./note-continuum-2026-v3/README.md
+0a0c0eb1e210f6c7f0d83d6f82678ee01b3194120818fd5e0f4f236a7e651f47  ./note-continuum-2026-v3/note.pdf
+6956a181cd779f7da0d85053b46a8be7bf5a64b7d675d85143ac091b4e8ea888  ./note-continuum-2026-v3/note.tex
+5550014faf90ffeced83a187c8ac5ea52033c81b1066279375792d0b44ec4e0d  ./note-continuum-2026-v3/refs.bib
 5d9f86165a1cbec4db34afe36f784788fe66e4099f62174ed2a6947a702f2c46  ./note-continuum-2026/.gitignore
 8072d4c6f4e28601f6c25246c5abd48ef518485e2f214332fdca22526169d7db  ./note-continuum-2026/README.md
 6a3f5cb6ca66489453ae1325ada34c52ccad908d7b7f9700220286704a793e4c  ./note-continuum-2026/note.pdf
@@ -3093,6 +3093,9 @@ a8d230397bec7104e036ff64f49cd5cf5dde2b286af3a3044b8567c170b5ddcf  ./review-near2
 1f2ad206bab50ab2f4fdaf78cc8c2fb7052a829eb2e0c78b901e03cfdb59741d  ./review-note-continuum-v3/README.md
 706debabdaa05c13160d0be69e41bcb89400dd5448b4b33366e4b020f9e477ba  ./review-note-continuum-v3/check.py
 ba87e312ba519495313d3f35979ecf0807fa4a7e412a34c536a1f4fe80dd7af3  ./review-note-continuum-v3/check.txt
+dfef6be71dda132c46339566df3f758ad0d04eaeb1d3f3a76cabd3ccab85e86c  ./review-note-continuum-v3b/README.md
+6baf8b9ee8458c3496390d8b4956d2ee70521dde759812d74fa08dfe02746c81  ./review-note-continuum-v3b/check.py
+5abdd057c19a5078cdfb3c49e4e46cbbcabe4b2863083f836b706dce693bc7f8  ./review-note-continuum-v3b/check.txt
 ea1966a2aee9d69e4b01fd0e1ddf9e05de3813921761a9642e6926e7b9f3150c  ./review-note-continuum/.gitignore
 19fef15917696069c6bd8ff52aecf74f82a014a6773b9eaf7f0b09f251646514  ./review-note-continuum/README.md
 db09a1bdc50e1c8d2bfbe1cfe3cb35d57d034af854553c7a063a2a510e3baced  ./review-note-continuum/build/bibtex.txt

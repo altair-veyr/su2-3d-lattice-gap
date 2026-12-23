@@ -43,7 +43,7 @@ Two documents (plus, since Dec 2026, a status note on the continuum problem) and
   `note-continuum-2026-v3/` is the source prepared for version 3 of the continuum note (version 2 stays in `note-continuum-2026/`).
 - **A no-go with a linear action** (`osare-astra-17/`, GPT Astra; referee `review-osare-astra-17/`, Claude Opus: correct with corrections, applied) [D]. A gauge model on SU(2) × (Z/32)³ with an
   action linear in the coupling, reflection positive, with the same soft bounds in β and the same starting inequalities, violates the induction rule (R_G) by a factor > 19. So these
-  inputs together do not imply (R_G). It says nothing about whether (R_G) holds for Wilson SU(2). `review-note-continuum-v3/` (GPT Sol) reviews the new text of the note.
+  inputs together do not imply (R_G). It says nothing about whether (R_G) holds for Wilson SU(2). `review-note-continuum-v3/` (GPT Sol) reviews the new text of the note. `review-note-continuum-v3b/` (DeepSeek, 23 Dec 2026) reads the corrected text again.
 - **`osare-astra-16/`** (GPT Astra, *not reviewed*): one step of (R_G) near β = 1 that uses a certified seed at the arrival coupling, hence not an induction; useful for its variance bound.
 - Not included: raw rows `.jsonl` of the cells (about 100 MB; the `audit`, `merge`, `rows` modes of `review-near2/check.py` need them), task briefs, logs, `sa-3d/src`. Continuum statement: still **not proved**.
 
